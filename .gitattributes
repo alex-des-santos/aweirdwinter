@@ -2,11 +2,12 @@
 * text=auto
 
 # Keep the frozen G3 candidate byte-stable across checkout platforms
+.gitattributes text eol=lf
 .gitignore text eol=lf
 package.json text eol=lf
 package-lock.json text eol=lf
 .kiro/specs/the-red-den-expansion-roadmap/** text eol=lf
-nsfw-game/** text eol=lf
+nsfw-game/** -text
 
 # Binary files so don't modify
 *.ico binary

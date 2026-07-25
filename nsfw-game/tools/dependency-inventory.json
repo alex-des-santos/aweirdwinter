@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-07-24T18:25:25.944017+00:00",
-  "policy_sha256": "df04f32a28348bec614c82981b76922b46137d01f4f99824506455c51a092530",
-  "source_tree_sha256": "af97a7d7b27aa379a7501bf5652c45a64d3f709267c06f4ca45261cc486d9aaa",
+  "generated_at": "2026-07-25T14:07:29.994000+00:00",
+  "policy_sha256": "e17b8e793c998747453ebf23406352b9588c8842827cea4adeb1bb62b2039a56",
+  "source_tree_sha256": "fb791ef29a7e60b0fb2bdce79ba30b96a1137b2338d53df9506c0c2dfe71ab44",
   "scanned_files_digest": "0ea02e3f6da926523dd766101a59ade5fef08d4d1e35ec55687182483e9fcf63",
   "scope": {
     "repository_root": "D:\\Dev\\Reverse_Engeniring\\adarkroom",
@@ -42,6 +42,7 @@
       "dist",
       "gate-evidence",
       "script/g1_bootstrap.js",
+      "test/__pycache__",
       "test/artifacts/g2-browser-report.json",
       "test/screenshots",
       "tools/__pycache__",
@@ -79,7 +80,7 @@
       "classification": "workspace-required",
       "evidence": "Version-control metadata explicitly protected by Requirement 14.2.",
       "proposed_destination": null,
-      "sha256": "75d110fea3d6a3cda62d77f2659e1420d0bdb97a6a9a2664205385468e985e8a",
+      "sha256": "bfb3968abba5fade0a820ac1cd70de9854938a147393cf72a54f0388ed157c84",
       "hash_exclusions": [],
       "consumers": []
     },
@@ -89,7 +90,7 @@
       "classification": "workspace-required",
       "evidence": "Repository-wide version-control configuration.",
       "proposed_destination": null,
-      "sha256": "0c4529d94adfd7b0c8f34579660d20de178f21765b042aae360a674289c8c158",
+      "sha256": "cb211dfe435e1837819d5f62ba0198f29dd1931e8f9a24893c309f8c9646ff4c",
       "hash_exclusions": [],
       "consumers": []
     },
@@ -209,12 +210,13 @@
       "classification": "workspace-required",
       "evidence": "Target project explicitly protected by Requirement 14.2.",
       "proposed_destination": null,
-      "sha256": "af97a7d7b27aa379a7501bf5652c45a64d3f709267c06f4ca45261cc486d9aaa",
+      "sha256": "fb791ef29a7e60b0fb2bdce79ba30b96a1137b2338d53df9506c0c2dfe71ab44",
       "hash_exclusions": [
         ".venv",
         "dist",
         "gate-evidence",
         "script/g1_bootstrap.js",
+        "test/__pycache__",
         "test/artifacts/g2-browser-report.json",
         "test/screenshots",
         "tools/__pycache__",
@@ -1322,15 +1324,6 @@
       "type": "directory"
     },
     {
-      "path": "test/__pycache__",
-      "type": "directory"
-    },
-    {
-      "path": "test/__pycache__/verify_task9_browser.cpython-313.pyc",
-      "type": "file",
-      "sha256": "6fed932b4b74a591ed2c4271f9963f34dca0788702f91023fb2b14fcf7626608"
-    },
-    {
       "path": "test/artifacts",
       "type": "directory"
     },
@@ -1609,7 +1602,7 @@
     {
       "path": "tools/dependency_inventory_policy.json",
       "type": "file",
-      "sha256": "fbeafdb710924bf4277a77e1411e64e27603658db32e47e918a0fa06293d17ce"
+      "sha256": "4b1a69a5f97cafb6df32bbee1ff6519a9794508383523c1ef4faabadcc5c4c30"
     },
     {
       "path": "tools/district_gate_runner.js",

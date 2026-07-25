@@ -2,6 +2,7 @@
   "schema_version": 2,
   "git_status": {
     "allowed_dirty_paths": [
+      ".gitattributes",
       ".gitignore",
       ".kiro",
       ".vscode",
@@ -70,6 +71,7 @@
       "dist",
       "gate-evidence",
       "script/g1_bootstrap.js",
+      "test/__pycache__",
       "test/artifacts/g2-browser-report.json",
       "test/screenshots",
       "tools/__pycache__",

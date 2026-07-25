@@ -1,6 +1,6 @@
 # Parent Dependency Inventory
 
-Generated: `2026-07-24T18:25:25.944017+00:00`
+Generated: `2026-07-25T14:07:29.994000+00:00`
 Validation: **PASS**
 Archive authorized: **no** (inventory-only task)
 
@@ -9,8 +9,8 @@ Archive authorized: **no** (inventory-only task)
 | Path | Classification | SHA-256 | Consumers | Evidence | Proposed destination |
 | --- | --- | --- | --- | --- | --- |
 | `.claude` | `workspace-required` | `84bcc6a5c2d728b1c20457b964628028298d08c832156dc313a9a3aad7b9029e` | - | Active workspace/agent configuration; infrastructure is protected. | `preserve-at-root` |
-| `.git` | `workspace-required` | `75d110fea3d6a3cda62d77f2659e1420d0bdb97a6a9a2664205385468e985e8a` | - | Version-control metadata explicitly protected by Requirement 14.2. | `preserve-at-root` |
-| `.gitattributes` | `workspace-required` | `0c4529d94adfd7b0c8f34579660d20de178f21765b042aae360a674289c8c158` | - | Repository-wide version-control configuration. | `preserve-at-root` |
+| `.git` | `workspace-required` | `bfb3968abba5fade0a820ac1cd70de9854938a147393cf72a54f0388ed157c84` | - | Version-control metadata explicitly protected by Requirement 14.2. | `preserve-at-root` |
+| `.gitattributes` | `workspace-required` | `cb211dfe435e1837819d5f62ba0198f29dd1931e8f9a24893c309f8c9646ff4c` | - | Repository-wide version-control configuration. | `preserve-at-root` |
 | `.gitignore` | `workspace-required` | `c4e14edcc13211b764d8ee576696379fc9a15779863eda5686b955714ad27c20` | - | Ignore configuration explicitly protected by Requirement 14.2. | `preserve-at-root` |
 | `.jshintrc` | `workspace-required` | `5f362f2114ebc5cf7212b200a08abeab54edf6fc23d0c2838536294a0a46be87` | - | Repository JavaScript tooling configuration retained until local tooling is validated. | `preserve-at-root` |
 | `.kiro` | `workspace-required` | `f4189ab244383a159bf526d7ee3fd95157a8d04086b1f9fe304de761ac21d3b5` | - | Specs and workspace metadata explicitly protected by Requirement 14.2. | `preserve-at-root` |
@@ -22,7 +22,7 @@ Archive authorized: **no** (inventory-only task)
 | `doc` | `development-reference` | `1c5363a58e3865fadbf9b6e15f82f6fecc6a4a10f92232df5d22c4ecf7e47a1c` | - | nsfw-game context, history, and backlog consume doc/a-dark-room-report.md. | `copy maintained report to nsfw-game/reference/ before archival` |
 | `lib` | `nsfw-runtime` | `60723b2d86a44c9ac737be706ad7c338e9b5c0695dc5dcf1dae7f2918af46a3d` | - | nsfw-game vendors the two licensed libraries still required at startup; the unlicensed Base64 helper was replaced by browser-native APIs. | `vendor the two consumed libraries beneath nsfw-game/vendor/` |
 | `node_modules` | `development-reference` | `cf2561b12e39ce8f2eff5fcd83e7bc8e6f44efbc2d7c90663990bd19a1eec7e8` | - | Installed Express dependency backs the currently documented parent-root server. | `remove only after Python local server replacement is validated` |
-| `nsfw-game` | `workspace-required` | `af97a7d7b27aa379a7501bf5652c45a64d3f709267c06f4ca45261cc486d9aaa` | README.md, history.md, test/artifacts/task9-browser-report.json, test/run.js, tools/foundation_baseline.py, tools/standalone_gate.py | Target project explicitly protected by Requirement 14.2. | `preserve-at-root` |
+| `nsfw-game` | `workspace-required` | `fb791ef29a7e60b0fb2bdce79ba30b96a1137b2338d53df9506c0c2dfe71ab44` | README.md, history.md, test/artifacts/task9-browser-report.json, test/run.js, tools/foundation_baseline.py, tools/standalone_gate.py | Target project explicitly protected by Requirement 14.2. | `preserve-at-root` |
 | `package-lock.json` | `workspace-required` | `500965e22ef92019175a791540d40857425970f9876767f794e4709a4a22c900` | - | Single npm workspace lock selected by Foundation task 2.1 for exact Node tooling dependencies. | `preserve-at-root` |
 | `package.json` | `workspace-required` | `b1c837cec72a72e840ac93eb4d301be8b4f00719b03cab4b74da6e36c23f9b44` | - | Defines the npm workspace, exact Node/npm versions, and reproducible Foundation commands. | `preserve-at-root` |
 
