@@ -1,0 +1,475 @@
+{
+  "schema": "the-red-den/g3-policy-v1",
+  "version": 1,
+  "gate": "G3",
+  "milestone": "Encounters and Setpieces",
+  "nextMilestone": "Final Arc",
+  "protocol": "the-red-den/g3-parent-execution-v1",
+  "canonicalCommand": "node tools/quality_gate_runner.js execute-g3",
+  "authoritativeSources": [
+    "tools/quality_gate_runner.js",
+    "tools/encounter_gate_runner.js",
+    "tools/g3_contract.js",
+    "tools/g3_fixture_audit.js",
+    "tools/g3-policy.json",
+    "tools/g3-inventory.json",
+    "test/verify_task9_browser.py",
+    "test/combat_service.test.js",
+    "test/encounter_service.test.js",
+    "test/setpiece_service.test.js",
+    "test/state_gateway.test.js",
+    "test/task9_properties.test.js",
+    "test/task9_world_integration.test.js"
+  ],
+  "schemas": {
+    "inventory": "the-red-den/g3-inventory-v1",
+    "attempt": "the-red-den/g3-attempt-v1",
+    "run": "the-red-den/g3-run-v1",
+    "manifest": "the-red-den/g3-manifest-v1",
+    "browserReport": "the-red-den/task9-browser-audit-v1",
+    "fixtureAudit": "the-red-den/g3-fixture-audit-v1"
+  },
+  "requirements": [
+    "2.3", "2.4", "2.5",
+    "4.10", "4.11", "4.12",
+    "5.6", "5.8", "5.9",
+    "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "6.9", "6.10", "6.11", "6.12", "6.13", "6.14", "6.15", "6.16", "6.17",
+    "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10", "7.11", "7.12", "7.13",
+    "9.6", "9.7", "9.8", "9.9", "9.10", "9.11", "9.12",
+    "12.1", "12.3", "12.7", "12.8", "12.10", "12.11", "12.12", "12.13", "12.14", "12.15", "12.16", "12.17", "12.18"
+  ],
+  "checks": [
+    {
+      "id": "canonical-node",
+      "parser": "results",
+      "timeoutMs": 120000,
+      "argv": ["$NODE", "test/run.js"]
+    },
+    {
+      "id": "javascript-properties",
+      "parser": "tap",
+      "timeoutMs": 120000,
+      "argv": ["$NODE", "--test", "test/toolchain.test.js"]
+    },
+    {
+      "id": "python-properties",
+      "parser": "unittest",
+      "timeoutMs": 120000,
+      "argv": ["$PYTHON", "-m", "unittest", "discover", "-s", "tools", "-p", "test_property_*.py"]
+    },
+    {
+      "id": "gate-tooling",
+      "parser": "tap",
+      "timeoutMs": 180000,
+      "argv": ["$NODE", "--test", "test/gate_evaluator.test.js", "test/quality_gate_runner.test.js", "test/g1_runtime_bootstrap.test.js", "test/world_gate_runner.test.js", "test/g3_gate_runner.test.js", "test/g3_quality_gate_runner.test.js"]
+    },
+    {
+      "id": "python-tooling",
+      "parser": "unittest",
+      "timeoutMs": 180000,
+      "argv": ["$PYTHON", "-m", "unittest", "discover", "-s", "tools", "-p", "test_*.py"]
+    },
+    {
+      "id": "baseline-browser",
+      "parser": "results",
+      "timeoutMs": 300000,
+      "argv": ["$PYTHON", "test/verify_browser.py"]
+    },
+    {
+      "id": "package-inputs",
+      "parser": "package-inputs",
+      "timeoutMs": 120000,
+      "argv": ["$PYTHON", "tools/package_builder.py", "--check"]
+    },
+    {
+      "id": "active-reference-audit",
+      "parser": "active-reference-audit",
+      "timeoutMs": 120000,
+      "argv": ["$PYTHON", "tools/active_reference_audit.py"]
+    },
+    {
+      "id": "task9-node",
+      "parser": "tap",
+      "timeoutMs": 180000,
+      "argv": ["$NODE", "--test", "test/combat_service.test.js", "test/encounter_service.test.js", "test/setpiece_service.test.js", "test/state_gateway.test.js", "test/task9_properties.test.js", "test/task9_world_integration.test.js"],
+      "requiredSubtests": [
+        {
+          "id": "combat-active-phase",
+          "title": "9.2.1 creates, normalizes and validates one ACTIVE phase with positive HP",
+          "requirements": ["6.3", "6.5"]
+        },
+        {
+          "id": "combat-rejected-actions-preserve-snapshots",
+          "title": "9.2.3 unavailable action, costs, full-health heal and malformed input preserve snapshots",
+          "requirements": ["6.6", "6.8"]
+        },
+        {
+          "id": "combat-terminal-phases",
+          "title": "9.2.4 victory, defeat and escaped states are terminal and irreversible",
+          "requirements": ["6.17"]
+        },
+        {
+          "id": "combat-nonce-idempotency",
+          "title": "9.2.5 duplicate nonce is ignored and victory reward resolves exactly once",
+          "requirements": ["6.12"]
+        },
+        {
+          "id": "encounter-catalog-contract",
+          "title": "catalog is valid and documents increasing threat/reward tiers, scopes, biomes, and triggers",
+          "requirements": ["6.1", "6.9"]
+        },
+        {
+          "id": "encounter-registry-authority",
+          "title": "9.11.1 encounter registry is the sole source of canonical combat and reward definitions",
+          "requirements": ["6.1", "6.9"]
+        },
+        {
+          "id": "encounter-deterministic-selection",
+          "title": "selection is deterministic by seed/scope/tier/biome/counter and does not consume global RNG",
+          "requirements": ["6.1", "12.7"]
+        },
+        {
+          "id": "setpiece-six-landmark-contracts",
+          "title": "9.4 registry defines and validates exactly the six landmark contracts",
+          "requirements": ["7.1", "7.2"]
+        },
+        {
+          "id": "setpiece-cost-transparent-scenes",
+          "title": "9.4 scenes are connected, deterministic, cost-transparent, and use mapped local portraits",
+          "requirements": ["7.3", "7.4"]
+        },
+        {
+          "id": "setpiece-one-shot-persistence",
+          "title": "9.5 one-shot completion persists before map return and revisits are cleared",
+          "requirements": ["7.5", "7.7"]
+        },
+        {
+          "id": "setpiece-repeatable-cooldown",
+          "title": "9.5 repeatable setpiece applies cooldown and resets deterministically",
+          "requirements": ["7.5", "7.8"]
+        },
+        {
+          "id": "red-gate-provenance",
+          "title": "9.11.4 Red Gate entry and persisted effects require explicit Quiet Hospital provenance",
+          "requirements": ["7.10", "7.11", "7.12"]
+        },
+        {
+          "id": "world-automatic-enemy-cadence",
+          "title": "enemy cadence is private, persists a full interval, keeps one logical timer, and attacks automatically once per deadline",
+          "requirements": ["6.7", "6.13", "6.14"]
+        },
+        {
+          "id": "world-reload-combat-once",
+          "title": "reload applies at most one overdue enemy attack and legacy combat receives a persisted full interval first",
+          "requirements": ["6.15", "6.16"]
+        },
+        {
+          "id": "world-pending-loot-atomic",
+          "title": "public pending loot preview exposes exact weight and discard plus claim commits atomically once",
+          "requirements": ["4.10", "4.11", "5.6", "5.8"]
+        },
+        {
+          "id": "world-save-failure-rollback",
+          "title": "save failure rolls back defeat, claim, abandon, refuge, and hostile offer boundaries",
+          "requirements": ["5.9", "6.6", "7.13"]
+        },
+        {
+          "id": "property-economic-bounds",
+          "title": "Property 2: District, expedition, combat, and choice costs/losses stay bounded (seed=92612067, cases=250)",
+          "requirements": ["4.10", "6.4", "6.5", "7.5"]
+        },
+        {
+          "id": "property-rejected-actions",
+          "title": "Property 6: rejected embark, movement, choice, and combat action preserve snapshots (seed=92612067, cases=250)",
+          "requirements": ["6.6", "7.5"]
+        },
+        {
+          "id": "property-combat-nonces",
+          "title": "Property 11: repeated nonces do not change combat resolution (seed=9061212, cases=250)",
+          "requirements": ["6.12"]
+        },
+        {
+          "id": "property-terminal-phases",
+          "title": "Property 12: phases are exclusive and terminal phases never reactivate (seed=9061212, cases=250)",
+          "requirements": ["6.17"]
+        }
+      ]
+    },
+    {
+      "id": "task9-browser",
+      "parser": "task9-browser-report",
+      "timeoutMs": 420000,
+      "argv": ["$PYTHON", "test/verify_task9_browser.py", "--report", "$BROWSER_REPORT", "--screenshots", "$SCREENSHOTS"]
+    },
+    {
+      "id": "fixture-audit",
+      "parser": "fixture-audit-report",
+      "timeoutMs": 120000,
+      "argv": ["$NODE", "tools/g3_fixture_audit.js", "--run-root", "$RUN_ROOT", "--policy", "$POLICY", "--inventory", "$INVENTORY", "--harness", "$HARNESS", "--browser-report", "$BROWSER_REPORT", "--output", "$FIXTURE_AUDIT"]
+    }
+  ],
+  "validators": [
+    "g2-predecessor",
+    "execution-identity",
+    "run-root-containment",
+    "artifact-manifest",
+    "browser-schema",
+    "property-evidence",
+    "fixture-boundary",
+    "store-cas",
+    "commit-readback",
+    "idempotency"
+  ],
+  "properties": [
+    {
+      "id": "property-2-economic-bounds",
+      "number": 2,
+      "title": "Property 2: District, expedition, combat, and choice costs/losses stay bounded",
+      "seed": 92612067,
+      "cases": 250,
+      "check": "task9-node"
+    },
+    {
+      "id": "property-6-rejected-actions",
+      "number": 6,
+      "title": "Property 6: rejected embark, movement, choice, and combat action preserve snapshots",
+      "seed": 92612067,
+      "cases": 250,
+      "check": "task9-node"
+    },
+    {
+      "id": "property-11-combat-nonces",
+      "number": 11,
+      "title": "Property 11: repeated nonces do not change combat resolution",
+      "seed": 9061212,
+      "cases": 250,
+      "check": "task9-node"
+    },
+    {
+      "id": "property-12-terminal-phases",
+      "number": 12,
+      "title": "Property 12: phases are exclusive and terminal phases never reactivate",
+      "seed": 9061212,
+      "cases": 250,
+      "check": "task9-node"
+    }
+  ],
+  "browser": {
+    "scope": "Task 9 encounters, automatic combat, atomic loot, setpiece provenance, catalog, and responsive UI",
+    "reportCheck": "task9-browser",
+    "expectedCounts": {
+      "assertions": 193,
+      "passed": 193,
+      "failed": 0,
+      "blockers": 0,
+      "journeys": 14,
+      "viewports": 3,
+      "seeds": 7,
+      "screenshots": 3,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "requestFailures": 0,
+      "httpErrors": 0,
+      "externalRequests": 0
+    },
+    "assertionMetadata": {
+      "idPattern": "^browser\\.[a-z0-9]+(?:[.-][a-z0-9]+)+$",
+      "allowedDetailTypes": ["object", "array", "string", "integer", "number", "boolean"],
+      "rejectTerms": ["synthetic", "placeholder", "dummy", "todo"]
+    },
+    "requiredAssertions": [
+      {
+        "id": "browser.encounter.visible-encounter-offers-fight-flee-and-social",
+        "section": "encounter",
+        "name": "visible encounter offers fight, flee, and social",
+        "requirements": ["6.1", "6.2"],
+        "journeys": ["encounter-visible-resolutions"],
+        "detail": {"type": "object", "requiredFields": {"resolutions": "array", "encounter": "object"}}
+      },
+      {
+        "id": "browser.encounter.every-visible-resolution-publishes-eligibility-cost-and-consequence",
+        "section": "encounter",
+        "name": "every visible resolution publishes eligibility, cost, and consequence",
+        "requirements": ["6.2", "6.10", "6.11"],
+        "journeys": ["encounter-visible-resolutions"],
+        "detail": {"type": "object", "requiredFields": {"resolutions": "array", "encounter": "object"}}
+      },
+      {
+        "id": "browser.combat.fight-starts-with-visible-hp-and-one-persisted-automatic-enemy-deadline",
+        "section": "combat",
+        "name": "fight starts with visible HP and one persisted automatic enemy deadline",
+        "requirements": ["6.3", "6.7", "6.13"],
+        "journeys": ["fight-victory-automatic-cadence-loot-once"],
+        "detail": {"type": "object", "requiredFields": {"action": "string", "hpText": "string", "cadence": "string", "manualAttackButtons": "integer", "combat": "object"}}
+      },
+      {
+        "id": "browser.combat.scheduled-enemy-attack-lowers-hp-and-public-heal-consumes-one-cloth",
+        "section": "combat",
+        "name": "scheduled enemy attack lowers HP and public heal consumes one cloth",
+        "requirements": ["6.4", "6.7", "6.14"],
+        "journeys": ["fight-victory-automatic-cadence-loot-once"],
+        "detail": {"type": "object", "requiredFields": {"attackAction": "string", "healAction": "string", "beforeHp": "number", "attackedHp": "number", "healedHp": "number", "healLabel": "string"}}
+      },
+      {
+        "id": "browser.combat.public-strike-applies-damage-and-exposes-a-visible-disabled-cooldown",
+        "section": "combat",
+        "name": "public strike applies damage and exposes a visible disabled cooldown",
+        "requirements": ["6.4", "6.8"],
+        "journeys": ["fight-victory-automatic-cadence-loot-once"],
+        "detail": {"type": "object", "requiredFields": {"action": "string", "label": "string", "disabled": "boolean"}}
+      }
+    ],
+    "journeyContracts": [
+      {
+        "id": "encounter-visible-resolutions",
+        "requirements": ["6.1", "6.2", "6.9", "6.10", "6.11", "12.1", "12.10"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "types": "array"}}
+      },
+      {
+        "id": "social-resolution",
+        "requirements": ["6.2", "6.5", "6.10", "6.11"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "costs": "array"}}
+      },
+      {
+        "id": "flight-resolution",
+        "requirements": ["6.2", "6.6", "6.10", "6.11", "12.7"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "found": "boolean", "counter": "integer", "id": "string", "selectionKey": "string"}}
+      },
+      {
+        "id": "fight-victory-automatic-cadence-loot-once",
+        "requirements": ["6.3", "6.4", "6.5", "6.7", "6.8", "6.12", "6.13", "6.14", "6.15", "6.16", "6.17", "12.7"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "automaticEnemyActionsObserved": "integer", "strikeClicks": "integer"}}
+      },
+      {
+        "id": "automatic-defeat-no-safe-return",
+        "requirements": ["6.7", "6.12", "6.13", "6.17"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "automaticEnemyActions": "integer"}}
+      },
+      {
+        "id": "full-loot-public-preview-discard-claim",
+        "requirements": ["4.10", "4.11", "4.12", "5.6", "5.8", "5.9", "6.7", "6.12", "6.17", "12.7"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "strikeClicks": "integer", "discard": "object"}}
+      },
+      {
+        "id": "three-visible-encounter-tiers",
+        "requirements": ["6.1", "6.9"],
+        "detail": {"type": "object", "requiredFields": {"tiers": "array"}}
+      },
+      {
+        "id": "six-public-landmark-types",
+        "requirements": ["7.1", "7.2", "7.3", "7.4", "7.6", "7.7", "7.8", "7.9", "7.10", "7.11", "7.12", "7.13"],
+        "detail": {"type": "object", "requiredFields": {"landmarks": "array"}}
+      },
+      {
+        "id": "one-shot-setpiece-paid-reload-complete-revisit",
+        "requirements": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.9"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "landmark": "string", "reload": "boolean", "replay": "boolean"}}
+      },
+      {
+        "id": "repeatable-full-loom-narrative-reload-complete-cooldown-revisit",
+        "requirements": ["7.3", "7.4", "7.5", "7.6", "7.8", "7.9"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "reload": "boolean", "cooldownFixture": "string", "completionCount": "integer"}}
+      },
+      {
+        "id": "quiet-hospital-to-red-gate-public-provenance",
+        "requirements": ["7.10", "7.11", "7.12", "7.13", "12.7"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "routeLength": "integer", "reload": "boolean", "finalUnlock": "string"}}
+      },
+      {
+        "id": "responsive-setpiece-360x640",
+        "requirements": ["2.4", "9.9", "9.10", "9.11", "9.12", "12.10", "12.11"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "noHorizontalOverflow": "boolean", "controlsAtLeast44px": "boolean", "imageProportional": "boolean"}}
+      },
+      {
+        "id": "responsive-setpiece-768x1024",
+        "requirements": ["2.4", "9.9", "9.10", "9.11", "9.12", "12.10", "12.11"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "noHorizontalOverflow": "boolean", "controlsAtLeast44px": "boolean", "imageProportional": "boolean"}}
+      },
+      {
+        "id": "responsive-setpiece-1366x768",
+        "requirements": ["2.4", "9.9", "9.10", "9.11", "9.12", "12.10", "12.11"],
+        "detail": {"type": "object", "requiredFields": {"interaction": "string", "noHorizontalOverflow": "boolean", "controlsAtLeast44px": "boolean", "imageProportional": "boolean"}}
+      }
+    ],
+    "mutationAllowlist": ["setup_world", "expire_loom_cooldown_fixture"],
+    "sourceMutationApis": [
+      "$SM.set",
+      "$SM.setM",
+      "Engine.saveGame",
+      "localStorage.write",
+      "State.write",
+      "World.worldState.write"
+    ]
+  },
+  "environmentAllowlist": [
+    "PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP",
+    "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "LOCALAPPDATA", "APPDATA",
+    "PROGRAMDATA", "LANG", "LC_ALL", "TZ", "CI", "PLAYWRIGHT_BROWSERS_PATH"
+  ],
+  "timeouts": {
+    "parentChildMs": 2040000,
+    "childOverheadMs": 60000,
+    "lockAcquisition": "single-attempt-fail-closed"
+  },
+  "requirementMatrix": {
+    "2.3": ["canonical-node", "task9-node"],
+    "2.4": ["baseline-browser", "task9-browser"],
+    "2.5": ["gate-tooling", "python-tooling", "active-reference-audit"],
+    "4.10": ["task9-node", "task9-browser"],
+    "4.11": ["task9-node", "task9-browser"],
+    "4.12": ["task9-node", "task9-browser"],
+    "5.6": ["task9-node", "task9-browser"],
+    "5.8": ["task9-node", "task9-browser"],
+    "5.9": ["task9-node", "task9-browser"],
+    "6.1": ["task9-node", "task9-browser"],
+    "6.2": ["task9-node", "task9-browser"],
+    "6.3": ["task9-node", "task9-browser"],
+    "6.4": ["task9-node", "task9-browser", "property-evidence"],
+    "6.5": ["task9-node", "task9-browser"],
+    "6.6": ["task9-node", "task9-browser", "property-evidence"],
+    "6.7": ["task9-node", "task9-browser", "property-evidence"],
+    "6.8": ["task9-node", "task9-browser", "property-evidence"],
+    "6.9": ["task9-node", "task9-browser"],
+    "6.10": ["task9-node", "task9-browser"],
+    "6.11": ["task9-node", "task9-browser"],
+    "6.12": ["task9-node", "task9-browser", "property-evidence"],
+    "6.13": ["task9-node", "task9-browser"],
+    "6.14": ["task9-node", "task9-browser"],
+    "6.15": ["task9-node", "task9-browser"],
+    "6.16": ["task9-node", "task9-browser"],
+    "6.17": ["task9-node", "task9-browser", "property-evidence"],
+    "7.1": ["task9-node", "task9-browser"],
+    "7.2": ["task9-node", "task9-browser"],
+    "7.3": ["task9-node", "task9-browser"],
+    "7.4": ["task9-node", "task9-browser"],
+    "7.5": ["task9-node", "task9-browser", "property-evidence"],
+    "7.6": ["task9-node", "task9-browser"],
+    "7.7": ["task9-node", "task9-browser"],
+    "7.8": ["task9-node", "task9-browser"],
+    "7.9": ["task9-node", "task9-browser"],
+    "7.10": ["task9-node", "task9-browser"],
+    "7.11": ["task9-node", "task9-browser"],
+    "7.12": ["task9-node", "task9-browser"],
+    "7.13": ["task9-node", "task9-browser", "fixture-boundary"],
+    "9.6": ["canonical-node", "task9-node"],
+    "9.7": ["canonical-node", "task9-node"],
+    "9.8": ["canonical-node", "task9-node"],
+    "9.9": ["canonical-node", "task9-node", "task9-browser"],
+    "9.10": ["canonical-node", "task9-node", "task9-browser"],
+    "9.11": ["canonical-node", "task9-node", "task9-browser"],
+    "9.12": ["canonical-node", "task9-node", "task9-browser"],
+    "12.1": ["canonical-node", "javascript-properties", "python-properties", "gate-tooling", "python-tooling", "baseline-browser", "package-inputs", "active-reference-audit", "task9-node", "task9-browser", "fixture-audit"],
+    "12.3": ["canonical-node", "task9-node"],
+    "12.7": ["task9-node", "task9-browser", "property-evidence"],
+    "12.8": ["canonical-node", "task9-node"],
+    "12.10": ["task9-browser", "browser-schema"],
+    "12.11": ["task9-browser", "browser-schema"],
+    "12.12": ["g2-predecessor", "store-cas"],
+    "12.13": ["store-cas", "commit-readback"],
+    "12.14": ["g2-predecessor", "store-cas"],
+    "12.15": ["run-root-containment", "artifact-manifest"],
+    "12.16": ["execution-identity", "artifact-manifest"],
+    "12.17": ["g2-predecessor", "execution-identity", "browser-schema", "fixture-boundary", "store-cas"],
+    "12.18": ["store-cas", "commit-readback", "idempotency"]
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "gate": "post-archive-standalone",
+  "phase": "post-archive",
+  "requirements": [
+    "2.3",
+    "2.4",
+    "2.5",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.6",
+    "12.1",
+    "12.9",
+    "14.6",
+    "14.7",
+    "14.11"
+  ],
+  "executedAt": "2026-07-21T20:35:26.611160+00:00",
+  "supersedes": {
+    "sha256": "a35e4275ee4fc0806936f36c512f337c62389abe7c375671cafa042855ca84b9",
+    "executedAt": "2026-07-21T20:14:52.854904+00:00",
+    "decision": "PASS",
+    "archiveAllowed": false,
+    "invalidatedAt": "2026-07-21T20:32:20.960860+00:00"
+  },
+  "workingDirectory": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game",
+  "environment": {
+    "python": "3.13.9",
+    "pythonExecutable": ".venv/Scripts/python.exe",
+    "browserPythonCommand": ".venv/Scripts/python.exe",
+    "node": "C:\\Program Files\\nodejs\\node.EXE",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "commands": [
+    "npm.cmd --prefix D:\\Dev\\Reverse_Engeniring\\adarkroom run test:canonical",
+    "node test/run.js",
+    "node --test test/toolchain.test.js",
+    ".venv/Scripts/python.exe -m unittest discover -s tools -p test_property_*.py",
+    "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js",
+    "node test/startup-audit.test.js",
+    ".venv/Scripts/python.exe -m unittest discover -s tools -p test_*.py",
+    ".venv/Scripts/python.exe tools/active_reference_audit.py",
+    ".venv/Scripts/python.exe tools/asset_crawl.py --report gate-evidence/source-assets.json",
+    ".venv/Scripts/python.exe tools/package_builder.py --output dist/pre-archive-standalone.zip",
+    ".venv/Scripts/python.exe test/verify_browser.py",
+    ".venv/Scripts/python.exe test/standalone_browser.py --root . --report gate-evidence/source-browser.json",
+    "bind current inventory and archived move list to gate evidence",
+    "verify and extract package",
+    ".venv/Scripts/python.exe tools/asset_crawl.py --root dist/pre-archive-extracted --report gate-evidence/package-assets.json",
+    ".venv/Scripts/python.exe test/standalone_browser.py --root dist/pre-archive-extracted --report gate-evidence/package-browser.json",
+    "verify _legacy present and unchanged after archive"
+  ],
+  "checks": [
+    {
+      "name": "workspace-canonical",
+      "status": "PASS",
+      "command": "npm.cmd --prefix D:\\Dev\\Reverse_Engeniring\\adarkroom run test:canonical",
+      "exitCode": 0,
+      "durationSeconds": 93.053,
+      "passed": 476,
+      "failed": 0,
+      "log": "gate-evidence/logs/workspace-canonical.log",
+      "error": null
+    },
+    {
+      "name": "logical-runner",
+      "status": "PASS",
+      "command": "node test/run.js",
+      "exitCode": 0,
+      "durationSeconds": 0.134,
+      "passed": 476,
+      "failed": 0,
+      "log": "gate-evidence/logs/logical-runner.log",
+      "error": null
+    },
+    {
+      "name": "javascript-properties",
+      "status": "PASS",
+      "command": "node --test test/toolchain.test.js",
+      "exitCode": 0,
+      "durationSeconds": 2.828,
+      "passed": 14,
+      "failed": 0,
+      "log": "gate-evidence/logs/javascript-properties.log",
+      "error": null
+    },
+    {
+      "name": "python-properties",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_property_*.py",
+      "exitCode": 0,
+      "durationSeconds": 33.177,
+      "passed": 3,
+      "failed": 0,
+      "log": "gate-evidence/logs/python-properties.log",
+      "error": null
+    },
+    {
+      "name": "gate-evaluator",
+      "status": "PASS",
+      "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js",
+      "exitCode": 0,
+      "durationSeconds": 1.103,
+      "passed": 23,
+      "failed": 0,
+      "log": "gate-evidence/logs/gate-evaluator.log",
+      "error": null
+    },
+    {
+      "name": "startup-audit-unit",
+      "status": "PASS",
+      "command": "node test/startup-audit.test.js",
+      "exitCode": 0,
+      "durationSeconds": 0.057,
+      "passed": 4,
+      "failed": 0,
+      "log": "gate-evidence/logs/startup-audit-unit.log",
+      "error": null
+    },
+    {
+      "name": "python-tooling-unit",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "durationSeconds": 35.746,
+      "passed": 59,
+      "failed": 0,
+      "log": "gate-evidence/logs/python-tooling-unit.log",
+      "error": null
+    },
+    {
+      "name": "active-reference-audit",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe tools/active_reference_audit.py",
+      "exitCode": 0,
+      "durationSeconds": 0.214,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/active-reference-audit.log",
+      "error": null
+    },
+    {
+      "name": "source-asset-crawl",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe tools/asset_crawl.py --report gate-evidence/source-assets.json",
+      "exitCode": 0,
+      "durationSeconds": 0.117,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/source-asset-crawl.log",
+      "error": null
+    },
+    {
+      "name": "package-build",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe tools/package_builder.py --output dist/pre-archive-standalone.zip",
+      "exitCode": 0,
+      "durationSeconds": 0.974,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/package-build.log",
+      "error": null
+    },
+    {
+      "name": "browser-regression",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe test/verify_browser.py",
+      "exitCode": 0,
+      "durationSeconds": 13.833,
+      "passed": 109,
+      "failed": 0,
+      "log": "gate-evidence/logs/browser-regression.log",
+      "error": null
+    },
+    {
+      "name": "source-standalone-browser",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe test/standalone_browser.py --root . --report gate-evidence/source-browser.json",
+      "exitCode": 0,
+      "durationSeconds": 1.892,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/source-standalone-browser.log",
+      "error": null
+    },
+    {
+      "name": "archive-manifest-approval",
+      "status": "PASS",
+      "command": "bind current inventory and archived move list to gate evidence",
+      "exitCode": 0,
+      "durationSeconds": 0,
+      "passed": 16,
+      "failed": 0,
+      "errors": [],
+      "manifestSha256": "e521cb9acb484a276b6403d45d2075b4528c9435c39d1cd8804f8384b35319db",
+      "moveListSha256": "96cb1371d86d2a3861320f5d6d69cda0e62e0f3d6ceab666b20884f1b221b22a"
+    },
+    {
+      "name": "package-content",
+      "status": "PASS",
+      "command": "verify and extract package",
+      "exitCode": 0,
+      "durationSeconds": 0,
+      "passed": 43,
+      "failed": 0,
+      "archiveEntries": 43,
+      "missingPaths": []
+    },
+    {
+      "name": "package-asset-crawl",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe tools/asset_crawl.py --root dist/pre-archive-extracted --report gate-evidence/package-assets.json",
+      "exitCode": 0,
+      "durationSeconds": 0.14,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/package-asset-crawl.log",
+      "error": null
+    },
+    {
+      "name": "package-offline-browser",
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe test/standalone_browser.py --root dist/pre-archive-extracted --report gate-evidence/package-browser.json",
+      "exitCode": 0,
+      "durationSeconds": 2.184,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/package-offline-browser.log",
+      "error": null
+    },
+    {
+      "name": "legacy-invariant",
+      "status": "PASS",
+      "command": "verify _legacy present and unchanged after archive",
+      "exitCode": 0,
+      "durationSeconds": 0,
+      "passed": 1,
+      "failed": 0,
+      "before": {
+        "exists": true,
+        "entries": 218,
+        "digest": "3ea55e3d988567bee4121491bad9df796fb76e4e9d7a86ffe9f37a6dab2c64ca"
+      },
+      "after": {
+        "exists": true,
+        "entries": 218,
+        "digest": "3ea55e3d988567bee4121491bad9df796fb76e4e9d7a86ffe9f37a6dab2c64ca"
+      },
+      "error": null
+    }
+  ],
+  "resultCounts": {
+    "checksPassed": 17,
+    "checksFailed": 0,
+    "assertionsPassed": 1230,
+    "assertionsFailed": 0,
+    "sourceAssetsReferenced": 38,
+    "packageAssetsReferenced": 38,
+    "sourceRequestsCaptured": 33,
+    "packageRequestsCaptured": 33,
+    "networkRequestsBlocked": 2,
+    "packageFiles": 43
+  },
+  "missingPaths": [],
+  "defects": [],
+  "artifacts": {
+    "archive": "dist/pre-archive-standalone.zip",
+    "extractedPackage": "dist/pre-archive-extracted",
+    "sourceAssetReport": "gate-evidence/source-assets.json",
+    "packageAssetReport": "gate-evidence/package-assets.json",
+    "sourceBrowserReport": "gate-evidence/source-browser.json",
+    "packageBrowserReport": "gate-evidence/package-browser.json"
+  },
+  "legacyState": {
+    "before": {
+      "exists": true,
+      "entries": 218,
+      "digest": "3ea55e3d988567bee4121491bad9df796fb76e4e9d7a86ffe9f37a6dab2c64ca"
+    },
+    "after": {
+      "exists": true,
+      "entries": 218,
+      "digest": "3ea55e3d988567bee4121491bad9df796fb76e4e9d7a86ffe9f37a6dab2c64ca"
+    }
+  },
+  "archiveApproval": {
+    "approved": false,
+    "manifest": "tools/dependency-inventory.json",
+    "manifestSha256": "e521cb9acb484a276b6403d45d2075b4528c9435c39d1cd8804f8384b35319db",
+    "moveList": [
+      "README.md",
+      "Screenshot_1.png",
+      "Screenshot_2.png",
+      "Screenshot_3.png",
+      "Screenshot_4.png",
+      "audio",
+      "browserWarning.html",
+      "contributing.md",
+      "css",
+      "favicon.ico",
+      "img",
+      "index.html",
+      "lang",
+      "mobileWarning.html",
+      "script",
+      "tools"
+    ],
+    "moveListSha256": "96cb1371d86d2a3861320f5d6d69cda0e62e0f3d6ceab666b20884f1b221b22a"
+  },
+  "rollbackProcedure": [
+    "If any post-archive check fails, run tools/manifest_archiver.py rollback.",
+    "Validate restored paths and hashes, then keep the post-archive gate in FAIL.",
+    "A PASS validates the inverse plan without moving archived content back."
+  ],
+  "decision": "PASS",
+  "archiveAllowed": false
+}

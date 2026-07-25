@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: complete PASS unlocks the next milestone and records aggregate evidence
+ok 1 - complete PASS unlocks the next milestone and records aggregate evidence
+  ---
+  duration_ms: 1.5915
+  type: 'test'
+  ...
+# Subtest: a failed assertion locks the next milestone even when suite statuses say PASS
+ok 2 - a failed assertion locks the next milestone even when suite statuses say PASS
+  ---
+  duration_ms: 0.1729
+  type: 'test'
+  ...
+# Subtest: an incomplete or failed suite locks the next milestone with zero failed assertions
+ok 3 - an incomplete or failed suite locks the next milestone with zero failed assertions
+  ---
+  duration_ms: 0.2154
+  type: 'test'
+  ...
+# Subtest: a blocker locks while a non-blocker alone does not
+ok 4 - a blocker locks while a non-blocker alone does not
+  ---
+  duration_ms: 0.2264
+  type: 'test'
+  ...
+# Subtest: missing required artifacts are recorded and keep the milestone locked
+ok 5 - missing required artifacts are recorded and keep the milestone locked
+  ---
+  duration_ms: 0.2158
+  type: 'test'
+  ...
+# Subtest: a gate with no attempted test results is not a complete PASS
+ok 6 - a gate with no attempted test results is not a complete PASS
+  ---
+  duration_ms: 0.7147
+  type: 'test'
+  ...
+# Subtest: PASS and FAIL decisions persist complete evidence and next-milestone lock state
+ok 7 - PASS and FAIL decisions persist complete evidence and next-milestone lock state
+  ---
+  duration_ms: 8.5667
+  type: 'test'
+  ...
+# Subtest: a later blocker reopens an affected previous PASS and restores the lock
+ok 8 - a later blocker reopens an affected previous PASS and restores the lock
+  ---
+  duration_ms: 5.2797
+  type: 'test'
+  ...
+# Subtest: critical technical debt routes to the next unpassed applicable gate
+ok 9 - critical technical debt routes to the next unpassed applicable gate
+  ---
+  duration_ms: 6.3516
+  type: 'test'
+  ...
+# Subtest: G0 aggregation requires every capability assertion and required artifact
+ok 10 - G0 aggregation requires every capability assertion and required artifact
+  ---
+  duration_ms: 5.4108
+  type: 'test'
+  ...
+# Subtest: PBT metadata parser retains JavaScript and Python property evidence
+ok 11 - PBT metadata parser retains JavaScript and Python property evidence
+  ---
+  duration_ms: 0.4625
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+ok 12 - final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+  ---
+  duration_ms: 32.771
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when a required post-archive check is absent
+ok 13 - final G0 aggregation fails closed when a required post-archive check is absent
+  ---
+  duration_ms: 28.0903
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+ok 14 - final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+  ---
+  duration_ms: 26.2146
+  type: 'test'
+  ...
+# Subtest: final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+ok 15 - final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+  ---
+  duration_ms: 243.6876
+  type: 'test'
+  ...
+# Subtest: final G0 requires complete reconciled baseline and post-archive counts
+ok 16 - final G0 requires complete reconciled baseline and post-archive counts
+  ---
+  duration_ms: 174.7404
+  type: 'test'
+  ...
+# Subtest: final G0 preserves separate historical and current archive manifest bindings
+ok 17 - final G0 preserves separate historical and current archive manifest bindings
+  ---
+  duration_ms: 68.4153
+  type: 'test'
+  ...
+# Subtest: final G0 hash-binds and validates package and report artifact contents
+ok 18 - final G0 hash-binds and validates package and report artifact contents
+  ---
+  duration_ms: 37.1002
+  type: 'test'
+  ...
+# Subtest: final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+ok 19 - final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+  ---
+  duration_ms: 44.5585
+  type: 'test'
+  ...
+# Subtest: G1 aggregation records complete District evidence and unlocks World
+ok 20 - G1 aggregation records complete District evidence and unlocks World
+  ---
+  duration_ms: 15.133
+  type: 'test'
+  ...
+# Subtest: G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+ok 21 - G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+  ---
+  duration_ms: 71.0587
+  type: 'test'
+  ...
+# Subtest: G1 accepts only literal PASS with exitCode zero and zero failed assertions
+ok 22 - G1 accepts only literal PASS with exitCode zero and zero failed assertions
+  ---
+  duration_ms: 86.0578
+  type: 'test'
+  ...
+# Subtest: G1 resultCounts is mandatory, complete, non-negative, and reconciled
+ok 23 - G1 resultCounts is mandatory, complete, non-negative, and reconciled
+  ---
+  duration_ms: 86.4439
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1040.3678

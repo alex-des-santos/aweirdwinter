@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "operation": "manifest-driven-archive",
+  "requirements": [
+    "14.7",
+    "14.8",
+    "14.11",
+    "14.12",
+    "14.14"
+  ],
+  "generatedAt": "2026-07-20T20:41:53.262886+00:00",
+  "updatedAt": "2026-07-21T20:35:26.926764+00:00",
+  "repositoryRoot": "D:\\Dev\\Reverse_Engeniring\\adarkroom",
+  "gameRoot": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game",
+  "manifest": {
+    "path": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\tools\\dependency-inventory.json",
+    "sha256": "a3eb51565549fc9e2157a3c2fe666a3e2e73af3a698e4b44e9cc323800d3c48c"
+  },
+  "approvedMoveListSha256": "96cb1371d86d2a3861320f5d6d69cda0e62e0f3d6ceab666b20884f1b221b22a",
+  "gateEvidence": {
+    "path": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\pre-archive-standalone.json",
+    "sha256": "465ed6c04929e3ff9d84781bd92d60124f0b6d71cb08e7751b497a027b00bb74",
+    "decision": "PASS",
+    "archiveAllowed": true
+  },
+  "gateDecisions": {
+    "preArchive": "PASS",
+    "postArchive": "PASS"
+  },
+  "commands": [
+    "manifest_archiver.py archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive",
+    "manifest_archiver.py validate-post-archive"
+  ],
+  "preconditions": {
+    "status": "PASS",
+    "checkedPaths": 16,
+    "errors": []
+  },
+  "moves": [
+    {
+      "order": 1,
+      "source": "README.md",
+      "destination": "_legacy/README.md",
+      "type": "file",
+      "sha256": "8b7ef9a4a491104110a116d76c16f15dc0463f4e18a1cc4ffb22f6f0470c2828",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 16,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.265499+00:00"
+    },
+    {
+      "order": 2,
+      "source": "Screenshot_1.png",
+      "destination": "_legacy/Screenshot_1.png",
+      "type": "file",
+      "sha256": "f40ce62eea9db640b10a684afffec44e8a87d66b9d551042d8f377bbc675f926",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 15,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.266755+00:00"
+    },
+    {
+      "order": 3,
+      "source": "Screenshot_2.png",
+      "destination": "_legacy/Screenshot_2.png",
+      "type": "file",
+      "sha256": "4e3ae441efe3f8033b2ee3f3bca8716e16d8f8e8d611ef559ec47bcb01ded6b2",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 14,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.267994+00:00"
+    },
+    {
+      "order": 4,
+      "source": "Screenshot_3.png",
+      "destination": "_legacy/Screenshot_3.png",
+      "type": "file",
+      "sha256": "ba10cb4f9f9bfe0c9bed4a9f3f7710df2332e801453b717a3cc7d7ce0ba6c23c",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 13,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.269036+00:00"
+    },
+    {
+      "order": 5,
+      "source": "Screenshot_4.png",
+      "destination": "_legacy/Screenshot_4.png",
+      "type": "file",
+      "sha256": "cd85a7836dd3e96bac5d52dc68b11bdc1cc8cc3905bd8e0aeeaa317d2354ab4e",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 12,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.270160+00:00"
+    },
+    {
+      "order": 6,
+      "source": "audio",
+      "destination": "_legacy/audio",
+      "type": "directory",
+      "sha256": "5b399e447519c9623bfb2a850a5c6deafbfcb325c7f6d110665286c01d99aecb",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 11,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.318529+00:00"
+    },
+    {
+      "order": 7,
+      "source": "browserWarning.html",
+      "destination": "_legacy/browserWarning.html",
+      "type": "file",
+      "sha256": "a6f013ff8b26438c9c595ac5d8f7b74535baaf9e016a1a3c8071f7d95d00f0d2",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 10,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.319918+00:00"
+    },
+    {
+      "order": 8,
+      "source": "contributing.md",
+      "destination": "_legacy/contributing.md",
+      "type": "file",
+      "sha256": "0d72e46e56f454d7fe747eb709700967769ad0ba49dacd007446972e46279046",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 9,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.321099+00:00"
+    },
+    {
+      "order": 9,
+      "source": "css",
+      "destination": "_legacy/css",
+      "type": "directory",
+      "sha256": "7c3309f0d171308845dd9993948b6938312524193dd7a8ea505691404fda6f78",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 8,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.326408+00:00"
+    },
+    {
+      "order": 10,
+      "source": "favicon.ico",
+      "destination": "_legacy/favicon.ico",
+      "type": "file",
+      "sha256": "e86c144b7c64691cce21c58f84e563a368e7eb4b6b2635c45b0ed04657bea9f2",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 7,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.327488+00:00"
+    },
+    {
+      "order": 11,
+      "source": "img",
+      "destination": "_legacy/img",
+      "type": "directory",
+      "sha256": "e57aeb82db32828c436f31111c0f15c6586fc29b43ffbda23ae9301ed66427bb",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 6,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.333087+00:00"
+    },
+    {
+      "order": 12,
+      "source": "index.html",
+      "destination": "_legacy/index.html",
+      "type": "file",
+      "sha256": "fd2d3a7f3261e50a09c9cc2c9757f4051d285cb0047c7ba76095074d28982388",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 5,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.334170+00:00"
+    },
+    {
+      "order": 13,
+      "source": "lang",
+      "destination": "_legacy/lang",
+      "type": "directory",
+      "sha256": "b9d7606d4a78314c84b8a640467aec364a87fba3b93f763ea7c7a0e936a7f5e9",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 4,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.381285+00:00"
+    },
+    {
+      "order": 14,
+      "source": "mobileWarning.html",
+      "destination": "_legacy/mobileWarning.html",
+      "type": "file",
+      "sha256": "d272b41e3c9f5e9b32d29968737d36dd19b6b9c1ec9cda259560d3e879df6956",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 3,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.382524+00:00"
+    },
+    {
+      "order": 15,
+      "source": "script",
+      "destination": "_legacy/script",
+      "type": "directory",
+      "sha256": "aaa6f27fa45c0e0f726218e320afd8d03fae235422c58173d41cd1e20935089b",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 2,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.396045+00:00"
+    },
+    {
+      "order": 16,
+      "source": "tools",
+      "destination": "_legacy/tools",
+      "type": "directory",
+      "sha256": "0228ea837ce88a213781ba56f91fd36391994bca328782fa0b64babbb81ce979",
+      "hashExclusions": [],
+      "archiveResult": "MOVED",
+      "rollbackOrder": 1,
+      "rollbackResult": "PENDING",
+      "movedAt": "2026-07-20T20:41:53.397659+00:00"
+    }
+  ],
+  "inverseOrder": [
+    "tools",
+    "script",
+    "mobileWarning.html",
+    "lang",
+    "index.html",
+    "img",
+    "favicon.ico",
+    "css",
+    "contributing.md",
+    "browserWarning.html",
+    "audio",
+    "Screenshot_4.png",
+    "Screenshot_3.png",
+    "Screenshot_2.png",
+    "Screenshot_1.png",
+    "README.md"
+  ],
+  "archiveResult": "PASS",
+  "rollbackResult": "VERIFIED_NOT_EXECUTED",
+  "decision": "ARCHIVED",
+  "errors": [],
+  "postArchiveEvidence": {
+    "path": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\post-archive-standalone.json",
+    "sha256": "b130d1c47dfe3d5de1584af06266d71d3c2a795eddacf5d59e2a558c95127e0d",
+    "decision": "PASS",
+    "checksPassed": 17,
+    "assertionsPassed": 1230
+  },
+  "rollbackVerification": {
+    "status": "PASS",
+    "method": "inverse-plan preconditions plus Property 21 fixture coverage",
+    "pythonPropertiesStatus": "PASS",
+    "pythonPropertiesLog": "gate-evidence/logs/python-properties.log"
+  },
+  "archiveManifest": {
+    "path": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\tools\\dependency-inventory.json",
+    "sha256": "a3eb51565549fc9e2157a3c2fe666a3e2e73af3a698e4b44e9cc323800d3c48c"
+  },
+  "currentManifest": {
+    "path": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\tools\\dependency-inventory.json",
+    "sha256": "e521cb9acb484a276b6403d45d2075b4528c9435c39d1cd8804f8384b35319db",
+    "validationStatus": "PASS",
+    "moveListSha256": "96cb1371d86d2a3861320f5d6d69cda0e62e0f3d6ceab666b20884f1b221b22a",
+    "boundAt": "2026-07-21T20:35:26.926337+00:00"
+  }
+}

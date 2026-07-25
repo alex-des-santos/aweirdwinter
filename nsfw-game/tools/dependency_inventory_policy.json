@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "git_status": {
+    "allowed_dirty_paths": [
+      ".gitignore",
+      ".kiro",
+      ".vscode",
+      "CLAUDE.md",
+      "README.md",
+      "audio",
+      "browserWarning.html",
+      "contributing.md",
+      "css",
+      "doc/a-dark-room-report.md",
+      "favicon.ico",
+      "img",
+      "index.html",
+      "lang",
+      "mobileWarning.html",
+      "nsfw-game",
+      "package-lock.json",
+      "package.json",
+      "script",
+      "tools/po2js.py",
+      "yarn.lock"
+    ]
+  },
+  "non_movable_allowlist": [
+    ".claude",
+    ".git",
+    ".gitattributes",
+    ".gitignore",
+    ".jshintrc",
+    ".kiro",
+    ".vscode",
+    "_legacy",
+    "CLAUDE.md",
+    "LICENSE.md",
+    "dev-server.js",
+    "doc",
+    "lib",
+    "node_modules",
+    "nsfw-game",
+    "package-lock.json",
+    "package.json"
+  ],
+  "required_references": [],
+  "scan_exclude": [
+    ".venv",
+    "dist",
+    "gate-evidence",
+    "script/g1_bootstrap.js",
+    "test/__pycache__",
+    "test/artifacts/g2-browser-report.json",
+    "test/screenshots",
+    "tools/__pycache__",
+    "tools/dependency_inventory.py",
+    "tools/dependency_inventory_policy.json",
+    "tools/dependency-inventory.json",
+    "tools/dependency-inventory.md",
+    "tools/test_dependency_inventory.py",
+    "tools/test_standalone_tools.py",
+    "tools/vendor_dependencies.py",
+    "tools/test_vendor_dependencies.py",
+    "reference"
+  ],
+  "hash_exclude": {
+    "nsfw-game": [
+      ".venv",
+      "dist",
+      "gate-evidence",
+      "script/g1_bootstrap.js",
+      "test/artifacts/g2-browser-report.json",
+      "test/screenshots",
+      "tools/__pycache__",
+      "tools/dependency-inventory.json",
+      "tools/dependency-inventory.md"
+    ]
+  },
+  "replacement_defaults": {
+    "relative-parent": "copy beneath nsfw-game/ and update the consumer",
+    "parent-served-url": "serve nsfw-game/ as / and use /index.html",
+    "parent-cwd-path": "run the equivalent command from nsfw-game/",
+    "root-server-command": "python tools/static_server.py"
+  },
+  "dependency_metadata": {
+    "../lib/jquery.min.js": {
+      "license": "MIT",
+      "license_evidence": "Embedded jQuery v1.10.1 header points to jquery.org/license.",
+      "proposed_replacement": "vendor/jquery.min.js",
+      "sha256": "345b7805f2990016c9ebb73b4eb27a2955e24f55012d17a95dc4cb45c5d99f15"
+    },
+    "../lib/jquery.color-2.1.2.min.js": {
+      "license": "MIT",
+      "license_evidence": "Embedded jQuery Color 2.1.2 header points to jquery.org/license.",
+      "proposed_replacement": "vendor/jquery.color-2.1.2.min.js",
+      "sha256": "5f9d0060381ad449e96787b33ac3f11ea4be53de0b818dbc6c93e4f15ba8988c"
+    },
+    "../doc/a-dark-room-report.md": {
+      "license": "MPL-2.0 repository content",
+      "license_evidence": "Repository root LICENSE.md and package metadata declare MPL-2.0.",
+      "proposed_replacement": "reference/a-dark-room-report.md",
+      "sha256": "4475253c7b8d20d048efea88b91c213c5778df0cabd3073c013fb7e54f8cfcde"
+    }
+  },
+  "root_items": {
+    ".claude": {
+      "classification": "workspace-required",
+      "evidence": "Active workspace/agent configuration; infrastructure is protected.",
+      "proposed_destination": null
+    },
+    ".git": {
+      "classification": "workspace-required",
+      "evidence": "Version-control metadata explicitly protected by Requirement 14.2.",
+      "proposed_destination": null
+    },
+    ".gitattributes": {
+      "classification": "workspace-required",
+      "evidence": "Repository-wide version-control configuration.",
+      "proposed_destination": null
+    },
+    ".gitignore": {
+      "classification": "workspace-required",
+      "evidence": "Ignore configuration explicitly protected by Requirement 14.2.",
+      "proposed_destination": null
+    },
+    ".jshintrc": {
+      "classification": "workspace-required",
+      "evidence": "Repository JavaScript tooling configuration retained until local tooling is validated.",
+      "proposed_destination": null
+    },
+    ".kiro": {
+      "classification": "workspace-required",
+      "evidence": "Specs and workspace metadata explicitly protected by Requirement 14.2.",
+      "proposed_destination": null
+    },
+    ".vscode": {
+      "classification": "workspace-required",
+      "evidence": "Active editor workspace configuration; preserve at repository root.",
+      "proposed_destination": null
+    },
+    "CLAUDE.md": {
+      "classification": "workspace-required",
+      "evidence": "Active workspace guidance/configuration.",
+      "proposed_destination": null
+    },
+    "LICENSE.md": {
+      "classification": "workspace-required",
+      "evidence": "Legal license evidence required while parent code and references remain.",
+      "proposed_destination": null
+    },
+    "dev-server.js": {
+      "classification": "development-reference",
+      "evidence": "README and browser smoke instructions currently require the parent-root server.",
+      "proposed_destination": "replace with nsfw-game/tools/static_server.py before archival"
+    },
+    "doc": {
+      "classification": "development-reference",
+      "evidence": "nsfw-game context, history, and backlog consume doc/a-dark-room-report.md.",
+      "proposed_destination": "copy maintained report to nsfw-game/reference/ before archival"
+    },
+    "lib": {
+      "classification": "nsfw-runtime",
+      "evidence": "nsfw-game vendors the two licensed libraries still required at startup; the unlicensed Base64 helper was replaced by browser-native APIs.",
+      "proposed_destination": "vendor the two consumed libraries beneath nsfw-game/vendor/"
+    },
+    "node_modules": {
+      "classification": "development-reference",
+      "evidence": "Installed Express dependency backs the currently documented parent-root server.",
+      "proposed_destination": "remove only after Python local server replacement is validated"
+    },
+    "nsfw-game": {
+      "classification": "workspace-required",
+      "evidence": "Target project explicitly protected by Requirement 14.2.",
+      "proposed_destination": null
+    },
+    "_legacy": {
+      "classification": "workspace-required",
+      "evidence": "Archived root content is preserved by the separately recorded rollback plan.",
+      "proposed_destination": null
+    },
+    "package-lock.json": {
+      "classification": "workspace-required",
+      "evidence": "Single npm workspace lock selected by Foundation task 2.1 for exact Node tooling dependencies.",
+      "proposed_destination": null
+    },
+    "package.json": {
+      "classification": "workspace-required",
+      "evidence": "Defines the npm workspace, exact Node/npm versions, and reproducible Foundation commands.",
+      "proposed_destination": null
+    }
+  }
+}

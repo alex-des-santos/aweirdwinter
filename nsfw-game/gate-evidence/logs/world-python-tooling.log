@@ -1,0 +1,12 @@
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe -c "import sys, unittest; sys.path.insert(0, \"tools\"); suite = unittest.defaultTestLoader.loadTestsFromNames([\"test_dependency_inventory\",\"test_foundation_baseline\",\"test_manifest_archiver\",\"test_standalone_gate\",\"test_standalone_tools\",\"test_vendor_dependencies\"]); result = unittest.TextTestRunner().run(suite); raise SystemExit(0 if result.wasSuccessful() else 1)"
+[exitCode=0]
+[stderr]
+...................s......................................127.0.0.1 - - [22/Jul/2026 18:09:27] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:27] code 404, message File not found
+127.0.0.1 - - [22/Jul/2026 18:09:27] "GET /../secret.txt HTTP/1.1" 404 -
+........
+----------------------------------------------------------------------
+Ran 66 tests in 2.221s
+
+OK (skipped=1)
+

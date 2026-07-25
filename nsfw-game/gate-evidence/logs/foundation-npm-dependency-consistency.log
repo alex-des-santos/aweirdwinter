@@ -1,0 +1,5 @@
+the-red-den-workspace@1.0.0 D:\Dev\Reverse_Engeniring\adarkroom
+`-- the-red-den@1.0.0 -> .\nsfw-game
+  `-- fast-check@4.9.0
+    `-- pure-rand@8.4.2
+

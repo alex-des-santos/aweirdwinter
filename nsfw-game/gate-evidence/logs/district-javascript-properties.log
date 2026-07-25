@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: fast-check is resolved at the Foundation-pinned version
+ok 1 - fast-check is resolved at the Foundation-pinned version
+  ---
+  duration_ms: 1.1144
+  type: 'test'
+  ...
+# Subtest: Property 10: scene terminality (seed=104729, cases=250)
+ok 2 - Property 10: scene terminality (seed=104729, cases=250)
+  ---
+  duration_ms: 47.8612
+  type: 'test'
+  ...
+# Subtest: Property 10 examples: malformed graph and threshold definitions are rejected
+ok 3 - Property 10 examples: malformed graph and threshold definitions are rejected
+  ---
+  duration_ms: 2.114
+  type: 'test'
+  ...
+# Subtest: Property 15: save round-trip (seed=15009009, cases=300)
+ok 4 - Property 15: save round-trip (seed=15009009, cases=300)
+  ---
+  duration_ms: 112.558
+  type: 'test'
+  ...
+# Subtest: Property 16: preserving migration (seed=16009109, cases=300)
+ok 5 - Property 16: preserving migration (seed=16009109, cases=300)
+  ---
+  duration_ms: 230.4101
+  type: 'test'
+  ...
+# Subtest: Property 17: unique initialization (seed=17009209, cases=300)
+ok 6 - Property 17: unique initialization (seed=17009209, cases=300)
+  ---
+  duration_ms: 769.35
+  type: 'test'
+  ...
+# Subtest: Property 18: milestone blocking (seed=18009209, cases=500)
+ok 7 - Property 18: milestone blocking (seed=18009209, cases=500)
+  ---
+  duration_ms: 18.915
+  type: 'test'
+  ...
+# Subtest: Property 1: population conservation (seed=10306007, cases=400)
+ok 8 - Property 1: population conservation (seed=10306007, cases=400)
+  ---
+  duration_ms: 51.111
+  type: 'test'
+  ...
+# Subtest: Property 3: income idempotence (seed=30512005, cases=400)
+ok 9 - Property 3: income idempotence (seed=30512005, cases=400)
+  ---
+  duration_ms: 33.9526
+  type: 'test'
+  ...
+# Subtest: Property 4: temporal chunking independence (seed=40512007, cases=400)
+ok 10 - Property 4: temporal chunking independence (seed=40512007, cases=400)
+  ---
+  duration_ms: 34.9963
+  type: 'test'
+  ...
+# Subtest: Property 5: embark conservation (seed=50512004, cases=400)
+ok 11 - Property 5: embark conservation (seed=50512004, cases=400)
+  ---
+  duration_ms: 11.6504
+  type: 'test'
+  ...
+# Subtest: Property 7: world determinism (seed=70512006, cases=400)
+ok 12 - Property 7: world determinism (seed=70512006, cases=400)
+  ---
+  duration_ms: 433.6073
+  type: 'test'
+  ...
+# Subtest: Property 8: spatial safety (seed=80512005, cases=400)
+ok 13 - Property 8: spatial safety (seed=80512005, cases=400)
+  ---
+  duration_ms: 938.5968
+  type: 'test'
+  ...
+# Subtest: Property 9: recoverable progression (seed=90512009, cases=400)
+ok 14 - Property 9: recoverable progression (seed=90512009, cases=400)
+  ---
+  duration_ms: 135.2245
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2952.6965

@@ -1,0 +1,395 @@
+$ "C:\Program Files\nodejs\node.exe" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js
+[exitCode=0]
+TAP version 13
+# Subtest: generated G1 bootstrap exposes hash-bound deeply frozen PASS evidence
+ok 1 - generated G1 bootstrap exposes hash-bound deeply frozen PASS evidence
+  ---
+  duration_ms: 8.3772
+  type: 'test'
+  ...
+# Subtest: absent, FAIL, and reopened G1 evidence generate a locked bootstrap
+ok 2 - absent, FAIL, and reopened G1 evidence generate a locked bootstrap
+  ---
+  duration_ms: 14.9947
+  type: 'test'
+  ...
+# Subtest: payload hash mismatch makes the distributed API return no evidence
+ok 3 - payload hash mismatch makes the distributed API return no evidence
+  ---
+  duration_ms: 4.9482
+  type: 'test'
+  ...
+# Subtest: complete PASS unlocks the next milestone and records aggregate evidence
+ok 4 - complete PASS unlocks the next milestone and records aggregate evidence
+  ---
+  duration_ms: 1.4297
+  type: 'test'
+  ...
+# Subtest: a failed assertion locks the next milestone even when suite statuses say PASS
+ok 5 - a failed assertion locks the next milestone even when suite statuses say PASS
+  ---
+  duration_ms: 0.1761
+  type: 'test'
+  ...
+# Subtest: an incomplete or failed suite locks the next milestone with zero failed assertions
+ok 6 - an incomplete or failed suite locks the next milestone with zero failed assertions
+  ---
+  duration_ms: 0.204
+  type: 'test'
+  ...
+# Subtest: a blocker locks while a non-blocker alone does not
+ok 7 - a blocker locks while a non-blocker alone does not
+  ---
+  duration_ms: 0.264
+  type: 'test'
+  ...
+# Subtest: missing required artifacts are recorded and keep the milestone locked
+ok 8 - missing required artifacts are recorded and keep the milestone locked
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: a gate with no attempted test results is not a complete PASS
+ok 9 - a gate with no attempted test results is not a complete PASS
+  ---
+  duration_ms: 0.13
+  type: 'test'
+  ...
+# Subtest: PASS and FAIL decisions persist complete evidence and next-milestone lock state
+ok 10 - PASS and FAIL decisions persist complete evidence and next-milestone lock state
+  ---
+  duration_ms: 18.1881
+  type: 'test'
+  ...
+# Subtest: a later blocker reopens an affected previous PASS and restores the lock
+ok 11 - a later blocker reopens an affected previous PASS and restores the lock
+  ---
+  duration_ms: 11.4642
+  type: 'test'
+  ...
+# Subtest: critical technical debt routes to the next unpassed applicable gate
+ok 12 - critical technical debt routes to the next unpassed applicable gate
+  ---
+  duration_ms: 11.5906
+  type: 'test'
+  ...
+# Subtest: G0 aggregation requires every capability assertion and required artifact
+ok 13 - G0 aggregation requires every capability assertion and required artifact
+  ---
+  duration_ms: 5.4162
+  type: 'test'
+  ...
+# Subtest: PBT metadata parser retains JavaScript and Python property evidence
+ok 14 - PBT metadata parser retains JavaScript and Python property evidence
+  ---
+  duration_ms: 0.3949
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+ok 15 - final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+  ---
+  duration_ms: 31.9132
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when a required post-archive check is absent
+ok 16 - final G0 aggregation fails closed when a required post-archive check is absent
+  ---
+  duration_ms: 25.8478
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+ok 17 - final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+  ---
+  duration_ms: 24.9877
+  type: 'test'
+  ...
+# Subtest: final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+ok 18 - final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+  ---
+  duration_ms: 224.0176
+  type: 'test'
+  ...
+# Subtest: final G0 requires complete reconciled baseline and post-archive counts
+ok 19 - final G0 requires complete reconciled baseline and post-archive counts
+  ---
+  duration_ms: 170.0827
+  type: 'test'
+  ...
+# Subtest: final G0 preserves separate historical and current archive manifest bindings
+ok 20 - final G0 preserves separate historical and current archive manifest bindings
+  ---
+  duration_ms: 66.7192
+  type: 'test'
+  ...
+# Subtest: final G0 hash-binds and validates package and report artifact contents
+ok 21 - final G0 hash-binds and validates package and report artifact contents
+  ---
+  duration_ms: 35.4925
+  type: 'test'
+  ...
+# Subtest: final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+ok 22 - final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+  ---
+  duration_ms: 44.0355
+  type: 'test'
+  ...
+# Subtest: G1 aggregation records complete District evidence and unlocks World
+ok 23 - G1 aggregation records complete District evidence and unlocks World
+  ---
+  duration_ms: 17.0587
+  type: 'test'
+  ...
+# Subtest: G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+ok 24 - G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+  ---
+  duration_ms: 74.3972
+  type: 'test'
+  ...
+# Subtest: G1 accepts only literal PASS with exitCode zero and zero failed assertions
+ok 25 - G1 accepts only literal PASS with exitCode zero and zero failed assertions
+  ---
+  duration_ms: 86.5275
+  type: 'test'
+  ...
+# Subtest: G1 resultCounts is mandatory, complete, non-negative, and reconciled
+ok 26 - G1 resultCounts is mandatory, complete, non-negative, and reconciled
+  ---
+  duration_ms: 86.6294
+  type: 'test'
+  ...
+# Subtest: G2 exports the canonical scope and aggregates a fully hash-bound PASS for Encounters
+ok 27 - G2 exports the canonical scope and aggregates a fully hash-bound PASS for Encounters
+  ---
+  duration_ms: 212.8652
+  type: 'test'
+  ...
+# Subtest: record-g2 CLI is retired without invoking it
+ok 28 - record-g2 CLI is retired without invoking it
+  ---
+  duration_ms: 0.5426
+  type: 'test'
+  ...
+# Subtest: G2 authorization and recorder factories are absent from the public API
+ok 29 - G2 authorization and recorder factories are absent from the public API
+  ---
+  duration_ms: 0.1094
+  type: 'test'
+  ...
+# Subtest: exported recordGate rejects direct G2 evidence without writing a store
+ok 30 - exported recordGate rejects direct G2 evidence without writing a store
+  ---
+  duration_ms: 213.3758
+  type: 'test'
+  ...
+# Subtest: G2 capability browser assertions are names from the real structured browser report
+ok 31 - G2 capability browser assertions are names from the real structured browser report
+  ---
+  duration_ms: 1.0458
+  type: 'test'
+  ...
+# Subtest: G2 requires an auditable G1 PASS with World Exploration unlocked
+ok 32 - G2 requires an auditable G1 PASS with World Exploration unlocked
+  ---
+  duration_ms: 3337.8575
+  type: 'test'
+  ...
+# Subtest: G2 rejects missing, extra, duplicated, and non-successful canonical checks
+ok 33 - G2 rejects missing, extra, duplicated, and non-successful canonical checks
+  ---
+  duration_ms: 1980.2405
+  type: 'test'
+  ...
+# Subtest: G2 resultCounts is mandatory, complete, typed, zero-failure, and reconciled
+ok 34 - G2 resultCounts is mandatory, complete, typed, zero-failure, and reconciled
+  ---
+  duration_ms: 1499.7611
+  type: 'test'
+  ...
+# Subtest: G2 requires fixed property seeds, null counterexamples, and all required properties
+ok 35 - G2 requires fixed property seeds, null counterexamples, and all required properties
+  ---
+  duration_ms: 673.0042
+  type: 'test'
+  ...
+# Subtest: G2 derives browser capability coverage only from passed structured report assertions
+ok 36 - G2 derives browser capability coverage only from passed structured report assertions
+  ---
+  duration_ms: 228.3642
+  type: 'test'
+  ...
+# Subtest: G2 requires zero missing paths, blockers, and runtime errors
+ok 37 - G2 requires zero missing paths, blockers, and runtime errors
+  ---
+  duration_ms: 661.3814
+  type: 'test'
+  ...
+# Subtest: G2 requires every log, browser report, and real World viewport artifact
+ok 38 - G2 requires every log, browser report, and real World viewport artifact
+  ---
+  duration_ms: 549.8363
+  type: 'test'
+  ...
+# Subtest: G2 rejects absent or wrong bindings and post-binding artifact tampering
+ok 39 - G2 rejects absent or wrong bindings and post-binding artifact tampering
+  ---
+  duration_ms: 651.0786
+  type: 'test'
+  ...
+# Subtest: G2 rejects malformed browser status, counts, runtime, route, metrics, and payload
+ok 40 - G2 rejects malformed browser status, counts, runtime, route, metrics, and payload
+  ---
+  duration_ms: 3384.0572
+  type: 'test'
+  ...
+# Subtest: G2 rejects opaque, array, or incomplete evidence for all eight real browser capabilities
+ok 41 - G2 rejects opaque, array, or incomplete evidence for all eight real browser capabilities
+  ---
+  duration_ms: 1776.7606
+  type: 'test'
+  ...
+# Subtest: G2 requires the exact viewport evidence key set reconciled with screenshot count
+ok 42 - G2 requires the exact viewport evidence key set reconciled with screenshot count
+  ---
+  duration_ms: 460.5928
+  type: 'test'
+  ...
+# Subtest: G2 requires the exact browser seed, generator version, and no fallback
+ok 43 - G2 requires the exact browser seed, generator version, and no fallback
+  ---
+  duration_ms: 661.1408
+  type: 'test'
+  ...
+# Subtest: G2 binds check.log to the authorized artifact and rejects divergence
+ok 44 - G2 binds check.log to the authorized artifact and rejects divergence
+  ---
+  duration_ms: 210.207
+  type: 'test'
+  ...
+# Subtest: G2 rejects logs that omit the exact canonical invocation provenance
+ok 45 - G2 rejects logs that omit the exact canonical invocation provenance
+  ---
+  duration_ms: 216.6614
+  type: 'test'
+  ...
+# Subtest: G2 validates PNG signature, exact IHDR dimensions, and report hash freshness
+ok 46 - G2 validates PNG signature, exact IHDR dimensions, and report hash freshness
+  ---
+  duration_ms: 1264.2156
+  type: 'test'
+  ...
+# Subtest: G2 rejects a counterexample in any extra property log
+ok 47 - G2 rejects a counterexample in any extra property log
+  ---
+  duration_ms: 226.0604
+  type: 'test'
+  ...
+# Subtest: a G2 FAIL keeps Encounters and Setpieces locked
+ok 48 - a G2 FAIL keeps Encounters and Setpieces locked
+  ---
+  duration_ms: 275.3785
+  type: 'test'
+  ...
+# Subtest: G2 environment is allowlisted and strips poisoning case-insensitively
+ok 49 - G2 environment is allowlisted and strips poisoning case-insensitively
+  ---
+  duration_ms: 0.6003
+  type: 'test'
+  ...
+# Subtest: v3 execution identity fails closed for every source, inventory, command, store, and G1 drift
+ok 50 - v3 execution identity fails closed for every source, inventory, command, store, and G1 drift
+  ---
+  duration_ms: 5.3307
+  type: 'test'
+  ...
+# Subtest: locks, run-scoped staging, CAS, atomic replace, and post-commit failures are fail-safe
+ok 51 - locks, run-scoped staging, CAS, atomic replace, and post-commit failures are fail-safe
+  ---
+  duration_ms: 85.927
+  type: 'test'
+  ...
+# Subtest: execute-g2 CLI rejects all path overrides by construction without invoking it
+ok 52 - execute-g2 CLI rejects all path overrides by construction without invoking it
+  ---
+  duration_ms: 0.7775
+  type: 'test'
+  ...
+# PASS: browser (166 passed, 0 failed)
+# PASS: node (1 passed, 0 failed)
+# PASS: javascript-properties (1 passed, 0 failed)
+# PASS: python-properties (1 passed, 0 failed)
+# PASS: gate-evaluator (1 passed, 0 failed)
+# PASS: python-tooling (1 passed, 0 failed)
+# PASS: browser (2 passed, 0 failed)
+# PASS: package-inputs (1 passed, 0 failed)
+# PASS: active-reference-audit (1 passed, 0 failed)
+# PASS: World G2 evidence; 9 passed, 0 failed
+# Subtest: World runner is evidence-only and never imports or mutates the quality store
+ok 53 - World runner is evidence-only and never imports or mutates the quality store
+  ---
+  duration_ms: 1.1117
+  type: 'test'
+  ...
+# Subtest: G2 runner defines each canonical check exactly once without Python property duplication
+ok 54 - G2 runner defines each canonical check exactly once without Python property duplication
+  ---
+  duration_ms: 0.9618
+  type: 'test'
+  ...
+# Subtest: G2 runner parses known formats and rejects unknown or empty exit-zero output
+ok 55 - G2 runner parses known formats and rejects unknown or empty exit-zero output
+  ---
+  duration_ms: 0.947
+  type: 'test'
+  ...
+# Subtest: G2 runner retains strict check-specific parsers
+ok 56 - G2 runner retains strict check-specific parsers
+  ---
+  duration_ms: 0.2764
+  type: 'test'
+  ...
+# Subtest: G2 check records canonical invocation provenance and reconciled counts
+ok 57 - G2 check records canonical invocation provenance and reconciled counts
+  ---
+  duration_ms: 5.5141
+  type: 'test'
+  ...
+# Subtest: G2 evidence hash-binds artifacts and carries only hashed parent provenance
+ok 58 - G2 evidence hash-binds artifacts and carries only hashed parent provenance
+  ---
+  duration_ms: 6.4089
+  type: 'test'
+  ...
+# Subtest: G2 source evidence is durably replaced atomically without temporary residue
+ok 59 - G2 source evidence is durably replaced atomically without temporary residue
+  ---
+  duration_ms: 25.3929
+  type: 'test'
+  ...
+# Subtest: parent context validates complete v3 identity and stores only the nonce hash
+ok 60 - parent context validates complete v3 identity and stores only the nonce hash
+  ---
+  duration_ms: 10.0052
+  type: 'test'
+  ...
+# Subtest: direct World runner without parent context fails before checks and cannot write a gate
+ok 61 - direct World runner without parent context fails before checks and cannot write a gate
+  ---
+  duration_ms: 52.5066
+  type: 'test'
+  ...
+# Subtest: mocked World flow writes run-scoped evidence after all checks with one clean env
+ok 62 - mocked World flow writes run-scoped evidence after all checks with one clean env
+  ---
+  duration_ms: 18.9909
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19622.8777
+

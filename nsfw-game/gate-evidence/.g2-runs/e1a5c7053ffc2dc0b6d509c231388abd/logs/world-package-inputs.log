@@ -1,0 +1,4 @@
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe tools/package_builder.py --check
+[exitCode=0]
+PASS: 43 standalone package inputs are local
+

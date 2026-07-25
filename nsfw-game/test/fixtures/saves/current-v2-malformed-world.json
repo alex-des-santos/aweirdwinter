@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "gameVersion": "1.0",
+    "savedAt": 0,
+    "migrationHistory": []
+  },
+  "expedition": {},
+  "world": {
+    "seed": [],
+    "generatorVersion": 99,
+    "width": 40,
+    "height": 41,
+    "home": { "x": 20, "y": 20 },
+    "position": { "x": -1, "y": 20 },
+    "rows": {},
+    "revealed": {},
+    "visitedLandmarks": {},
+    "clearedLandmarks": {},
+    "landmarks": [],
+    "encounterCounter": -1,
+    "generatedByFallback": "no"
+  }
+}

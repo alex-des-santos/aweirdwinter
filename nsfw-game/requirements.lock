@@ -1,0 +1,5 @@
+# Python 3.13 tooling dependencies. Install with pip --requirement requirements.lock.
+playwright==1.61.0
+greenlet==3.2.4
+pyee==13.0.1
+typing_extensions==4.15.0

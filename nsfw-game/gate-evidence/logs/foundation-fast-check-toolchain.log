@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: fast-check is resolved at the Foundation-pinned version
+ok 1 - fast-check is resolved at the Foundation-pinned version
+  ---
+  duration_ms: 0.6118
+  type: 'test'
+  ...
+# Subtest: Property 10: scene terminality (seed=104729, cases=250)
+ok 2 - Property 10: scene terminality (seed=104729, cases=250)
+  ---
+  duration_ms: 31.0899
+  type: 'test'
+  ...
+# Subtest: Property 10 examples: malformed graph and threshold definitions are rejected
+ok 3 - Property 10 examples: malformed graph and threshold definitions are rejected
+  ---
+  duration_ms: 1.6501
+  type: 'test'
+  ...
+# Subtest: Property 15: save round-trip (seed=15009009, cases=300)
+ok 4 - Property 15: save round-trip (seed=15009009, cases=300)
+  ---
+  duration_ms: 89.7365
+  type: 'test'
+  ...
+# Subtest: Property 16: preserving migration (seed=16009109, cases=300)
+ok 5 - Property 16: preserving migration (seed=16009109, cases=300)
+  ---
+  duration_ms: 147.5041
+  type: 'test'
+  ...
+# Subtest: Property 17: unique initialization (seed=17009209, cases=300)
+ok 6 - Property 17: unique initialization (seed=17009209, cases=300)
+  ---
+  duration_ms: 579.6822
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 933.513

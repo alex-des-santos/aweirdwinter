@@ -1,0 +1,36 @@
+/* Parlour palette — warmer than the Den.
+ * Shares the .location panel class from main.css; only adds overrides.
+ */
+
+/* Header tab colour cycles by candle state */
+#location_parlour.candles-dim        { color: #6a4a3a; border-bottom-color: #4a2a1a; }
+#location_parlour.candles-flickering { color: #b07040; border-bottom-color: #8a4a1a; }
+#location_parlour.candles-warm       { color: #d89060; border-bottom-color: #b06030; }
+#location_parlour.candles-blazing    { color: #ffb070; border-bottom-color: #d07020; }
+
+#location_parlour.selected.candles-blazing {
+  color: #ffd0a0;
+}
+
+/* Panel title accent — distinct from Den */
+#parlourPanel .panel-title {
+  color: #d89060;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+/* Build buttons get a warmer frame */
+#parlourBuildBtns .button {
+  border-color: #8a4a2a;
+  background: linear-gradient(180deg, #2a1a14 0%, #1a0e0a 100%);
+}
+
+#parlourBuildBtns .button:hover {
+  border-color: #d89060;
+}
+
+/* Notification colours — burgundy when from Parlour */
+.notification.parlour {
+  color: #d89060;
+  border-left-color: #8a4a2a;
+}

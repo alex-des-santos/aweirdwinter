@@ -1,0 +1,239 @@
+{
+  "root": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\dist\\pre-archive-extracted",
+  "entry": "index.html",
+  "status": "PASS",
+  "counts": {
+    "scannedFiles": 32,
+    "referencedAssets": 38,
+    "missingPaths": 0,
+    "unsafeReferences": 0
+  },
+  "scannedFiles": [
+    "css/den.css",
+    "css/district.css",
+    "css/main.css",
+    "css/parlour.css",
+    "css/responsive.css",
+    "css/world.css",
+    "index.html",
+    "script/Button.js",
+    "script/content_registry.js",
+    "script/den.js",
+    "script/district.js",
+    "script/district_economy.js",
+    "script/engine.js",
+    "script/events.js",
+    "script/events/den.js",
+    "script/events/district.js",
+    "script/events/global.js",
+    "script/events/parlour.js",
+    "script/expedition_service.js",
+    "script/g1_bootstrap.js",
+    "script/game_coordinator.js",
+    "script/header.js",
+    "script/notifications.js",
+    "script/parlour.js",
+    "script/scheduler.js",
+    "script/startup_audit.js",
+    "script/state_gateway.js",
+    "script/state_manager.js",
+    "script/world.js",
+    "script/world_service.js",
+    "vendor/jquery.color-2.1.2.min.js",
+    "vendor/jquery.min.js"
+  ],
+  "references": [
+    {
+      "path": "css/den.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "css/district.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "css/main.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "css/parlour.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "css/responsive.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "css/world.css",
+      "kind": "html-link-href",
+      "consumer": "index.html"
+    },
+    {
+      "path": "img/woman_1_the_lamplighter.png",
+      "kind": "html-img-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "img/woman_2_the_silversmith.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/den.js"
+    },
+    {
+      "path": "img/woman_3_the_apothecary.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/den.js"
+    },
+    {
+      "path": "img/woman_4_the_widow.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/den.js"
+    },
+    {
+      "path": "img/woman_5_the_patron.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/den.js"
+    },
+    {
+      "path": "img/woman_6_the_stranger.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/den.js"
+    },
+    {
+      "path": "img/woman_7_the_hostess.png",
+      "kind": "javascript-asset",
+      "consumer": "script/events/parlour.js"
+    },
+    {
+      "path": "script/Button.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/content_registry.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/den.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/district.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/district_economy.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/engine.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/events.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/events/den.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/events/district.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/events/global.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/events/parlour.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/expedition_service.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/g1_bootstrap.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/game_coordinator.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/header.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/notifications.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/parlour.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/scheduler.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/startup_audit.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/state_gateway.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/state_manager.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/world.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "script/world_service.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "vendor/jquery.color-2.1.2.min.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    },
+    {
+      "path": "vendor/jquery.min.js",
+      "kind": "html-script-src",
+      "consumer": "index.html"
+    }
+  ],
+  "missingPaths": [],
+  "unsafeReferences": []
+}

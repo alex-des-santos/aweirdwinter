@@ -1,0 +1,554 @@
+$ "C:\Program Files\nodejs\node.exe" test/run.js
+[exitCode=0]
+
+── 0. Registries — automatic discovery and validation
+  ✓ every event from every loaded pool is registered automatically
+  ✓ event ids are globally unique
+  ✓ the complete 25-event catalog retains stable ids
+  ✓ Global, Den, Parlour, and District scopes are represented
+  ✓ event scopes contain 6 Global, 9 Den, 5 Parlour, and 5 District definitions
+  ✓ World registers six stable landmark definitions with ordered prerequisites
+  ✓ T-002 gives the remaining silversmith and widow portraits standalone Den events
+  ✓ runtime event selection admits only Global and active-location scopes
+  ✓ discoverEvents ignores runtime arrays and is idempotent during initialization
+  ✓ all registered content passes ids/scopes/costs/images/transitions validation
+  ✓ a newly declared event pool automatically participates in transition validation
+  ✓ Den, Parlour, District, and World are registered
+  ✓ all locations satisfy id/name/unlock/init/onArrival/dispose contracts
+
+── 0.1 Content validator — rejected definitions
+  ✓ invalid ids are rejected
+  ✓ invalid scopes are rejected
+  ✓ unknown or non-positive costs are rejected
+  ✓ escaping or missing images are rejected
+  ✓ probability gaps and missing destinations are rejected
+  ✓ invalid location ids and missing dispose are rejected
+
+── 0.2 Scene resolver — strings and probability boundaries
+  ✓ a non-terminal string destination resolves directly
+  ✓ the end destination resolves directly
+  ✓ probability map resolves lower interval
+  ✓ probability map resolves exact threshold into next interval
+  ✓ probability map covers values immediately below one
+
+── 0.3 Foundation regressions — locations and shared foundation
+  ✓ the shared resource registry remains wine/coin/charm/cloth only
+  ✓ the complete seven-portrait set remains mapped and present
+  ✓ Den is always the starting unlocked location
+  ✓ Parlour remains locked without its independent feature flag
+  ✓ Parlour feature flag alone cannot bypass the building gate
+  ✓ Parlour unlock requires its persisted feature flag and building
+  ✓ Den arrival preserves established companion level-3 to level-4 progression
+  ✓ Parlour arrival preserves independent hostess progression and shared income
+  ✓ Den and Parlour dispose contracts release lifecycle resources safely
+
+── 0.4 Game Coordinator — lifecycle, travel, and milestone locks
+  ✓ World is locked before G1 evidence and is not initialized
+  ✓ initialize is idempotent
+  ✓ World travel is fail-closed before G1 without side effects
+  ✓ unknown locations reject travel without side effects
+  ✓ a failed G1 keeps World locked without travel side effects
+  ✓ only complete clean G1 District evidence unlocks World
+  ✓ unlocked District travel initializes then delegates to Engine
+  ✓ adjacent location navigation follows registered unlocked order
+  ✓ reopened G1 restores the World lock and blocks travel
+  ✓ distributed bootstrap API is valid, hash-bound, and deeply frozen
+  ✓ standalone bootstrap consumes packaged G1 evidence without fetch or test injection
+  ✓ item and job registries retain stable definitions by id
+  ✓ registered item/job definitions participate in validation
+  ✓ registries reject a second definition with the same id
+
+── 0.5 District — unlock, interface contract, and registries
+  ✓ District is registered before the fourth World location
+  ✓ District remains locked before both its feature and building gate exist
+  ✓ feature flag alone cannot bypass the District building gate
+  ✓ District unlock requires persisted feature and building gate
+  ✓ four shared-resource jobs and five District items are registered
+  ✓ District jobs cover wine, coin, charm, and cloth exactly once
+  ✓ Parlour District gate unlocks the feature one-shot
+
+── 0.6.1 District Economy — population and assignment conservation
+  ✓ threshold zero remains locked until District unlock
+  ✓ unlock creates the documented initial population and capacity
+  ✓ threshold zero and population-four trade unlock fire on initial state
+  ✓ threshold unlocks are one-shot
+  ✓ assign decreases available population without changing total population
+  ✓ assignment beyond available population rejects without mutation
+  ✓ unassign returns workers to the available population
+  ✓ negative and unknown assignments are rejected
+
+── 0.6.2 District Economy — buildings, costs, capacity, and limits
+  ✓ tenement pays documented costs and increases capacity by four
+  ✓ population can grow to new capacity and unlock defense at threshold eight
+  ✓ population growth cannot exceed capacity
+  ✓ building levels stop at their documented maximum
+  ✓ building rejects atomically when a documented resource is insufficient
+
+── 0.6.3 District Economy — thresholds and one-shot progression
+  ✓ population twelve unlocks expedition once without relocking earlier capabilities
+  ✓ normalization does not duplicate already persisted threshold notifications
+
+── 0.6.4 District Economy — defense, losses, and deterministic reduction
+  ✓ watch-post defense mitigates population loss by its documented rating
+  ✓ population loss clamps at zero and preserves conservation
+  ✓ loss reduces assignments deterministically in documented reverse order
+  ✓ oversized loss never creates negative population or assignments
+
+── 0.7 District Economy — temporal production, catch-up, and persistence
+  ✓ assigned jobs produce corresponding Shared Resources at documented intervals
+  ✓ collecting twice at the same timestamp is idempotent
+  ✓ chunked and single collection produce the same stores and timestamps
+  ✓ workroom productivity applies one documented bonus per four assigned workers
+  ✓ offline production is arithmetically capped at the documented 24 hours
+  ✓ collection rejects backwards time without changing persisted stores
+  ✓ production timestamps and District branches remain persistable data
+
+── 0.8 Expedition — loadout, transfer, return, and defeat
+  ✓ valid loadout reports exact weight, capacity, and no missing resources without mutation
+  ✓ missing and excess loadout identifies each blocker and remains unavailable
+  ✓ embark atomically transfers supplies and equipment into an active expedition
+  ✓ safe return conserves all surviving cargo and equipment back into stores
+  ✓ defeat never enters successful return processing and loses only expedition cargo
+  ✓ loot that exceeds capacity rejects without mutating expedition inventory
+
+── 0.9 World — generation, route, movement, landmarks, and recovery
+  ✓ first expedition generates a valid 41x41 versioned map with centered home
+  ✓ generated map has all six landmarks and a recoverable ordered progression route
+  ✓ same seed and generator version reproduce terrain, landmarks, and route exactly
+  ✓ accepted orthogonal move consumes one wine, moves one cell, and reveals radius two
+  ✓ blocked move reports terrain and preserves position, reveal, and supplies byte-for-byte
+  ✓ safe refuge persists a return point and a cleared one-shot revisit outcome
+  ✓ malformed persisted World state regenerates deterministically without mutating its source
+  ✓ World validation rejects arbitrary untrusted shapes without throwing
+  ✓ Expedition validation rejects arbitrary untrusted shapes without throwing
+  ✓ forced fallback is deterministic and preserves all 41x41 route, passability, and landmark invariants
+
+── Scheduler — fake clock and logical timer keys
+  ✓ manual clock starts at the injected timestamp
+  ✓ manual clock does not execute timers before they are due
+  ✓ manual clock executes due callbacks in timestamp order
+  ✓ manual clock reaches the requested final timestamp
+  ✓ manual clock cancellation removes pending callbacks
+  ✓ scheduling the same logical key keeps one pending timer
+  ✓ replacing a logical key prevents the previous callback
+  ✓ replacement callback fires once and removes its key
+  ✓ cancel reports and removes an existing key
+  ✓ cancel is idempotent for a missing key
+  ✓ cancelled scheduler callbacks never fire
+  ✓ scope disposal returns the number of cancelled timers
+  ✓ scope disposal leaves timers from other scopes active
+
+── Scheduler — timestamp restoration and catch-up
+  ✓ restored repeat is immediately due when its timestamp is in the past
+  ✓ restored repeat catches up elapsed income in one arithmetic batch
+  ✓ catch-up advances from the last complete persisted interval
+  ✓ partial intervals do not produce income
+  ✓ the next complete interval produces exactly one further tick
+  ✓ restoring the same income key replaces rather than fans out
+  ✓ a replaced income timer still applies one tick only
+  ✓ an expired restored cooldown resolves once without waiting real time
+
+── Scheduler — injectable deterministic RNG
+  ✓ equal seeds reproduce the same RNG sequence
+  ✓ different seeds produce a different RNG sequence
+  ✓ seeded RNG values remain in [0, 1)
+  ✓ scheduler consumes the injected RNG adapter
+  ✓ scheduler rejects invalid adapter RNG output
+  ✓ scheduler disposal clears all remaining timers
+
+── StateGateway — safe paths and documented defaults
+  ✓ quoted and dotted state paths are read without dynamic evaluation
+  ✓ safe path removal deletes only the selected key
+  ✓ unsafe prototype and executable-style paths are rejected
+  ✓ active state access contains no dynamic code evaluation
+  ✓ empty object save receives schema metadata and optional defaults
+  ✓ documented metadata defaults are deterministic
+
+── StateGateway — contiguous migrations and fixtures
+  ✓ older saves apply every migration in increasing version order
+  ✓ migration registries reject version gaps at construction
+  ✓ current fixture loads without losing progression
+  ✓ current-v1 fixture migrates to schema 2 with World and expedition defaults
+  ✓ current save missing optional branches receives defaults
+  ✓ legacy fixture migrates to redDenState with schema version 1 compatibility and current schema 2
+  ✓ legacy source is removed only after validated migration commit
+  ✓ legacy migration preserves established Den, Parlour, stores, perks, buildings, and config
+  ✓ malformed saves fail recoverably without overwriting source bytes
+  ✓ malformed load blocks incidental saves and notifies recovery choices
+  ✓ recovery export returns an exact compatible backup of preserved source
+  ✓ reset explicitly clears recovery data and re-enables commits
+
+── StateGateway — deep schema-v2 Expedition and World validation
+  ✓ schema-v2 idle Expedition fixture remains valid with an uninitialized World
+  ✓ complete schema-v2 Expedition and World state passes deep validation
+  ✓ all untrusted arrays, maps, statuses, inventory, equipment, coordinates, seed, version, rows, landmarks, visited, cleared, and revealed cases reject without throwing
+  ✓ current-v2-malformed-expedition.json preserves exact source bytes and enters recoverable write-blocked mode
+  ✓ current-v2-malformed-world.json preserves exact source bytes and enters recoverable write-blocked mode
+
+── StateGateway — transactional commit, import, and export
+  ✓ read-back validation failure rolls current save back byte-for-byte
+  ✓ read-back validation failure never alters a legacy source
+  ✓ legacy commit failure preserves source and reports migration failure
+  ✓ legacy removal failure restores the exact source bytes
+  ✓ export/import round-trip preserves schema and unlocked progression
+  ✓ export/import round-trip is semantically identical after defaults
+  ✓ native save codec preserves the established UTF-8 Base64 wire format
+  ✓ native save codec rejects malformed Base64 instead of returning corrupt text
+  ✓ invalid import preserves the previously committed current save
+  ✓ invalid import reports failure without claiming success
+
+── Foundation 2.5 — Parlour gate and scoped UI contracts
+  ✓ Parlour gate is closed before its building exists
+  ✓ unlockParlour rejects the pre-building timer path without side effects
+  ✓ the pre-build wine hint does not unlock Parlour
+  ✓ building Parlour opens the documented unlock gate
+  ✓ repeated unlock does not initialize Parlour twice
+  ✓ Den and Parlour declare exactly one shared storesContainer owner
+  ✓ Den primary selectors are scoped to its panel
+  ✓ Parlour primary selectors are scoped to its panel
+  ✓ Parlour defines one conditional empty-state node
+  ✓ viewport metadata is present
+  ✓ responsive rules cover mobile controls and proportional scene images
+
+── 1. StateManager — set / get / add
+  ✓ set then get returns same value
+  ✓ add increments correctly
+  ✓ stores clamped to 0 (no negatives)
+  ✓ get with noDefault=true returns 0 for missing
+  ✓ get without noDefault returns undefined for missing
+  ✓ values capped at MAX_STORE
+
+── 2. StateManager — NaN guard
+  ✓ add returns 0 on success after NaN reset
+  ✓ value is numeric after NaN recovery
+
+── 3. StateManager — addM / setM
+  ✓ addM sets wine
+  ✓ addM sets charm
+  ✓ setM sets coin
+
+── 4. StateManager — setget / remove
+  ✓ setget returns the newly set value
+  ✓ setget also persists the value
+  ✓ remove erases the key
+
+── 5. StateManager — perks
+  ✓ addPerk persists to character.perks
+  ✓ hasPerk returns true after addPerk
+  ✓ hasPerk returns false for unknown
+
+── 6. Den.CandleEnum — fromInt (all 5 states)
+  ✓ Dead       value=0, text="dead"
+  ✓ Dim        value=1, text="dim"
+  ✓ Flickering value=2, text="flickering"
+  ✓ Warm       value=3, text="warm"
+  ✓ Blazing    value=4, text="blazing"
+  ✓ invalid int returns null
+
+── 7. Den.AtmosEnum — fromInt (all 5 states)
+  ✓ Cold        value=0, text="cold"
+  ✓ Cool        value=1, text="cool"
+  ✓ Comfortable value=2, text="comfortable"
+  ✓ Warm        value=3, text="warm"
+  ✓ Intimate    value=4, text="intimate"
+  ✓ invalid int returns null
+
+── 8. Den.Craftables — structure validation
+  ✓ lounger: type is valid
+  ✓ lounger: cost() returns an object
+  ✓ lounger: cost() has ≥1 resource
+  ✓ lounger: maximum is a positive integer
+  ✓ wardrobe: type is valid
+  ✓ wardrobe: cost() returns an object
+  ✓ wardrobe: cost() has ≥1 resource
+  ✓ wardrobe: maximum is a positive integer
+  ✓ wine rack: type is valid
+  ✓ wine rack: cost() returns an object
+  ✓ wine rack: cost() has ≥1 resource
+  ✓ wine rack: maximum is a positive integer
+  ✓ parlour: type is valid
+  ✓ parlour: cost() returns an object
+  ✓ parlour: cost() has ≥1 resource
+  ✓ parlour: maximum is a positive integer
+  ✓ boutique: type is valid
+  ✓ boutique: cost() returns an object
+  ✓ boutique: cost() has ≥1 resource
+  ✓ boutique: maximum is a positive integer
+  ✓ boudoir: type is valid
+  ✓ boudoir: cost() returns an object
+  ✓ boudoir: cost() has ≥1 resource
+  ✓ boudoir: maximum is a positive integer
+  ✓ club: type is valid
+  ✓ club: cost() returns an object
+  ✓ club: cost() has ≥1 resource
+  ✓ club: maximum is a positive integer
+  ✓ perfume: type is valid
+  ✓ perfume: cost() returns an object
+  ✓ perfume: cost() has ≥1 resource
+  ✓ bribe: type is valid
+  ✓ bribe: cost() returns an object
+  ✓ bribe: cost() has ≥1 resource
+  ✓ evening wear: type is valid
+  ✓ evening wear: cost() returns an object
+  ✓ evening wear: cost() has ≥1 resource
+  ✓ evening wear: maximum is a positive integer
+  ✓ masquerade mask: type is valid
+  ✓ masquerade mask: cost() returns an object
+  ✓ masquerade mask: cost() has ≥1 resource
+  ✓ masquerade mask: maximum is a positive integer
+  ✓ formal attire: type is valid
+  ✓ formal attire: cost() returns an object
+  ✓ formal attire: cost() has ≥1 resource
+  ✓ formal attire: maximum is a positive integer
+  ✓ silk robe: type is valid
+  ✓ silk robe: cost() returns an object
+  ✓ silk robe: cost() has ≥1 resource
+  ✓ silk robe: maximum is a positive integer
+
+── 9. Den.TradeGoods — structure validation
+  ✓ contraband: type is valid
+  ✓ contraband: cost() returns an object
+  ✓ contraband: cost() has ≥1 resource
+  ✓ exotic scent: type is valid
+  ✓ exotic scent: cost() returns an object
+  ✓ exotic scent: cost() has ≥1 resource
+  ✓ rare cloth: type is valid
+  ✓ rare cloth: cost() returns an object
+  ✓ rare cloth: cost() has ≥1 resource
+  ✓ key card: type is valid
+  ✓ key card: cost() returns an object
+  ✓ key card: cost() has ≥1 resource
+  ✓ pass: type is valid
+  ✓ pass: cost() returns an object
+  ✓ pass: cost() has ≥1 resource
+
+── 10. Events.Global — pool structure
+  ✓ is an array
+  ✓ is non-empty
+  ✓ "The Rumour Mill": title is a non-empty string
+  ✓ "The Rumour Mill": isAvailable is a function
+  ✓ "The Rumour Mill": has scenes.start
+  ✓ "A Wandering Musician": title is a non-empty string
+  ✓ "A Wandering Musician": isAvailable is a function
+  ✓ "A Wandering Musician": has scenes.start
+  ✓ "An Unexpected Gift": title is a non-empty string
+  ✓ "An Unexpected Gift": isAvailable is a function
+  ✓ "An Unexpected Gift": has scenes.start
+  ✓ "Rumours": title is a non-empty string
+  ✓ "Rumours": isAvailable is a function
+  ✓ "Rumours": has scenes.start
+  ✓ "A Passing Merchant": title is a non-empty string
+  ✓ "A Passing Merchant": isAvailable is a function
+  ✓ "A Passing Merchant": has scenes.start
+  ✓ "An Unwelcome Visitor": title is a non-empty string
+  ✓ "An Unwelcome Visitor": isAvailable is a function
+  ✓ "An Unwelcome Visitor": has scenes.start
+
+── 11. Events.Den — pool structure
+  ✓ is an array
+  ✓ is non-empty
+  ✓ "The Lamplighter": title is a non-empty string
+  ✓ "The Lamplighter": isAvailable is a function
+  ✓ "The Lamplighter": has scenes.start
+  ✓ "The Last Bottle": title is a non-empty string
+  ✓ "The Last Bottle": isAvailable is a function
+  ✓ "The Last Bottle": has scenes.start
+  ✓ "She Stays": title is a non-empty string
+  ✓ "She Stays": isAvailable is a function
+  ✓ "She Stays": has scenes.start
+  ✓ "Behind the Curtain": title is a non-empty string
+  ✓ "Behind the Curtain": isAvailable is a function
+  ✓ "Behind the Curtain": has scenes.start
+  ✓ "A Toast": title is a non-empty string
+  ✓ "A Toast": isAvailable is a function
+  ✓ "A Toast": has scenes.start
+  ✓ "The Wardrobe Suggests": title is a non-empty string
+  ✓ "The Wardrobe Suggests": isAvailable is a function
+  ✓ "The Wardrobe Suggests": has scenes.start
+  ✓ "The Stranger": title is a non-empty string
+  ✓ "The Stranger": isAvailable is a function
+  ✓ "The Stranger": has scenes.start
+  ✓ "Silver at Dawn": title is a non-empty string
+  ✓ "Silver at Dawn": isAvailable is a function
+  ✓ "Silver at Dawn": has scenes.start
+  ✓ "The Widow's Ledger": title is a non-empty string
+  ✓ "The Widow's Ledger": isAvailable is a function
+  ✓ "The Widow's Ledger": has scenes.start
+
+── 12. Scene structure — text / buttons / loot integrity
+  ✓ Global/"The Rumour Mill"/start: text is an array
+  ✓ Global/"The Rumour Mill"/start: text has ≥1 entry
+  ✓ Global/"The Rumour Mill"/start: buttons is object
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": has text string
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": cost is an object
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": cost["coin"] is a positive number
+  ✓ Global/"The Rumour Mill"/start/btn:"stay_quiet": has text string
+  ✓ Global/"A Wandering Musician"/start: text is an array
+  ✓ Global/"A Wandering Musician"/start: text has ≥1 entry
+  ✓ Global/"A Wandering Musician"/start: buttons is object
+  ✓ Global/"A Wandering Musician"/start/btn:"listen": has text string
+  ✓ Global/"A Wandering Musician"/start/btn:"decline": has text string
+  ✓ Global/"An Unexpected Gift"/start: text is an array
+  ✓ Global/"An Unexpected Gift"/start: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/start: buttons is object
+  ✓ Global/"An Unexpected Gift"/start/btn:"open": has text string
+  ✓ Global/"An Unexpected Gift"/start/btn:"ignore": has text string
+  ✓ Global/"An Unexpected Gift"/wine: text is an array
+  ✓ Global/"An Unexpected Gift"/wine: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/wine: buttons is object
+  ✓ Global/"An Unexpected Gift"/wine/btn:"done": has text string
+  ✓ Global/"An Unexpected Gift"/charm: text is an array
+  ✓ Global/"An Unexpected Gift"/charm: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/charm: buttons is object
+  ✓ Global/"An Unexpected Gift"/charm/btn:"done": has text string
+  ✓ Global/"An Unexpected Gift"/coin: text is an array
+  ✓ Global/"An Unexpected Gift"/coin: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/coin: buttons is object
+  ✓ Global/"An Unexpected Gift"/coin/btn:"done": has text string
+  ✓ Global/"Rumours"/start: text is an array
+  ✓ Global/"Rumours"/start: text has ≥1 entry
+  ✓ Global/"Rumours"/start: buttons is object
+  ✓ Global/"Rumours"/start/btn:"listen": has text string
+  ✓ Global/"Rumours"/start/btn:"dismiss": has text string
+  ✓ Global/"Rumours"/good: text is an array
+  ✓ Global/"Rumours"/good: text has ≥1 entry
+  ✓ Global/"Rumours"/good: buttons is object
+  ✓ Global/"Rumours"/good/btn:"done": has text string
+  ✓ Global/"Rumours"/bad: text is an array
+  ✓ Global/"Rumours"/bad: text has ≥1 entry
+  ✓ Global/"Rumours"/bad: buttons is object
+  ✓ Global/"Rumours"/bad/btn:"care": has text string
+  ✓ Global/"Rumours"/bad/btn:"shrug": has text string
+  ✓ Global/"A Passing Merchant"/start: text is an array
+  ✓ Global/"A Passing Merchant"/start: text has ≥1 entry
+  ✓ Global/"A Passing Merchant"/start: buttons is object
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": has text string
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": cost is an object
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": cost["coin"] is a positive number
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": has text string
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": cost is an object
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": cost["coin"] is a positive number
+  ✓ Global/"A Passing Merchant"/start/btn:"decline": has text string
+  ✓ Global/"An Unwelcome Visitor"/start: text is an array
+  ✓ Global/"An Unwelcome Visitor"/start: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/start: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"confront": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": cost is an object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": cost["charm"] is a positive number
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": cost is an object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": cost["coin"] is a positive number
+  ✓ Global/"An Unwelcome Visitor"/win: text is an array
+  ✓ Global/"An Unwelcome Visitor"/win: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/win: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/win/btn:"done": has text string
+  ✓ Global/"An Unwelcome Visitor"/draw: text is an array
+  ✓ Global/"An Unwelcome Visitor"/draw: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/draw: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/draw/btn:"done": has text string
+  ✓ Global/"An Unwelcome Visitor"/lose: text is an array
+  ✓ Global/"An Unwelcome Visitor"/lose: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/lose: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/lose/btn:"done": has text string
+  ✓ Den/"The Lamplighter"/start: text is an array
+  ✓ Den/"The Lamplighter"/start: text has ≥1 entry
+  ✓ Den/"The Lamplighter"/start: buttons is object
+  ✓ Den/"The Lamplighter"/start/btn:"answer": has text string
+  ✓ Den/"The Lamplighter"/start/btn:"wait": has text string
+  ✓ Den/"The Lamplighter"/invited: text is an array
+  ✓ Den/"The Lamplighter"/invited: text has ≥1 entry
+  ✓ Den/"The Lamplighter"/invited: buttons is object
+  ✓ Den/"The Lamplighter"/invited/btn:"done": has text string
+  ✓ Den/"The Last Bottle"/start: text is an array
+  ✓ Den/"The Last Bottle"/start: text has ≥1 entry
+  ✓ Den/"The Last Bottle"/start: buttons is object
+  ✓ Den/"The Last Bottle"/start/btn:"conserve": has text string
+  ✓ Den/"The Last Bottle"/start/btn:"use": has text string
+  ✓ Den/"She Stays"/start: text is an array
+  ✓ Den/"She Stays"/start: text has ≥1 entry
+  ✓ Den/"She Stays"/start: buttons is object
+  ✓ Den/"She Stays"/start/btn:"welcome": has text string
+  ✓ Den/"She Stays"/start/btn:"noncommittal": has text string
+  ✓ Den/"Behind the Curtain"/start: text is an array
+  ✓ Den/"Behind the Curtain"/start: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/start: buttons is object
+  ✓ Den/"Behind the Curtain"/start/btn:"enter": has text string
+  ✓ Den/"Behind the Curtain"/start/btn:"not_now": has text string
+  ✓ Den/"Behind the Curtain"/outcome_a: text is an array
+  ✓ Den/"Behind the Curtain"/outcome_a: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/outcome_a: buttons is object
+  ✓ Den/"Behind the Curtain"/outcome_a/btn:"done": has text string
+  ✓ Den/"Behind the Curtain"/outcome_b: text is an array
+  ✓ Den/"Behind the Curtain"/outcome_b: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/outcome_b: buttons is object
+  ✓ Den/"Behind the Curtain"/outcome_b/btn:"done": has text string
+  ✓ Den/"A Toast"/start: text is an array
+  ✓ Den/"A Toast"/start: text has ≥1 entry
+  ✓ Den/"A Toast"/start: buttons is object
+  ✓ Den/"A Toast"/start/btn:"cheers": has text string
+  ✓ Den/"A Toast"/start/btn:"cheers": cost is an object
+  ✓ Den/"A Toast"/start/btn:"cheers": cost["wine"] is a positive number
+  ✓ Den/"A Toast"/start/btn:"decline": has text string
+  ✓ Den/"The Wardrobe Suggests"/start: text is an array
+  ✓ Den/"The Wardrobe Suggests"/start: text has ≥1 entry
+  ✓ Den/"The Wardrobe Suggests"/start: buttons is object
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": has text string
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": cost is an object
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": cost["charm"] is a positive number
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"not_yet": has text string
+  ✓ Den/"The Stranger"/start: text is an array
+  ✓ Den/"The Stranger"/start: text has ≥1 entry
+  ✓ Den/"The Stranger"/start: buttons is object
+  ✓ Den/"The Stranger"/start/btn:"welcome": has text string
+  ✓ Den/"The Stranger"/start/btn:"refused": has text string
+  ✓ Den/"Silver at Dawn"/start: text is an array
+  ✓ Den/"Silver at Dawn"/start: text has ≥1 entry
+  ✓ Den/"Silver at Dawn"/start: buttons is object
+  ✓ Den/"Silver at Dawn"/start/btn:"keep-cup": has text string
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": has text string
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": cost is an object
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": cost["coin"] is a positive number
+  ✓ Den/"The Widow's Ledger"/start: text is an array
+  ✓ Den/"The Widow's Ledger"/start: text has ≥1 entry
+  ✓ Den/"The Widow's Ledger"/start: buttons is object
+  ✓ Den/"The Widow's Ledger"/start/btn:"read-names": has text string
+  ✓ Den/"The Widow's Ledger"/start/btn:"leave-closed": has text string
+
+── 13. nextScene probability maps — keys in (0, 1], max key === 1
+  ✓ Global/"An Unexpected Gift"/start/"open": all probability keys are 0–1
+  ✓ Global/"An Unexpected Gift"/start/"open": max key equals 1.0
+  ✓ Global/"An Unexpected Gift"/start/"open": all nextScene values are strings
+  ✓ Global/"Rumours"/start/"listen": all probability keys are 0–1
+  ✓ Global/"Rumours"/start/"listen": max key equals 1.0
+  ✓ Global/"Rumours"/start/"listen": all nextScene values are strings
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": all probability keys are 0–1
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": max key equals 1.0
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": all nextScene values are strings
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": all probability keys are 0–1
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": max key equals 1.0
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": all nextScene values are strings
+  ✓ Den/"Behind the Curtain"/start/"enter": all probability keys are 0–1
+  ✓ Den/"Behind the Curtain"/start/"enter": max key equals 1.0
+  ✓ Den/"Behind the Curtain"/start/"enter": all nextScene values are strings
+
+── 14. nextScene references — target scenes exist in same event
+  ✓ Global/"An Unexpected Gift"/start/"open" → "coin" scene exists
+  ✓ Global/"An Unexpected Gift"/start/"open" → "wine" scene exists
+  ✓ Global/"An Unexpected Gift"/start/"open" → "charm" scene exists
+  ✓ Global/"Rumours"/start/"listen" → "bad" scene exists
+  ✓ Global/"Rumours"/start/"listen" → "good" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "lose" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "win" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "draw" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out" → "draw" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out" → "win" scene exists
+  ✓ Den/"The Lamplighter"/start/"answer" → "invited" scene exists
+  ✓ Den/"Behind the Curtain"/start/"enter" → "outcome_b" scene exists
+  ✓ Den/"Behind the Curtain"/start/"enter" → "outcome_a" scene exists
+
+──────────────────────────────────────────────────
+  Results: 476 passed, 0 failed
+──────────────────────────────────────────────────
+
+

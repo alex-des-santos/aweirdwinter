@@ -1,16 +1,27 @@
 {
-  "name": "adarkroom",
-  "type": "module",
+  "name": "the-red-den-workspace",
   "version": "1.0.0",
   "private": true,
-  "repository": "git@github.com:doublespeakgames/adarkroom.git",
-  "author": "Michael Townsend <michael@doublespeakgames.com>",
-  "license": "MPL-2.0",
-  "scripts": {
-    "start": "node dev-server.js",
-    "update_pot": "pybabel extract -F lang/babel.cfg -c \"TRANSLATORS\" script -o lang/adarkroom.pot"
+  "workspaces": [
+    "nsfw-game"
+  ],
+  "engines": {
+    "node": "22.20.0"
   },
-  "dependencies": {
-    "express": "^4.17.1"
+  "packageManager": "npm@10.9.3",
+  "scripts": {
+    "bootstrap": "npm ci && npm run bootstrap:python --workspace=the-red-den",
+    "test:baseline": "npm run test:baseline --workspace=the-red-den",
+    "test:node": "npm run test:node --workspace=the-red-den",
+    "test:fast-check": "npm run test:fast-check --workspace=the-red-den",
+    "test:properties": "npm run test:properties --workspace=the-red-den",
+    "test:browser": "npm run test:browser --workspace=the-red-den",
+    "test:python": "npm run test:python --workspace=the-red-den",
+    "test:gate": "npm run test:gate --workspace=the-red-den",
+    "test:canonical": "npm run test:canonical --workspace=the-red-den",
+    "test:g0": "npm run test:g0 --workspace=the-red-den",
+    "test:g1": "npm run test:g1 --workspace=the-red-den",
+    "test:g2": "npm run test:g2 --workspace=the-red-den",
+    "test:g3": "npm run test:g3 --workspace=the-red-den"
   }
 }

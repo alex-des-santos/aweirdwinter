@@ -1,0 +1,3261 @@
+{
+  "schema": "the-red-den/g2-browser-audit-v2",
+  "status": "PASS",
+  "scope": "Expedition and World only",
+  "encounters": false,
+  "excludedClaims": {
+    "defeat": false,
+    "loot": false,
+    "setpiece": false
+  },
+  "gateRecorded": false,
+  "command": ".venv\\Scripts\\python.exe test\\verify_g2_browser.py",
+  "counts": {
+    "assertions": 90,
+    "passed": 90,
+    "failed": 0,
+    "blockers": 0,
+    "screenshots": 3,
+    "seeds": 1,
+    "journeysExecuted": 15,
+    "capabilities": 8,
+    "capabilitiesPassed": 8,
+    "capabilitiesFailed": 0,
+    "consoleErrors": 0,
+    "runtimeErrors": 0,
+    "externalRequests": 0
+  },
+  "reconciliation": {
+    "assertions": true,
+    "capabilities": true,
+    "blockers": true,
+    "screenshots": true,
+    "capabilityNamesUnique": true,
+    "capabilityInventoryComplete": true
+  },
+  "capabilities": [
+    {
+      "name": "public-dom-embark",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "action": "DOM #worldEmbark click",
+        "status": "active"
+      }
+    },
+    {
+      "name": "public-dom-movement",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "action": "DOM #world_move_east click",
+        "manhattanDelta": 1,
+        "wineBefore": 30,
+        "wineAfter": 29
+      }
+    },
+    {
+      "name": "public-dom-safe-landmark",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "action": "DOM #worldLandmark click",
+        "landmarkStatus": "cleared",
+        "reachability": {
+          "selector": "#worldLandmark",
+          "exists": true,
+          "scrollIntoViewIfNeeded": true,
+          "rect": {
+            "left": 516,
+            "top": 494,
+            "right": 646,
+            "bottom": 538,
+            "width": 130,
+            "height": 44
+          },
+          "panelRect": {
+            "left": 333,
+            "top": 30,
+            "right": 1033,
+            "bottom": 768,
+            "width": 700,
+            "height": 738
+          },
+          "viewportIntersection": {
+            "horizontalPixels": 130,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "panelIntersection": {
+            "horizontalPixels": 130,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "display": "inline-block",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "disabled": false,
+          "disabledClass": false,
+          "ariaDisabled": null,
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "panel": {
+            "clientWidth": 700,
+            "clientHeight": 738,
+            "scrollWidth": 700,
+            "scrollHeight": 738,
+            "scrollLeft": 0,
+            "scrollTop": 0
+          }
+        },
+        "revisit": {
+          "action": "DOM #worldLandmark click after real reload",
+          "notificationExpected": "only the cleared rooms remain. they do not ask twice.",
+          "notificationsObserved": [
+            "only the cleared rooms remain. they do not ask twice."
+          ],
+          "clearedLandmarksBefore": [
+            "lantern-house"
+          ],
+          "clearedLandmarksAfter": [
+            "lantern-house"
+          ],
+          "visitedLandmarksBefore": [
+            "lantern-house"
+          ],
+          "visitedLandmarksAfter": [
+            "lantern-house"
+          ],
+          "clearedLandmarksUnchanged": true,
+          "visitedLandmarksUnchanged": true,
+          "expeditionUnchanged": true,
+          "stateErrors": [],
+          "replay": false
+        },
+        "replay": false
+      }
+    },
+    {
+      "name": "public-dom-safe-return",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "action": "DOM #worldReturn click",
+        "status": "returned",
+        "reachability": {
+          "selector": "#worldReturn",
+          "exists": true,
+          "scrollIntoViewIfNeeded": true,
+          "rect": {
+            "left": 503,
+            "top": 50,
+            "right": 623,
+            "bottom": 94,
+            "width": 120,
+            "height": 44
+          },
+          "panelRect": {
+            "left": 333,
+            "top": 30,
+            "right": 1033,
+            "bottom": 768,
+            "width": 700,
+            "height": 738
+          },
+          "viewportIntersection": {
+            "horizontalPixels": 120,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "panelIntersection": {
+            "horizontalPixels": 120,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "disabled": false,
+          "disabledClass": false,
+          "ariaDisabled": null,
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "panel": {
+            "clientWidth": 700,
+            "clientHeight": 738,
+            "scrollWidth": 700,
+            "scrollHeight": 738,
+            "scrollLeft": 0,
+            "scrollTop": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "wine-insufficient-public-byte-exact",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "actions": [
+          "DOM #worldEmbark click with 1 wine",
+          "DOM #world_move_east click",
+          "DOM #world_move_east click"
+        ],
+        "stateByteExact": true,
+        "saveByteExact": true,
+        "notificationObserved": "the last measure of wine is gone."
+      }
+    },
+    {
+      "name": "vertical-reachability-and-action-360x640",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "isolatedContext": true,
+        "viewport": {
+          "width": 360,
+          "height": 640
+        },
+        "panel": {
+          "clientWidth": 360,
+          "clientHeight": 552,
+          "scrollWidth": 360,
+          "scrollHeight": 859,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 8,
+              "top": 100,
+              "right": 108,
+              "bottom": 144,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 1021,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 212,
+              "top": 445.9375,
+              "right": 260,
+              "bottom": 489.9375,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 307
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 21,
+              "top": 501.9375,
+              "right": 151,
+              "bottom": 545.9375,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 307
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 8,
+              "top": 100,
+              "right": 128,
+              "bottom": 144,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        }
+      }
+    },
+    {
+      "name": "vertical-reachability-and-action-768x1024",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "isolatedContext": true,
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "panel": {
+          "clientWidth": 700,
+          "clientHeight": 994,
+          "scrollWidth": 700,
+          "scrollHeight": 994,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 204,
+              "top": 50,
+              "right": 304,
+              "bottom": 94,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 416,
+              "top": 438,
+              "right": 464,
+              "bottom": 482,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 217,
+              "top": 494,
+              "right": 347,
+              "bottom": 538,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 204,
+              "top": 50,
+              "right": 324,
+              "bottom": 94,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        }
+      }
+    },
+    {
+      "name": "vertical-reachability-and-action-1366x768",
+      "interaction": "playwright-dom-click",
+      "actionObserved": true,
+      "evidence": {
+        "isolatedContext": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "panel": {
+          "clientWidth": 700,
+          "clientHeight": 738,
+          "scrollWidth": 700,
+          "scrollHeight": 738,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 503,
+              "top": 50,
+              "right": 603,
+              "bottom": 94,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 750,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 715,
+              "top": 438,
+              "right": 763,
+              "bottom": 482,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 516,
+              "top": 494,
+              "right": 646,
+              "bottom": 538,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 503,
+              "top": 50,
+              "right": 623,
+              "bottom": 94,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        }
+      }
+    }
+  ],
+  "blockers": [],
+  "journeysExecuted": [
+    {
+      "id": "fixture:current-v1.json",
+      "detail": {
+        "runtimeLabel": "current-v1 migration"
+      }
+    },
+    {
+      "id": "fixture:legacy-v0.json",
+      "detail": {
+        "runtimeLabel": "legacy-v0 migration"
+      }
+    },
+    {
+      "id": "fixture:current-v2-malformed-world.json",
+      "detail": {
+        "runtimeLabel": "malformed-world recovery"
+      }
+    },
+    {
+      "id": "deterministic-world-generation",
+      "detail": {
+        "api": "WorldService.loadOrGenerate",
+        "requestedSeed": "g2-browser-audit-v1",
+        "observedSeed": "g2-browser-audit-v1",
+        "generatorVersion": 1,
+        "generatedByFallback": false
+      }
+    },
+    {
+      "id": "atomic-embark-dom",
+      "detail": {
+        "seed": "g2-browser-audit-v1"
+      }
+    },
+    {
+      "id": "movement-and-visibility-dom",
+      "detail": {
+        "direction": "east"
+      }
+    },
+    {
+      "id": "landmark-activation-dom",
+      "detail": {
+        "landmark": "lantern-house",
+        "moves": 3,
+        "replay": false
+      }
+    },
+    {
+      "id": "real-reload",
+      "detail": {
+        "active": "world",
+        "panels": 1
+      }
+    },
+    {
+      "id": "recoverable-progression-route",
+      "detail": {
+        "exists": true,
+        "length": 25
+      }
+    },
+    {
+      "id": "safe-return-dom",
+      "detail": {
+        "status": "returned",
+        "active": "district"
+      }
+    },
+    {
+      "id": "save-metrics",
+      "detail": {
+        "serializeSamples": 200,
+        "parseSamples": 200
+      }
+    },
+    {
+      "id": "isolated-viewport-360x640",
+      "detail": {
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "movement": "#world_move_east"
+      }
+    },
+    {
+      "id": "isolated-viewport-768x1024",
+      "detail": {
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "movement": "#world_move_east"
+      }
+    },
+    {
+      "id": "isolated-viewport-1366x768",
+      "detail": {
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "movement": "#world_move_east"
+      }
+    },
+    {
+      "id": "wine-insufficient-dom",
+      "detail": [
+        "DOM #worldEmbark click with 1 wine",
+        "DOM #world_move_east click",
+        "DOM #world_move_east click"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "section": "fixture migration",
+      "name": "current-v1 migrates through the runtime to schema 3",
+      "passed": true,
+      "detail": "{\"expedition\": {}, \"migrationHistory\": [\"1-to-2\", \"2-to-3\"], \"parlour\": true, \"schemaVersion\": 3, \"stored\": {\"character\": {\"perks\": {\"silver tongue\": true}}, \"combat\": {}, \"config\": {\"asciiMode\": true}, \"cooldown\": {}, \"district\": {}, \"encounter\": {}, \"expedition\": {}, \"features\": {\"location\": {\"den\": true, \"parlour\": true}}, \"game\": {\"atmosphere\": {\"text\": \"cold\", \"value\": 0}, \"buildings\": {\"parlour\": 1}, \"candles\": {\"text\": \"warm\", \"value\": 3}, \"parlour\": {\"atmosphere\": {\"text\": \"cold\", \"value\": 0}, \"candles\": {\"text\": \"dead\", \"value\": 0}, \"companion\": {\"level\": 2}}, \"splashSeen\": true}, \"income\": {}, \"meta\": {\"gameVersion\": \"1.0\", \"migrationHistory\": [\"1-to-2\", \"2-to-3\"], \"savedAt\": 0, \"schemaVersion\": 3}, \"setpieces\": {}, \"stores\": {\"charm\": 12, \"cloth\": 5, \"coin\": 9, \"wine\": 44}, \"timers\": {\"events\": {\"nextEventAt\": 1784754762420}}, \"world\": {}}, \"wine\": 44, \"world\": {}}"
+    },
+    {
+      "section": "fixture migration",
+      "name": "current-v1 preserves progression and adds World defaults",
+      "passed": true,
+      "detail": "{\"expedition\": {}, \"migrationHistory\": [\"1-to-2\", \"2-to-3\"], \"parlour\": true, \"schemaVersion\": 3, \"stored\": {\"character\": {\"perks\": {\"silver tongue\": true}}, \"combat\": {}, \"config\": {\"asciiMode\": true}, \"cooldown\": {}, \"district\": {}, \"encounter\": {}, \"expedition\": {}, \"features\": {\"location\": {\"den\": true, \"parlour\": true}}, \"game\": {\"atmosphere\": {\"text\": \"cold\", \"value\": 0}, \"buildings\": {\"parlour\": 1}, \"candles\": {\"text\": \"warm\", \"value\": 3}, \"parlour\": {\"atmosphere\": {\"text\": \"cold\", \"value\": 0}, \"candles\": {\"text\": \"dead\", \"value\": 0}, \"companion\": {\"level\": 2}}, \"splashSeen\": true}, \"income\": {}, \"meta\": {\"gameVersion\": \"1.0\", \"migrationHistory\": [\"1-to-2\", \"2-to-3\"], \"savedAt\": 0, \"schemaVersion\": 3}, \"setpieces\": {}, \"stores\": {\"charm\": 12, \"cloth\": 5, \"coin\": 9, \"wine\": 44}, \"timers\": {\"events\": {\"nextEventAt\": 1784754762420}}, \"world\": {}}, \"wine\": 44, \"world\": {}}"
+    },
+    {
+      "section": "fixture migration",
+      "name": "current-v1 migration is committed to localStorage",
+      "passed": true,
+      "detail": "{\"gameVersion\": \"1.0\", \"migrationHistory\": [\"1-to-2\", \"2-to-3\"], \"savedAt\": 0, \"schemaVersion\": 3}"
+    },
+    {
+      "section": "runtime health",
+      "name": "current-v1 migration has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "current-v1 migration has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "current-v1 migration has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "current-v1 migration has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "current-v1 migration has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "fixture migration",
+      "name": "legacy-v0 migrates contiguously to schema 3",
+      "passed": true,
+      "detail": "{\"charm\": 12, \"currentExists\": true, \"legacyRemoved\": true, \"migrationHistory\": [\"0-to-1\", \"1-to-2\", \"2-to-3\"], \"parlour\": true, \"schemaVersion\": 3, \"wine\": 44}"
+    },
+    {
+      "section": "fixture migration",
+      "name": "legacy-v0 preserves progression and commits before source removal",
+      "passed": true,
+      "detail": "{\"charm\": 12, \"currentExists\": true, \"legacyRemoved\": true, \"migrationHistory\": [\"0-to-1\", \"1-to-2\", \"2-to-3\"], \"parlour\": true, \"schemaVersion\": 3, \"wine\": 44}"
+    },
+    {
+      "section": "runtime health",
+      "name": "legacy-v0 migration has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "legacy-v0 migration has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "legacy-v0 migration has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "legacy-v0 migration has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "legacy-v0 migration has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "fixture recovery",
+      "name": "malformed World source is preserved byte-for-byte",
+      "passed": true,
+      "detail": "{\"afterSame\": true, \"backupExact\": true, \"beforeSame\": true, \"recovery\": [\"import\", \"reset\", \"compatible-backup\"], \"saveRejected\": true, \"writeBlocked\": true}"
+    },
+    {
+      "section": "fixture recovery",
+      "name": "malformed World blocks writes with documented recovery choices",
+      "passed": true,
+      "detail": "{\"afterSame\": true, \"backupExact\": true, \"beforeSame\": true, \"recovery\": [\"import\", \"reset\", \"compatible-backup\"], \"saveRejected\": true, \"writeBlocked\": true}"
+    },
+    {
+      "section": "fixture recovery",
+      "name": "compatible backup exports the exact preserved source",
+      "passed": true,
+      "detail": "{\"afterSame\": true, \"backupExact\": true, \"beforeSame\": true, \"recovery\": [\"import\", \"reset\", \"compatible-backup\"], \"saveRejected\": true, \"writeBlocked\": true}"
+    },
+    {
+      "section": "runtime health",
+      "name": "malformed-world recovery has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "malformed-world recovery has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "malformed-world recovery has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "malformed-world recovery has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "malformed-world recovery has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "deterministic setup",
+      "name": "packaged G1 evidence opens the coordinator World lock",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"bootstrapValid\": true, \"districtInitialized\": true, \"encountersLoaded\": true, \"fallback\": false, \"generated\": true, \"generatedOk\": true, \"generatorRuleVersion\": 1, \"generatorVersion\": 1, \"initialized\": false, \"requestedSeed\": \"g2-browser-audit-v1\", \"runtimePath\": {\"baseUri\": \"http://127.0.0.1:53614/index.html\", \"documentUrl\": \"http://127.0.0.1:53614/index.html\", \"pathname\": \"/index.html\", \"scriptPaths\": [\"/script/startup_audit.js\", \"/script/g1_bootstrap.js\", \"/vendor/jquery.min.js\", \"/vendor/jquery.color-2.1.2.min.js\", \"/script/scheduler.js\", \"/script/state_gateway.js\", \"/script/Button.js\", \"/script/engine.js\", \"/script/state_manager.js\", \"/script/header.js\", \"/script/notifications.js\", \"/script/content_registry.js\", \"/script/game_coordinator.js\", \"/script/district_economy.js\", \"/script/expedition_service.js\", \"/script/world_service.js\", \"/script/combat_service.js\", \"/script/events/encounters.js\", \"/script/events/setpieces.js\", \"/script/events.js\", \"/script/den.js\", \"/script/parlour.js\", \"/script/district.js\", \"/script/world.js\", \"/script/events/global.js\", \"/script/events/den.js\", \"/script/events/parlour.js\", \"/script/events/district.js\"]}, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"travelOk\": true, \"worldErrors\": [], \"worldUnlocked\": true}"
+    },
+    {
+      "section": "deterministic setup",
+      "name": "real generator accepts the exact registered seed without fallback",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"bootstrapValid\": true, \"districtInitialized\": true, \"encountersLoaded\": true, \"fallback\": false, \"generated\": true, \"generatedOk\": true, \"generatorRuleVersion\": 1, \"generatorVersion\": 1, \"initialized\": false, \"requestedSeed\": \"g2-browser-audit-v1\", \"runtimePath\": {\"baseUri\": \"http://127.0.0.1:53614/index.html\", \"documentUrl\": \"http://127.0.0.1:53614/index.html\", \"pathname\": \"/index.html\", \"scriptPaths\": [\"/script/startup_audit.js\", \"/script/g1_bootstrap.js\", \"/vendor/jquery.min.js\", \"/vendor/jquery.color-2.1.2.min.js\", \"/script/scheduler.js\", \"/script/state_gateway.js\", \"/script/Button.js\", \"/script/engine.js\", \"/script/state_manager.js\", \"/script/header.js\", \"/script/notifications.js\", \"/script/content_registry.js\", \"/script/game_coordinator.js\", \"/script/district_economy.js\", \"/script/expedition_service.js\", \"/script/world_service.js\", \"/script/combat_service.js\", \"/script/events/encounters.js\", \"/script/events/setpieces.js\", \"/script/events.js\", \"/script/den.js\", \"/script/parlour.js\", \"/script/district.js\", \"/script/world.js\", \"/script/events/global.js\", \"/script/events/den.js\", \"/script/events/parlour.js\", \"/script/events/district.js\"]}, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"travelOk\": true, \"worldErrors\": [], \"worldUnlocked\": true}"
+    },
+    {
+      "section": "runtime provenance",
+      "name": "browser executed the served standalone index runtime",
+      "passed": true,
+      "detail": "{\"baseUri\": \"http://127.0.0.1:53614/index.html\", \"documentUrl\": \"http://127.0.0.1:53614/index.html\", \"pathname\": \"/index.html\", \"scriptPaths\": [\"/script/startup_audit.js\", \"/script/g1_bootstrap.js\", \"/vendor/jquery.min.js\", \"/vendor/jquery.color-2.1.2.min.js\", \"/script/scheduler.js\", \"/script/state_gateway.js\", \"/script/Button.js\", \"/script/engine.js\", \"/script/state_manager.js\", \"/script/header.js\", \"/script/notifications.js\", \"/script/content_registry.js\", \"/script/game_coordinator.js\", \"/script/district_economy.js\", \"/script/expedition_service.js\", \"/script/world_service.js\", \"/script/combat_service.js\", \"/script/events/encounters.js\", \"/script/events/setpieces.js\", \"/script/events.js\", \"/script/den.js\", \"/script/parlour.js\", \"/script/district.js\", \"/script/world.js\", \"/script/events/global.js\", \"/script/events/den.js\", \"/script/events/parlour.js\", \"/script/events/district.js\"]}"
+    },
+    {
+      "section": "scope",
+      "name": "Task 9 Encounter services load without changing the G2 World scope",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"bootstrapValid\": true, \"districtInitialized\": true, \"encountersLoaded\": true, \"fallback\": false, \"generated\": true, \"generatedOk\": true, \"generatorRuleVersion\": 1, \"generatorVersion\": 1, \"initialized\": false, \"requestedSeed\": \"g2-browser-audit-v1\", \"runtimePath\": {\"baseUri\": \"http://127.0.0.1:53614/index.html\", \"documentUrl\": \"http://127.0.0.1:53614/index.html\", \"pathname\": \"/index.html\", \"scriptPaths\": [\"/script/startup_audit.js\", \"/script/g1_bootstrap.js\", \"/vendor/jquery.min.js\", \"/vendor/jquery.color-2.1.2.min.js\", \"/script/scheduler.js\", \"/script/state_gateway.js\", \"/script/Button.js\", \"/script/engine.js\", \"/script/state_manager.js\", \"/script/header.js\", \"/script/notifications.js\", \"/script/content_registry.js\", \"/script/game_coordinator.js\", \"/script/district_economy.js\", \"/script/expedition_service.js\", \"/script/world_service.js\", \"/script/combat_service.js\", \"/script/events/encounters.js\", \"/script/events/setpieces.js\", \"/script/events.js\", \"/script/den.js\", \"/script/parlour.js\", \"/script/district.js\", \"/script/world.js\", \"/script/events/global.js\", \"/script/events/den.js\", \"/script/events/parlour.js\", \"/script/events/district.js\"]}, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"travelOk\": true, \"worldErrors\": [], \"worldUnlocked\": true}"
+    },
+    {
+      "section": "deterministic setup",
+      "name": "World initializes and is reached through the coordinator",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"bootstrapValid\": true, \"districtInitialized\": true, \"encountersLoaded\": true, \"fallback\": false, \"generated\": true, \"generatedOk\": true, \"generatorRuleVersion\": 1, \"generatorVersion\": 1, \"initialized\": false, \"requestedSeed\": \"g2-browser-audit-v1\", \"runtimePath\": {\"baseUri\": \"http://127.0.0.1:53614/index.html\", \"documentUrl\": \"http://127.0.0.1:53614/index.html\", \"pathname\": \"/index.html\", \"scriptPaths\": [\"/script/startup_audit.js\", \"/script/g1_bootstrap.js\", \"/vendor/jquery.min.js\", \"/vendor/jquery.color-2.1.2.min.js\", \"/script/scheduler.js\", \"/script/state_gateway.js\", \"/script/Button.js\", \"/script/engine.js\", \"/script/state_manager.js\", \"/script/header.js\", \"/script/notifications.js\", \"/script/content_registry.js\", \"/script/game_coordinator.js\", \"/script/district_economy.js\", \"/script/expedition_service.js\", \"/script/world_service.js\", \"/script/combat_service.js\", \"/script/events/encounters.js\", \"/script/events/setpieces.js\", \"/script/events.js\", \"/script/den.js\", \"/script/parlour.js\", \"/script/district.js\", \"/script/world.js\", \"/script/events/global.js\", \"/script/events/den.js\", \"/script/events/parlour.js\", \"/script/events/district.js\"]}, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"travelOk\": true, \"worldErrors\": [], \"worldUnlocked\": true}"
+    },
+    {
+      "section": "atomic embark",
+      "name": "public embark conserves every selected store item atomically",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldEmbark click\", \"expedition\": {\"capacity\": 40, \"currentWeight\": 34.5, \"defeat\": null, \"equipment\": [\"perfume\"], \"health\": 10, \"inventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 30}, \"maxHealth\": 10, \"returnReason\": null, \"safeReturnPoint\": {\"x\": 20, \"y\": 20}, \"startedAt\": 1784754585892, \"status\": \"active\"}, \"position\": {\"x\": 20, \"y\": 20}, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"storesAfter\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"storesBefore\": {\"charm\": 50, \"cloth\": 50, \"coin\": 50, \"perfume\": 3, \"wine\": 100}, \"unrelatedExact\": true}"
+    },
+    {
+      "section": "atomic embark",
+      "name": "public embark receives the exact DOM loadout and deterministic World",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldEmbark click\", \"expedition\": {\"capacity\": 40, \"currentWeight\": 34.5, \"defeat\": null, \"equipment\": [\"perfume\"], \"health\": 10, \"inventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 30}, \"maxHealth\": 10, \"returnReason\": null, \"safeReturnPoint\": {\"x\": 20, \"y\": 20}, \"startedAt\": 1784754585892, \"status\": \"active\"}, \"position\": {\"x\": 20, \"y\": 20}, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"storesAfter\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"storesBefore\": {\"charm\": 50, \"cloth\": 50, \"coin\": 50, \"perfume\": 3, \"wine\": 100}, \"unrelatedExact\": true}"
+    },
+    {
+      "section": "movement",
+      "name": "public movement advances exactly one orthogonal passable cell",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #world_move_east click\", \"afterInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 29}, \"afterPosition\": {\"x\": 21, \"y\": 20}, \"beforeInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 30}, \"beforePosition\": {\"x\": 20, \"y\": 20}, \"direction\": \"east\", \"expectedAllRevealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"expectedVisible\": [\"21,18\", \"20,19\", \"21,19\", \"22,19\", \"19,20\", \"20,20\", \"21,20\", \"22,20\", \"23,20\", \"20,21\", \"21,21\", \"22,21\", \"21,22\"], \"revealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"stateErrors\": []}"
+    },
+    {
+      "section": "movement",
+      "name": "public movement consumes exactly one wine and nothing else",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #world_move_east click\", \"afterInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 29}, \"afterPosition\": {\"x\": 21, \"y\": 20}, \"beforeInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 30}, \"beforePosition\": {\"x\": 20, \"y\": 20}, \"direction\": \"east\", \"expectedAllRevealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"expectedVisible\": [\"21,18\", \"20,19\", \"21,19\", \"22,19\", \"19,20\", \"20,20\", \"21,20\", \"22,20\", \"23,20\", \"20,21\", \"21,21\", \"22,21\", \"21,22\"], \"revealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"stateErrors\": []}"
+    },
+    {
+      "section": "visibility",
+      "name": "movement reveals exactly the prior cells plus the Manhattan radius-2 neighborhood",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #world_move_east click\", \"afterInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 29}, \"afterPosition\": {\"x\": 21, \"y\": 20}, \"beforeInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 30}, \"beforePosition\": {\"x\": 20, \"y\": 20}, \"direction\": \"east\", \"expectedAllRevealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"expectedVisible\": [\"21,18\", \"20,19\", \"21,19\", \"22,19\", \"19,20\", \"20,20\", \"21,20\", \"22,20\", \"23,20\", \"20,21\", \"21,21\", \"22,21\", \"21,22\"], \"revealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,19\", \"22,20\", \"22,21\", \"23,20\"], \"stateErrors\": []}"
+    },
+    {
+      "section": "landmark",
+      "name": "#worldLandmark is vertically and horizontally reachable before action",
+      "passed": true,
+      "detail": "{\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"inline-block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 538, \"height\": 44, \"left\": 516, \"right\": 646, \"top\": 494, \"width\": 130}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldLandmark\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}"
+    },
+    {
+      "section": "landmark",
+      "name": "public movement reaches and #worldLandmark clears the safe refuge",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldLandmark click\", \"cleared\": [\"lantern-house\"], \"landmarkStatus\": \"cleared\", \"position\": {\"x\": 23, \"y\": 20}, \"route\": {\"directions\": [\"east\", \"east\", \"east\"], \"landmarkId\": \"lantern-house\", \"passable\": true, \"route\": [{\"x\": 20, \"y\": 20}, {\"x\": 21, \"y\": 20}, {\"x\": 22, \"y\": 20}, {\"x\": 23, \"y\": 20}], \"target\": {\"x\": 23, \"y\": 20}}, \"safeReturnPoint\": {\"x\": 23, \"y\": 20}, \"stateErrors\": [], \"visited\": [\"lantern-house\"]}"
+    },
+    {
+      "section": "landmark",
+      "name": "cleared refuge is visited and becomes the safe return point",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldLandmark click\", \"cleared\": [\"lantern-house\"], \"landmarkStatus\": \"cleared\", \"position\": {\"x\": 23, \"y\": 20}, \"route\": {\"directions\": [\"east\", \"east\", \"east\"], \"landmarkId\": \"lantern-house\", \"passable\": true, \"route\": [{\"x\": 20, \"y\": 20}, {\"x\": 21, \"y\": 20}, {\"x\": 22, \"y\": 20}, {\"x\": 23, \"y\": 20}], \"target\": {\"x\": 23, \"y\": 20}}, \"safeReturnPoint\": {\"x\": 23, \"y\": 20}, \"stateErrors\": [], \"visited\": [\"lantern-house\"]}"
+    },
+    {
+      "section": "real reload",
+      "name": "reload exactly restores expedition and persistent World state",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"expedition\": {\"capacity\": 40, \"currentWeight\": 31.5, \"defeat\": null, \"equipment\": [\"perfume\"], \"health\": 10, \"inventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 27}, \"maxHealth\": 10, \"returnReason\": null, \"safeReturnPoint\": {\"x\": 23, \"y\": 20}, \"startedAt\": 1784754585892, \"status\": \"active\"}, \"panels\": 1, \"saveRaw\": \"{\\\"meta\\\":{\\\"schemaVersion\\\":3,\\\"gameVersion\\\":\\\"1.0\\\",\\\"savedAt\\\":0,\\\"migrationHistory\\\":[]},\\\"features\\\":{\\\"location\\\":{\\\"den\\\":true,\\\"district\\\":true}},\\\"stores\\\":{\\\"wine\\\":70,\\\"cloth\\\":48,\\\"coin\\\":48,\\\"charm\\\":48,\\\"perfume\\\":2},\\\"character\\\":{},\\\"income\\\":{},\\\"timers\\\":{\\\"events\\\":{\\\"nextEventAt\\\":1784754824753}},\\\"game\\\":{\\\"companion\\\":{\\\"level\\\":-1},\\\"candles\\\":{\\\"value\\\":0,\\\"text\\\":\\\"dead\\\"},\\\"atmosphere\\\":{\\\"value\\\":0,\\\"text\\\":\\\"cold\\\"},\\\"splashSeen\\\":true,\\\"buildings\\\":{\\\"district gate\\\":1}},\\\"district\\\":{\\\"unlocked\\\":true,\\\"population\\\":12,\\\"capacity\\\":12,\\\"assignments\\\":{\\\"host\\\":0,\\\"runner\\\":0,\\\"confidante\\\":0,\\\"seamstress\\\":0},\\\"buildings\\\":{\\\"tenement\\\":0,\\\"workroom\\\":0,\\\"watch-post\\\":0,\\\"road-office\\\":1},\\\"productionTimestamps\\\":{\\\"host\\\":1784754586205,\\\"runner\\\":1784754586205,\\\"confidante\\\":1784754586205,\\\"seamstress\\\":1784754586205},\\\"lastCollectedAt\\\":1784754586205,\\\"defenses\\\":0,\\\"unlocks\\\":{\\\"expedition\\\":true,\\\"production\\\":true,\\\"trade\\\":true,\\\"defense\\\":true}},\\\"expedition\\\":{\\\"status\\\":\\\"active\\\",\\\"inventory\\\":{\\\"wine\\\":27,\\\"cloth\\\":2,\\\"coin\\\":2,\\\"charm\\\":2},\\\"equipment\\\":[\\\"perfume\\\"],\\\"capacity\\\":40,\\\"currentWeight\\\":31.5,\\\"health\\\":10,\\\"maxHealth\\\":10,\\\"safeReturnPoint\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"startedAt\\\":1784754585892,\\\"returnReason\\\":null,\\\"defeat\\\":null},\\\"world\\\":{\\\"seed\\\":\\\"g2-browser-audit-v1\\\",\\\"generatorVersion\\\":1,\\\"width\\\":41,\\\"height\\\":41,\\\"home\\\":{\\\"x\\\":20,\\\"y\\\":20},\\\"position\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"rows\\\":[\\\"...!..#........!.!...!.....#!#........!.#\\\",\\\"....#.....#...#..#.#...##..#.........##..\\\",\\\"#!!.#....!.#.!.....#.....#.!.....#...#!..\\\",\\\"...#.....!!.!....!......!...#..#.........\\\",\\\"..#....!....#!....#!#!#....#.!....#......\\\",\\\".....!.....#.!....!.#..#...#.......###!..\\\",\\\".#.!...#..#.........#................##..\\\",\\\"...!#.........#..!#.......#.#..........##\\\",\\\"...##....##..!#!#.........#....!...!#....\\\",\\\".......#..#!..!...............#.#.......!\\\",\\\"...........#.!.#....#.!..!..#.#.!..#.....\\\",\\\"......!...#.#..#..#.#.#.!...#.!......#...\\\",\\\".!...!......!...!#..!..#...!..!!....!#...\\\",\\\"..!.......!.#.!!......!!#......#.##......\\\",\\\"........!....#..#.....!.........#........\\\",\\\"#..!..!.......#.#.!.!..#......!!...!..#..\\\",\\\"..#....#....#!.!..#....##....!#.......!.#\\\",\\\"!##.....#..#.#!.........###.#............\\\",\\\".!..#.#........##..!..#..!........#....#.\\\",\\\"..#..!!.......!.#.#!..#.....#!.#.........\\\",\\\"...........#......#.................#....\\\",\\\"#.!#.#....!......##.....#.....#.....#.#..\\\",\\\"..#..#.............!!!#.....#..#!!..#....\\\",\\\".#..#...#......!..............#..#..#....\\\",\\\"...#..#........#.##..##....!...........#.\\\",\\\"....!..##....!............#...!!.#.......\\\",\\\".##......#..#.......#.#.............#....\\\",\\\"...#..#....#........!...!...#!....!.!##!.\\\",\\\".......##...#........#.#!!!.......#......\\\",\\\"..!.......##...#...#.#.#..#!####........!\\\",\\\"....#!......#..#..!.....#.!....#.#...#..#\\\",\\\"......#..#....#.#..#...#.#...#.!..!!.!###\\\",\\\"...#.#..#............#...#..#......##.!..\\\",\\\".#.##...#............#....!...#........##\\\",\\\"....#......##.#..#....!......#.#...#.....\\\",\\\"..!..!....#...!.####!.#...............#..\\\",\\\"!.!.......##...#..#......!..!.!........#.\\\",\\\".#!...!.#..##......#.#.....!..#.........!\\\",\\\"..#.!..!##..#..#.#....!......#.!....#...#\\\",\\\"##.#..#.!.......#......................!.\\\",\\\"..#..##.....#..!...!.#....#.....#...!..#.\\\"],\\\"revealed\\\":[\\\"18,20\\\",\\\"19,19\\\",\\\"19,20\\\",\\\"19,21\\\",\\\"20,18\\\",\\\"20,19\\\",\\\"20,20\\\",\\\"20,21\\\",\\\"20,22\\\",\\\"21,18\\\",\\\"21,19\\\",\\\"21,20\\\",\\\"21,21\\\",\\\"21,22\\\",\\\"22,18\\\",\\\"22,19\\\",\\\"22,20\\\",\\\"22,21\\\",\\\"22,22\\\",\\\"23,18\\\",\\\"23,19\\\",\\\"23,20\\\",\\\"23,21\\\",\\\"23,22\\\",\\\"24,19\\\",\\\"24,20\\\",\\\"24,21\\\",\\\"25,20\\\"],\\\"visitedLandmarks\\\":[\\\"lantern-house\\\"],\\\"clearedLandmarks\\\":[\\\"lantern-house\\\"],\\\"landmarks\\\":{\\\"lantern-house\\\":{\\\"id\\\":\\\"lantern-house\\\",\\\"coordinate\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"type\\\":\\\"safe-refuge\\\",\\\"setpieceId\\\":\\\"lantern-house\\\",\\\"requires\\\":[],\\\"status\\\":\\\"cleared\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"abandoned-loom\\\":{\\\"id\\\":\\\"abandoned-loom\\\",\\\"coordinate\\\":{\\\"x\\\":26,\\\"y\\\":21},\\\"type\\\":\\\"resource\\\",\\\"setpieceId\\\":\\\"abandoned-loom\\\",\\\"requires\\\":[\\\"lantern-house\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":false},\\\"old-checkpoint\\\":{\\\"id\\\":\\\"old-checkpoint\\\",\\\"coordinate\\\":{\\\"x\\\":29,\\\"y\\\":20},\\\"type\\\":\\\"hostile\\\",\\\"setpieceId\\\":\\\"old-checkpoint\\\",\\\"requires\\\":[\\\"abandoned-loom\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"night-market\\\":{\\\"id\\\":\\\"night-market\\\",\\\"coordinate\\\":{\\\"x\\\":32,\\\"y\\\":21},\\\"type\\\":\\\"social\\\",\\\"setpieceId\\\":\\\"night-market\\\",\\\"requires\\\":[\\\"old-checkpoint\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"quiet-hospital\\\":{\\\"id\\\":\\\"quiet-hospital\\\",\\\"coordinate\\\":{\\\"x\\\":35,\\\"y\\\":19},\\\"type\\\":\\\"lore\\\",\\\"setpieceId\\\":\\\"quiet-hospital\\\",\\\"requires\\\":[\\\"night-market\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"red-gate\\\":{\\\"id\\\":\\\"red-gate\\\",\\\"coordinate\\\":{\\\"x\\\":38,\\\"y\\\":20},\\\"type\\\":\\\"final-gate\\\",\\\"setpieceId\\\":\\\"red-gate\\\",\\\"requires\\\":[\\\"quiet-hospital\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true}},\\\"encounterCounter\\\":0,\\\"generatedByFallback\\\":false,\\\"setpieces\\\":{\\\"completed\\\":{\\\"lantern-house\\\":true},\\\"completedAt\\\":{\\\"lantern-house\\\":1784754586126},\\\"completions\\\":{\\\"lantern-house\\\":{\\\"count\\\":1,\\\"lastCompletedAt\\\":1784754586126}},\\\"flags\\\":{\\\"lantern-house-found\\\":true},\\\"unlocks\\\":{\\\"abandoned-loom\\\":true},\\\"cooldowns\\\":{},\\\"safeReturnPoint\\\":\\\"lantern-house\\\",\\\"active\\\":null}},\\\"encounter\\\":{},\\\"combat\\\":{},\\\"setpieces\\\":{},\\\"config\\\":{},\\\"cooldown\\\":{}}\", \"stateErrors\": [], \"stateRaw\": \"{\\\"meta\\\":{\\\"schemaVersion\\\":3,\\\"gameVersion\\\":\\\"1.0\\\",\\\"savedAt\\\":0,\\\"migrationHistory\\\":[]},\\\"features\\\":{\\\"location\\\":{\\\"den\\\":true,\\\"district\\\":true}},\\\"stores\\\":{\\\"wine\\\":70,\\\"cloth\\\":48,\\\"coin\\\":48,\\\"charm\\\":48,\\\"perfume\\\":2},\\\"character\\\":{},\\\"income\\\":{},\\\"timers\\\":{\\\"events\\\":{\\\"nextEventAt\\\":1784754824753}},\\\"game\\\":{\\\"companion\\\":{\\\"level\\\":-1},\\\"candles\\\":{\\\"value\\\":0,\\\"text\\\":\\\"dead\\\"},\\\"atmosphere\\\":{\\\"value\\\":0,\\\"text\\\":\\\"cold\\\"},\\\"splashSeen\\\":true,\\\"buildings\\\":{\\\"district gate\\\":1}},\\\"district\\\":{\\\"unlocked\\\":true,\\\"population\\\":12,\\\"capacity\\\":12,\\\"assignments\\\":{\\\"host\\\":0,\\\"runner\\\":0,\\\"confidante\\\":0,\\\"seamstress\\\":0},\\\"buildings\\\":{\\\"tenement\\\":0,\\\"workroom\\\":0,\\\"watch-post\\\":0,\\\"road-office\\\":1},\\\"productionTimestamps\\\":{\\\"host\\\":1784754586205,\\\"runner\\\":1784754586205,\\\"confidante\\\":1784754586205,\\\"seamstress\\\":1784754586205},\\\"lastCollectedAt\\\":1784754586205,\\\"defenses\\\":0,\\\"unlocks\\\":{\\\"expedition\\\":true,\\\"production\\\":true,\\\"trade\\\":true,\\\"defense\\\":true}},\\\"expedition\\\":{\\\"status\\\":\\\"active\\\",\\\"inventory\\\":{\\\"wine\\\":27,\\\"cloth\\\":2,\\\"coin\\\":2,\\\"charm\\\":2},\\\"equipment\\\":[\\\"perfume\\\"],\\\"capacity\\\":40,\\\"currentWeight\\\":31.5,\\\"health\\\":10,\\\"maxHealth\\\":10,\\\"safeReturnPoint\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"startedAt\\\":1784754585892,\\\"returnReason\\\":null,\\\"defeat\\\":null},\\\"world\\\":{\\\"seed\\\":\\\"g2-browser-audit-v1\\\",\\\"generatorVersion\\\":1,\\\"width\\\":41,\\\"height\\\":41,\\\"home\\\":{\\\"x\\\":20,\\\"y\\\":20},\\\"position\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"rows\\\":[\\\"...!..#........!.!...!.....#!#........!.#\\\",\\\"....#.....#...#..#.#...##..#.........##..\\\",\\\"#!!.#....!.#.!.....#.....#.!.....#...#!..\\\",\\\"...#.....!!.!....!......!...#..#.........\\\",\\\"..#....!....#!....#!#!#....#.!....#......\\\",\\\".....!.....#.!....!.#..#...#.......###!..\\\",\\\".#.!...#..#.........#................##..\\\",\\\"...!#.........#..!#.......#.#..........##\\\",\\\"...##....##..!#!#.........#....!...!#....\\\",\\\".......#..#!..!...............#.#.......!\\\",\\\"...........#.!.#....#.!..!..#.#.!..#.....\\\",\\\"......!...#.#..#..#.#.#.!...#.!......#...\\\",\\\".!...!......!...!#..!..#...!..!!....!#...\\\",\\\"..!.......!.#.!!......!!#......#.##......\\\",\\\"........!....#..#.....!.........#........\\\",\\\"#..!..!.......#.#.!.!..#......!!...!..#..\\\",\\\"..#....#....#!.!..#....##....!#.......!.#\\\",\\\"!##.....#..#.#!.........###.#............\\\",\\\".!..#.#........##..!..#..!........#....#.\\\",\\\"..#..!!.......!.#.#!..#.....#!.#.........\\\",\\\"...........#......#.................#....\\\",\\\"#.!#.#....!......##.....#.....#.....#.#..\\\",\\\"..#..#.............!!!#.....#..#!!..#....\\\",\\\".#..#...#......!..............#..#..#....\\\",\\\"...#..#........#.##..##....!...........#.\\\",\\\"....!..##....!............#...!!.#.......\\\",\\\".##......#..#.......#.#.............#....\\\",\\\"...#..#....#........!...!...#!....!.!##!.\\\",\\\".......##...#........#.#!!!.......#......\\\",\\\"..!.......##...#...#.#.#..#!####........!\\\",\\\"....#!......#..#..!.....#.!....#.#...#..#\\\",\\\"......#..#....#.#..#...#.#...#.!..!!.!###\\\",\\\"...#.#..#............#...#..#......##.!..\\\",\\\".#.##...#............#....!...#........##\\\",\\\"....#......##.#..#....!......#.#...#.....\\\",\\\"..!..!....#...!.####!.#...............#..\\\",\\\"!.!.......##...#..#......!..!.!........#.\\\",\\\".#!...!.#..##......#.#.....!..#.........!\\\",\\\"..#.!..!##..#..#.#....!......#.!....#...#\\\",\\\"##.#..#.!.......#......................!.\\\",\\\"..#..##.....#..!...!.#....#.....#...!..#.\\\"],\\\"revealed\\\":[\\\"18,20\\\",\\\"19,19\\\",\\\"19,20\\\",\\\"19,21\\\",\\\"20,18\\\",\\\"20,19\\\",\\\"20,20\\\",\\\"20,21\\\",\\\"20,22\\\",\\\"21,18\\\",\\\"21,19\\\",\\\"21,20\\\",\\\"21,21\\\",\\\"21,22\\\",\\\"22,18\\\",\\\"22,19\\\",\\\"22,20\\\",\\\"22,21\\\",\\\"22,22\\\",\\\"23,18\\\",\\\"23,19\\\",\\\"23,20\\\",\\\"23,21\\\",\\\"23,22\\\",\\\"24,19\\\",\\\"24,20\\\",\\\"24,21\\\",\\\"25,20\\\"],\\\"visitedLandmarks\\\":[\\\"lantern-house\\\"],\\\"clearedLandmarks\\\":[\\\"lantern-house\\\"],\\\"landmarks\\\":{\\\"lantern-house\\\":{\\\"id\\\":\\\"lantern-house\\\",\\\"coordinate\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"type\\\":\\\"safe-refuge\\\",\\\"setpieceId\\\":\\\"lantern-house\\\",\\\"requires\\\":[],\\\"status\\\":\\\"cleared\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"abandoned-loom\\\":{\\\"id\\\":\\\"abandoned-loom\\\",\\\"coordinate\\\":{\\\"x\\\":26,\\\"y\\\":21},\\\"type\\\":\\\"resource\\\",\\\"setpieceId\\\":\\\"abandoned-loom\\\",\\\"requires\\\":[\\\"lantern-house\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":false},\\\"old-checkpoint\\\":{\\\"id\\\":\\\"old-checkpoint\\\",\\\"coordinate\\\":{\\\"x\\\":29,\\\"y\\\":20},\\\"type\\\":\\\"hostile\\\",\\\"setpieceId\\\":\\\"old-checkpoint\\\",\\\"requires\\\":[\\\"abandoned-loom\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"night-market\\\":{\\\"id\\\":\\\"night-market\\\",\\\"coordinate\\\":{\\\"x\\\":32,\\\"y\\\":21},\\\"type\\\":\\\"social\\\",\\\"setpieceId\\\":\\\"night-market\\\",\\\"requires\\\":[\\\"old-checkpoint\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"quiet-hospital\\\":{\\\"id\\\":\\\"quiet-hospital\\\",\\\"coordinate\\\":{\\\"x\\\":35,\\\"y\\\":19},\\\"type\\\":\\\"lore\\\",\\\"setpieceId\\\":\\\"quiet-hospital\\\",\\\"requires\\\":[\\\"night-market\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"red-gate\\\":{\\\"id\\\":\\\"red-gate\\\",\\\"coordinate\\\":{\\\"x\\\":38,\\\"y\\\":20},\\\"type\\\":\\\"final-gate\\\",\\\"setpieceId\\\":\\\"red-gate\\\",\\\"requires\\\":[\\\"quiet-hospital\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true}},\\\"encounterCounter\\\":0,\\\"generatedByFallback\\\":false,\\\"setpieces\\\":{\\\"completed\\\":{\\\"lantern-house\\\":true},\\\"completedAt\\\":{\\\"lantern-house\\\":1784754586126},\\\"completions\\\":{\\\"lantern-house\\\":{\\\"count\\\":1,\\\"lastCompletedAt\\\":1784754586126}},\\\"flags\\\":{\\\"lantern-house-found\\\":true},\\\"unlocks\\\":{\\\"abandoned-loom\\\":true},\\\"cooldowns\\\":{},\\\"safeReturnPoint\\\":\\\"lantern-house\\\",\\\"active\\\":null}},\\\"encounter\\\":{},\\\"combat\\\":{},\\\"setpieces\\\":{},\\\"config\\\":{},\\\"cooldown\\\":{}}\", \"stores\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"tabs\": 1, \"world\": {\"clearedLandmarks\": [\"lantern-house\"], \"encounterCounter\": 0, \"generatedByFallback\": false, \"generatorVersion\": 1, \"height\": 41, \"home\": {\"x\": 20, \"y\": 20}, \"landmarks\": {\"abandoned-loom\": {\"completedAt\": null, \"coordinate\": {\"x\": 26, \"y\": 21}, \"id\": \"abandoned-loom\", \"oneShot\": false, \"requires\": [\"lantern-house\"], \"setpieceId\": \"abandoned-loom\", \"status\": \"available\", \"type\": \"resource\"}, \"lantern-house\": {\"completedAt\": null, \"coordinate\": {\"x\": 23, \"y\": 20}, \"id\": \"lantern-house\", \"oneShot\": true, \"requires\": [], \"setpieceId\": \"lantern-house\", \"status\": \"cleared\", \"type\": \"safe-refuge\"}, \"night-market\": {\"completedAt\": null, \"coordinate\": {\"x\": 32, \"y\": 21}, \"id\": \"night-market\", \"oneShot\": true, \"requires\": [\"old-checkpoint\"], \"setpieceId\": \"night-market\", \"status\": \"available\", \"type\": \"social\"}, \"old-checkpoint\": {\"completedAt\": null, \"coordinate\": {\"x\": 29, \"y\": 20}, \"id\": \"old-checkpoint\", \"oneShot\": true, \"requires\": [\"abandoned-loom\"], \"setpieceId\": \"old-checkpoint\", \"status\": \"available\", \"type\": \"hostile\"}, \"quiet-hospital\": {\"completedAt\": null, \"coordinate\": {\"x\": 35, \"y\": 19}, \"id\": \"quiet-hospital\", \"oneShot\": true, \"requires\": [\"night-market\"], \"setpieceId\": \"quiet-hospital\", \"status\": \"available\", \"type\": \"lore\"}, \"red-gate\": {\"completedAt\": null, \"coordinate\": {\"x\": 38, \"y\": 20}, \"id\": \"red-gate\", \"oneShot\": true, \"requires\": [\"quiet-hospital\"], \"setpieceId\": \"red-gate\", \"status\": \"available\", \"type\": \"final-gate\"}}, \"position\": {\"x\": 23, \"y\": 20}, \"revealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,18\", \"22,19\", \"22,20\", \"22,21\", \"22,22\", \"23,18\", \"23,19\", \"23,20\", \"23,21\", \"23,22\", \"24,19\", \"24,20\", \"24,21\", \"25,20\"], \"rows\": [\"...!..#........!.!...!.....#!#........!.#\", \"....#.....#...#..#.#...##..#.........##..\", \"#!!.#....!.#.!.....#.....#.!.....#...#!..\", \"...#.....!!.!....!......!...#..#.........\", \"..#....!....#!....#!#!#....#.!....#......\", \".....!.....#.!....!.#..#...#.......###!..\", \".#.!...#..#.........#................##..\", \"...!#.........#..!#.......#.#..........##\", \"...##....##..!#!#.........#....!...!#....\", \".......#..#!..!...............#.#.......!\", \"...........#.!.#....#.!..!..#.#.!..#.....\", \"......!...#.#..#..#.#.#.!...#.!......#...\", \".!...!......!...!#..!..#...!..!!....!#...\", \"..!.......!.#.!!......!!#......#.##......\", \"........!....#..#.....!.........#........\", \"#..!..!.......#.#.!.!..#......!!...!..#..\", \"..#....#....#!.!..#....##....!#.......!.#\", \"!##.....#..#.#!.........###.#............\", \".!..#.#........##..!..#..!........#....#.\", \"..#..!!.......!.#.#!..#.....#!.#.........\", \"...........#......#.................#....\", \"#.!#.#....!......##.....#.....#.....#.#..\", \"..#..#.............!!!#.....#..#!!..#....\", \".#..#...#......!..............#..#..#....\", \"...#..#........#.##..##....!...........#.\", \"....!..##....!............#...!!.#.......\", \".##......#..#.......#.#.............#....\", \"...#..#....#........!...!...#!....!.!##!.\", \".......##...#........#.#!!!.......#......\", \"..!.......##...#...#.#.#..#!####........!\", \"....#!......#..#..!.....#.!....#.#...#..#\", \"......#..#....#.#..#...#.#...#.!..!!.!###\", \"...#.#..#............#...#..#......##.!..\", \".#.##...#............#....!...#........##\", \"....#......##.#..#....!......#.#...#.....\", \"..!..!....#...!.####!.#...............#..\", \"!.!.......##...#..#......!..!.!........#.\", \".#!...!.#..##......#.#.....!..#.........!\", \"..#.!..!##..#..#.#....!......#.!....#...#\", \"##.#..#.!.......#......................!.\", \"..#..##.....#..!...!.#....#.....#...!..#.\"], \"seed\": \"g2-browser-audit-v1\", \"setpieces\": {\"active\": null, \"completed\": {\"lantern-house\": true}, \"completedAt\": {\"lantern-house\": 1784754586126}, \"completions\": {\"lantern-house\": {\"count\": 1, \"lastCompletedAt\": 1784754586126}}, \"cooldowns\": {}, \"flags\": {\"lantern-house-found\": true}, \"safeReturnPoint\": \"lantern-house\", \"unlocks\": {\"abandoned-loom\": true}}, \"visitedLandmarks\": [\"lantern-house\"], \"width\": 41}}"
+    },
+    {
+      "section": "real reload",
+      "name": "reload initializes exactly one World panel and tab",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"expedition\": {\"capacity\": 40, \"currentWeight\": 31.5, \"defeat\": null, \"equipment\": [\"perfume\"], \"health\": 10, \"inventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 27}, \"maxHealth\": 10, \"returnReason\": null, \"safeReturnPoint\": {\"x\": 23, \"y\": 20}, \"startedAt\": 1784754585892, \"status\": \"active\"}, \"panels\": 1, \"saveRaw\": \"{\\\"meta\\\":{\\\"schemaVersion\\\":3,\\\"gameVersion\\\":\\\"1.0\\\",\\\"savedAt\\\":0,\\\"migrationHistory\\\":[]},\\\"features\\\":{\\\"location\\\":{\\\"den\\\":true,\\\"district\\\":true}},\\\"stores\\\":{\\\"wine\\\":70,\\\"cloth\\\":48,\\\"coin\\\":48,\\\"charm\\\":48,\\\"perfume\\\":2},\\\"character\\\":{},\\\"income\\\":{},\\\"timers\\\":{\\\"events\\\":{\\\"nextEventAt\\\":1784754824753}},\\\"game\\\":{\\\"companion\\\":{\\\"level\\\":-1},\\\"candles\\\":{\\\"value\\\":0,\\\"text\\\":\\\"dead\\\"},\\\"atmosphere\\\":{\\\"value\\\":0,\\\"text\\\":\\\"cold\\\"},\\\"splashSeen\\\":true,\\\"buildings\\\":{\\\"district gate\\\":1}},\\\"district\\\":{\\\"unlocked\\\":true,\\\"population\\\":12,\\\"capacity\\\":12,\\\"assignments\\\":{\\\"host\\\":0,\\\"runner\\\":0,\\\"confidante\\\":0,\\\"seamstress\\\":0},\\\"buildings\\\":{\\\"tenement\\\":0,\\\"workroom\\\":0,\\\"watch-post\\\":0,\\\"road-office\\\":1},\\\"productionTimestamps\\\":{\\\"host\\\":1784754586205,\\\"runner\\\":1784754586205,\\\"confidante\\\":1784754586205,\\\"seamstress\\\":1784754586205},\\\"lastCollectedAt\\\":1784754586205,\\\"defenses\\\":0,\\\"unlocks\\\":{\\\"expedition\\\":true,\\\"production\\\":true,\\\"trade\\\":true,\\\"defense\\\":true}},\\\"expedition\\\":{\\\"status\\\":\\\"active\\\",\\\"inventory\\\":{\\\"wine\\\":27,\\\"cloth\\\":2,\\\"coin\\\":2,\\\"charm\\\":2},\\\"equipment\\\":[\\\"perfume\\\"],\\\"capacity\\\":40,\\\"currentWeight\\\":31.5,\\\"health\\\":10,\\\"maxHealth\\\":10,\\\"safeReturnPoint\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"startedAt\\\":1784754585892,\\\"returnReason\\\":null,\\\"defeat\\\":null},\\\"world\\\":{\\\"seed\\\":\\\"g2-browser-audit-v1\\\",\\\"generatorVersion\\\":1,\\\"width\\\":41,\\\"height\\\":41,\\\"home\\\":{\\\"x\\\":20,\\\"y\\\":20},\\\"position\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"rows\\\":[\\\"...!..#........!.!...!.....#!#........!.#\\\",\\\"....#.....#...#..#.#...##..#.........##..\\\",\\\"#!!.#....!.#.!.....#.....#.!.....#...#!..\\\",\\\"...#.....!!.!....!......!...#..#.........\\\",\\\"..#....!....#!....#!#!#....#.!....#......\\\",\\\".....!.....#.!....!.#..#...#.......###!..\\\",\\\".#.!...#..#.........#................##..\\\",\\\"...!#.........#..!#.......#.#..........##\\\",\\\"...##....##..!#!#.........#....!...!#....\\\",\\\".......#..#!..!...............#.#.......!\\\",\\\"...........#.!.#....#.!..!..#.#.!..#.....\\\",\\\"......!...#.#..#..#.#.#.!...#.!......#...\\\",\\\".!...!......!...!#..!..#...!..!!....!#...\\\",\\\"..!.......!.#.!!......!!#......#.##......\\\",\\\"........!....#..#.....!.........#........\\\",\\\"#..!..!.......#.#.!.!..#......!!...!..#..\\\",\\\"..#....#....#!.!..#....##....!#.......!.#\\\",\\\"!##.....#..#.#!.........###.#............\\\",\\\".!..#.#........##..!..#..!........#....#.\\\",\\\"..#..!!.......!.#.#!..#.....#!.#.........\\\",\\\"...........#......#.................#....\\\",\\\"#.!#.#....!......##.....#.....#.....#.#..\\\",\\\"..#..#.............!!!#.....#..#!!..#....\\\",\\\".#..#...#......!..............#..#..#....\\\",\\\"...#..#........#.##..##....!...........#.\\\",\\\"....!..##....!............#...!!.#.......\\\",\\\".##......#..#.......#.#.............#....\\\",\\\"...#..#....#........!...!...#!....!.!##!.\\\",\\\".......##...#........#.#!!!.......#......\\\",\\\"..!.......##...#...#.#.#..#!####........!\\\",\\\"....#!......#..#..!.....#.!....#.#...#..#\\\",\\\"......#..#....#.#..#...#.#...#.!..!!.!###\\\",\\\"...#.#..#............#...#..#......##.!..\\\",\\\".#.##...#............#....!...#........##\\\",\\\"....#......##.#..#....!......#.#...#.....\\\",\\\"..!..!....#...!.####!.#...............#..\\\",\\\"!.!.......##...#..#......!..!.!........#.\\\",\\\".#!...!.#..##......#.#.....!..#.........!\\\",\\\"..#.!..!##..#..#.#....!......#.!....#...#\\\",\\\"##.#..#.!.......#......................!.\\\",\\\"..#..##.....#..!...!.#....#.....#...!..#.\\\"],\\\"revealed\\\":[\\\"18,20\\\",\\\"19,19\\\",\\\"19,20\\\",\\\"19,21\\\",\\\"20,18\\\",\\\"20,19\\\",\\\"20,20\\\",\\\"20,21\\\",\\\"20,22\\\",\\\"21,18\\\",\\\"21,19\\\",\\\"21,20\\\",\\\"21,21\\\",\\\"21,22\\\",\\\"22,18\\\",\\\"22,19\\\",\\\"22,20\\\",\\\"22,21\\\",\\\"22,22\\\",\\\"23,18\\\",\\\"23,19\\\",\\\"23,20\\\",\\\"23,21\\\",\\\"23,22\\\",\\\"24,19\\\",\\\"24,20\\\",\\\"24,21\\\",\\\"25,20\\\"],\\\"visitedLandmarks\\\":[\\\"lantern-house\\\"],\\\"clearedLandmarks\\\":[\\\"lantern-house\\\"],\\\"landmarks\\\":{\\\"lantern-house\\\":{\\\"id\\\":\\\"lantern-house\\\",\\\"coordinate\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"type\\\":\\\"safe-refuge\\\",\\\"setpieceId\\\":\\\"lantern-house\\\",\\\"requires\\\":[],\\\"status\\\":\\\"cleared\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"abandoned-loom\\\":{\\\"id\\\":\\\"abandoned-loom\\\",\\\"coordinate\\\":{\\\"x\\\":26,\\\"y\\\":21},\\\"type\\\":\\\"resource\\\",\\\"setpieceId\\\":\\\"abandoned-loom\\\",\\\"requires\\\":[\\\"lantern-house\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":false},\\\"old-checkpoint\\\":{\\\"id\\\":\\\"old-checkpoint\\\",\\\"coordinate\\\":{\\\"x\\\":29,\\\"y\\\":20},\\\"type\\\":\\\"hostile\\\",\\\"setpieceId\\\":\\\"old-checkpoint\\\",\\\"requires\\\":[\\\"abandoned-loom\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"night-market\\\":{\\\"id\\\":\\\"night-market\\\",\\\"coordinate\\\":{\\\"x\\\":32,\\\"y\\\":21},\\\"type\\\":\\\"social\\\",\\\"setpieceId\\\":\\\"night-market\\\",\\\"requires\\\":[\\\"old-checkpoint\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"quiet-hospital\\\":{\\\"id\\\":\\\"quiet-hospital\\\",\\\"coordinate\\\":{\\\"x\\\":35,\\\"y\\\":19},\\\"type\\\":\\\"lore\\\",\\\"setpieceId\\\":\\\"quiet-hospital\\\",\\\"requires\\\":[\\\"night-market\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"red-gate\\\":{\\\"id\\\":\\\"red-gate\\\",\\\"coordinate\\\":{\\\"x\\\":38,\\\"y\\\":20},\\\"type\\\":\\\"final-gate\\\",\\\"setpieceId\\\":\\\"red-gate\\\",\\\"requires\\\":[\\\"quiet-hospital\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true}},\\\"encounterCounter\\\":0,\\\"generatedByFallback\\\":false,\\\"setpieces\\\":{\\\"completed\\\":{\\\"lantern-house\\\":true},\\\"completedAt\\\":{\\\"lantern-house\\\":1784754586126},\\\"completions\\\":{\\\"lantern-house\\\":{\\\"count\\\":1,\\\"lastCompletedAt\\\":1784754586126}},\\\"flags\\\":{\\\"lantern-house-found\\\":true},\\\"unlocks\\\":{\\\"abandoned-loom\\\":true},\\\"cooldowns\\\":{},\\\"safeReturnPoint\\\":\\\"lantern-house\\\",\\\"active\\\":null}},\\\"encounter\\\":{},\\\"combat\\\":{},\\\"setpieces\\\":{},\\\"config\\\":{},\\\"cooldown\\\":{}}\", \"stateErrors\": [], \"stateRaw\": \"{\\\"meta\\\":{\\\"schemaVersion\\\":3,\\\"gameVersion\\\":\\\"1.0\\\",\\\"savedAt\\\":0,\\\"migrationHistory\\\":[]},\\\"features\\\":{\\\"location\\\":{\\\"den\\\":true,\\\"district\\\":true}},\\\"stores\\\":{\\\"wine\\\":70,\\\"cloth\\\":48,\\\"coin\\\":48,\\\"charm\\\":48,\\\"perfume\\\":2},\\\"character\\\":{},\\\"income\\\":{},\\\"timers\\\":{\\\"events\\\":{\\\"nextEventAt\\\":1784754824753}},\\\"game\\\":{\\\"companion\\\":{\\\"level\\\":-1},\\\"candles\\\":{\\\"value\\\":0,\\\"text\\\":\\\"dead\\\"},\\\"atmosphere\\\":{\\\"value\\\":0,\\\"text\\\":\\\"cold\\\"},\\\"splashSeen\\\":true,\\\"buildings\\\":{\\\"district gate\\\":1}},\\\"district\\\":{\\\"unlocked\\\":true,\\\"population\\\":12,\\\"capacity\\\":12,\\\"assignments\\\":{\\\"host\\\":0,\\\"runner\\\":0,\\\"confidante\\\":0,\\\"seamstress\\\":0},\\\"buildings\\\":{\\\"tenement\\\":0,\\\"workroom\\\":0,\\\"watch-post\\\":0,\\\"road-office\\\":1},\\\"productionTimestamps\\\":{\\\"host\\\":1784754586205,\\\"runner\\\":1784754586205,\\\"confidante\\\":1784754586205,\\\"seamstress\\\":1784754586205},\\\"lastCollectedAt\\\":1784754586205,\\\"defenses\\\":0,\\\"unlocks\\\":{\\\"expedition\\\":true,\\\"production\\\":true,\\\"trade\\\":true,\\\"defense\\\":true}},\\\"expedition\\\":{\\\"status\\\":\\\"active\\\",\\\"inventory\\\":{\\\"wine\\\":27,\\\"cloth\\\":2,\\\"coin\\\":2,\\\"charm\\\":2},\\\"equipment\\\":[\\\"perfume\\\"],\\\"capacity\\\":40,\\\"currentWeight\\\":31.5,\\\"health\\\":10,\\\"maxHealth\\\":10,\\\"safeReturnPoint\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"startedAt\\\":1784754585892,\\\"returnReason\\\":null,\\\"defeat\\\":null},\\\"world\\\":{\\\"seed\\\":\\\"g2-browser-audit-v1\\\",\\\"generatorVersion\\\":1,\\\"width\\\":41,\\\"height\\\":41,\\\"home\\\":{\\\"x\\\":20,\\\"y\\\":20},\\\"position\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"rows\\\":[\\\"...!..#........!.!...!.....#!#........!.#\\\",\\\"....#.....#...#..#.#...##..#.........##..\\\",\\\"#!!.#....!.#.!.....#.....#.!.....#...#!..\\\",\\\"...#.....!!.!....!......!...#..#.........\\\",\\\"..#....!....#!....#!#!#....#.!....#......\\\",\\\".....!.....#.!....!.#..#...#.......###!..\\\",\\\".#.!...#..#.........#................##..\\\",\\\"...!#.........#..!#.......#.#..........##\\\",\\\"...##....##..!#!#.........#....!...!#....\\\",\\\".......#..#!..!...............#.#.......!\\\",\\\"...........#.!.#....#.!..!..#.#.!..#.....\\\",\\\"......!...#.#..#..#.#.#.!...#.!......#...\\\",\\\".!...!......!...!#..!..#...!..!!....!#...\\\",\\\"..!.......!.#.!!......!!#......#.##......\\\",\\\"........!....#..#.....!.........#........\\\",\\\"#..!..!.......#.#.!.!..#......!!...!..#..\\\",\\\"..#....#....#!.!..#....##....!#.......!.#\\\",\\\"!##.....#..#.#!.........###.#............\\\",\\\".!..#.#........##..!..#..!........#....#.\\\",\\\"..#..!!.......!.#.#!..#.....#!.#.........\\\",\\\"...........#......#.................#....\\\",\\\"#.!#.#....!......##.....#.....#.....#.#..\\\",\\\"..#..#.............!!!#.....#..#!!..#....\\\",\\\".#..#...#......!..............#..#..#....\\\",\\\"...#..#........#.##..##....!...........#.\\\",\\\"....!..##....!............#...!!.#.......\\\",\\\".##......#..#.......#.#.............#....\\\",\\\"...#..#....#........!...!...#!....!.!##!.\\\",\\\".......##...#........#.#!!!.......#......\\\",\\\"..!.......##...#...#.#.#..#!####........!\\\",\\\"....#!......#..#..!.....#.!....#.#...#..#\\\",\\\"......#..#....#.#..#...#.#...#.!..!!.!###\\\",\\\"...#.#..#............#...#..#......##.!..\\\",\\\".#.##...#............#....!...#........##\\\",\\\"....#......##.#..#....!......#.#...#.....\\\",\\\"..!..!....#...!.####!.#...............#..\\\",\\\"!.!.......##...#..#......!..!.!........#.\\\",\\\".#!...!.#..##......#.#.....!..#.........!\\\",\\\"..#.!..!##..#..#.#....!......#.!....#...#\\\",\\\"##.#..#.!.......#......................!.\\\",\\\"..#..##.....#..!...!.#....#.....#...!..#.\\\"],\\\"revealed\\\":[\\\"18,20\\\",\\\"19,19\\\",\\\"19,20\\\",\\\"19,21\\\",\\\"20,18\\\",\\\"20,19\\\",\\\"20,20\\\",\\\"20,21\\\",\\\"20,22\\\",\\\"21,18\\\",\\\"21,19\\\",\\\"21,20\\\",\\\"21,21\\\",\\\"21,22\\\",\\\"22,18\\\",\\\"22,19\\\",\\\"22,20\\\",\\\"22,21\\\",\\\"22,22\\\",\\\"23,18\\\",\\\"23,19\\\",\\\"23,20\\\",\\\"23,21\\\",\\\"23,22\\\",\\\"24,19\\\",\\\"24,20\\\",\\\"24,21\\\",\\\"25,20\\\"],\\\"visitedLandmarks\\\":[\\\"lantern-house\\\"],\\\"clearedLandmarks\\\":[\\\"lantern-house\\\"],\\\"landmarks\\\":{\\\"lantern-house\\\":{\\\"id\\\":\\\"lantern-house\\\",\\\"coordinate\\\":{\\\"x\\\":23,\\\"y\\\":20},\\\"type\\\":\\\"safe-refuge\\\",\\\"setpieceId\\\":\\\"lantern-house\\\",\\\"requires\\\":[],\\\"status\\\":\\\"cleared\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"abandoned-loom\\\":{\\\"id\\\":\\\"abandoned-loom\\\",\\\"coordinate\\\":{\\\"x\\\":26,\\\"y\\\":21},\\\"type\\\":\\\"resource\\\",\\\"setpieceId\\\":\\\"abandoned-loom\\\",\\\"requires\\\":[\\\"lantern-house\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":false},\\\"old-checkpoint\\\":{\\\"id\\\":\\\"old-checkpoint\\\",\\\"coordinate\\\":{\\\"x\\\":29,\\\"y\\\":20},\\\"type\\\":\\\"hostile\\\",\\\"setpieceId\\\":\\\"old-checkpoint\\\",\\\"requires\\\":[\\\"abandoned-loom\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"night-market\\\":{\\\"id\\\":\\\"night-market\\\",\\\"coordinate\\\":{\\\"x\\\":32,\\\"y\\\":21},\\\"type\\\":\\\"social\\\",\\\"setpieceId\\\":\\\"night-market\\\",\\\"requires\\\":[\\\"old-checkpoint\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"quiet-hospital\\\":{\\\"id\\\":\\\"quiet-hospital\\\",\\\"coordinate\\\":{\\\"x\\\":35,\\\"y\\\":19},\\\"type\\\":\\\"lore\\\",\\\"setpieceId\\\":\\\"quiet-hospital\\\",\\\"requires\\\":[\\\"night-market\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true},\\\"red-gate\\\":{\\\"id\\\":\\\"red-gate\\\",\\\"coordinate\\\":{\\\"x\\\":38,\\\"y\\\":20},\\\"type\\\":\\\"final-gate\\\",\\\"setpieceId\\\":\\\"red-gate\\\",\\\"requires\\\":[\\\"quiet-hospital\\\"],\\\"status\\\":\\\"available\\\",\\\"completedAt\\\":null,\\\"oneShot\\\":true}},\\\"encounterCounter\\\":0,\\\"generatedByFallback\\\":false,\\\"setpieces\\\":{\\\"completed\\\":{\\\"lantern-house\\\":true},\\\"completedAt\\\":{\\\"lantern-house\\\":1784754586126},\\\"completions\\\":{\\\"lantern-house\\\":{\\\"count\\\":1,\\\"lastCompletedAt\\\":1784754586126}},\\\"flags\\\":{\\\"lantern-house-found\\\":true},\\\"unlocks\\\":{\\\"abandoned-loom\\\":true},\\\"cooldowns\\\":{},\\\"safeReturnPoint\\\":\\\"lantern-house\\\",\\\"active\\\":null}},\\\"encounter\\\":{},\\\"combat\\\":{},\\\"setpieces\\\":{},\\\"config\\\":{},\\\"cooldown\\\":{}}\", \"stores\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"tabs\": 1, \"world\": {\"clearedLandmarks\": [\"lantern-house\"], \"encounterCounter\": 0, \"generatedByFallback\": false, \"generatorVersion\": 1, \"height\": 41, \"home\": {\"x\": 20, \"y\": 20}, \"landmarks\": {\"abandoned-loom\": {\"completedAt\": null, \"coordinate\": {\"x\": 26, \"y\": 21}, \"id\": \"abandoned-loom\", \"oneShot\": false, \"requires\": [\"lantern-house\"], \"setpieceId\": \"abandoned-loom\", \"status\": \"available\", \"type\": \"resource\"}, \"lantern-house\": {\"completedAt\": null, \"coordinate\": {\"x\": 23, \"y\": 20}, \"id\": \"lantern-house\", \"oneShot\": true, \"requires\": [], \"setpieceId\": \"lantern-house\", \"status\": \"cleared\", \"type\": \"safe-refuge\"}, \"night-market\": {\"completedAt\": null, \"coordinate\": {\"x\": 32, \"y\": 21}, \"id\": \"night-market\", \"oneShot\": true, \"requires\": [\"old-checkpoint\"], \"setpieceId\": \"night-market\", \"status\": \"available\", \"type\": \"social\"}, \"old-checkpoint\": {\"completedAt\": null, \"coordinate\": {\"x\": 29, \"y\": 20}, \"id\": \"old-checkpoint\", \"oneShot\": true, \"requires\": [\"abandoned-loom\"], \"setpieceId\": \"old-checkpoint\", \"status\": \"available\", \"type\": \"hostile\"}, \"quiet-hospital\": {\"completedAt\": null, \"coordinate\": {\"x\": 35, \"y\": 19}, \"id\": \"quiet-hospital\", \"oneShot\": true, \"requires\": [\"night-market\"], \"setpieceId\": \"quiet-hospital\", \"status\": \"available\", \"type\": \"lore\"}, \"red-gate\": {\"completedAt\": null, \"coordinate\": {\"x\": 38, \"y\": 20}, \"id\": \"red-gate\", \"oneShot\": true, \"requires\": [\"quiet-hospital\"], \"setpieceId\": \"red-gate\", \"status\": \"available\", \"type\": \"final-gate\"}}, \"position\": {\"x\": 23, \"y\": 20}, \"revealed\": [\"18,20\", \"19,19\", \"19,20\", \"19,21\", \"20,18\", \"20,19\", \"20,20\", \"20,21\", \"20,22\", \"21,18\", \"21,19\", \"21,20\", \"21,21\", \"21,22\", \"22,18\", \"22,19\", \"22,20\", \"22,21\", \"22,22\", \"23,18\", \"23,19\", \"23,20\", \"23,21\", \"23,22\", \"24,19\", \"24,20\", \"24,21\", \"25,20\"], \"rows\": [\"...!..#........!.!...!.....#!#........!.#\", \"....#.....#...#..#.#...##..#.........##..\", \"#!!.#....!.#.!.....#.....#.!.....#...#!..\", \"...#.....!!.!....!......!...#..#.........\", \"..#....!....#!....#!#!#....#.!....#......\", \".....!.....#.!....!.#..#...#.......###!..\", \".#.!...#..#.........#................##..\", \"...!#.........#..!#.......#.#..........##\", \"...##....##..!#!#.........#....!...!#....\", \".......#..#!..!...............#.#.......!\", \"...........#.!.#....#.!..!..#.#.!..#.....\", \"......!...#.#..#..#.#.#.!...#.!......#...\", \".!...!......!...!#..!..#...!..!!....!#...\", \"..!.......!.#.!!......!!#......#.##......\", \"........!....#..#.....!.........#........\", \"#..!..!.......#.#.!.!..#......!!...!..#..\", \"..#....#....#!.!..#....##....!#.......!.#\", \"!##.....#..#.#!.........###.#............\", \".!..#.#........##..!..#..!........#....#.\", \"..#..!!.......!.#.#!..#.....#!.#.........\", \"...........#......#.................#....\", \"#.!#.#....!......##.....#.....#.....#.#..\", \"..#..#.............!!!#.....#..#!!..#....\", \".#..#...#......!..............#..#..#....\", \"...#..#........#.##..##....!...........#.\", \"....!..##....!............#...!!.#.......\", \".##......#..#.......#.#.............#....\", \"...#..#....#........!...!...#!....!.!##!.\", \".......##...#........#.#!!!.......#......\", \"..!.......##...#...#.#.#..#!####........!\", \"....#!......#..#..!.....#.!....#.#...#..#\", \"......#..#....#.#..#...#.#...#.!..!!.!###\", \"...#.#..#............#...#..#......##.!..\", \".#.##...#............#....!...#........##\", \"....#......##.#..#....!......#.#...#.....\", \"..!..!....#...!.####!.#...............#..\", \"!.!.......##...#..#......!..!.!........#.\", \".#!...!.#..##......#.#.....!..#.........!\", \"..#.!..!##..#..#.#....!......#.!....#...#\", \"##.#..#.!.......#......................!.\", \"..#..##.....#..!...!.#....#.....#...!..#.\"], \"seed\": \"g2-browser-audit-v1\", \"setpieces\": {\"active\": null, \"completed\": {\"lantern-house\": true}, \"completedAt\": {\"lantern-house\": 1784754586126}, \"completions\": {\"lantern-house\": {\"count\": 1, \"lastCompletedAt\": 1784754586126}}, \"cooldowns\": {}, \"flags\": {\"lantern-house-found\": true}, \"safeReturnPoint\": \"lantern-house\", \"unlocks\": {\"abandoned-loom\": true}}, \"visitedLandmarks\": [\"lantern-house\"], \"width\": 41}}"
+    },
+    {
+      "section": "landmark",
+      "name": "cleared landmark DOM revisit reports no replay",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldLandmark click after real reload\", \"clearedLandmarksAfter\": [\"lantern-house\"], \"clearedLandmarksBefore\": [\"lantern-house\"], \"clearedLandmarksUnchanged\": true, \"expeditionUnchanged\": true, \"notificationExpected\": \"only the cleared rooms remain. they do not ask twice.\", \"notificationsObserved\": [\"only the cleared rooms remain. they do not ask twice.\"], \"replay\": false, \"stateErrors\": [], \"visitedLandmarksAfter\": [\"lantern-house\"], \"visitedLandmarksBefore\": [\"lantern-house\"], \"visitedLandmarksUnchanged\": true}"
+    },
+    {
+      "section": "recoverable route",
+      "name": "seeded World has a passable orthogonal progression route",
+      "passed": true,
+      "detail": "{\"exists\": true, \"expectedLast\": {\"x\": 38, \"y\": 20}, \"first\": {\"x\": 20, \"y\": 20}, \"landmarkIndexes\": [3, 7, 11, 15, 20, 24], \"last\": {\"x\": 38, \"y\": 20}, \"length\": 25, \"orthogonal\": true, \"passable\": true}"
+    },
+    {
+      "section": "recoverable route",
+      "name": "all prerequisite landmarks occur in progression order",
+      "passed": true,
+      "detail": "{\"exists\": true, \"expectedLast\": {\"x\": 38, \"y\": 20}, \"first\": {\"x\": 20, \"y\": 20}, \"landmarkIndexes\": [3, 7, 11, 15, 20, 24], \"last\": {\"x\": 38, \"y\": 20}, \"length\": 25, \"orthogonal\": true, \"passable\": true}"
+    },
+    {
+      "section": "safe return",
+      "name": "#worldReturn is vertically and horizontally reachable before action",
+      "passed": true,
+      "detail": "{\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 503, \"right\": 623, \"top\": 50, \"width\": 120}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldReturn\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}"
+    },
+    {
+      "section": "safe return",
+      "name": "public safe return transfers surviving carried items exactly once",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldReturn click\", \"active\": \"district\", \"position\": {\"x\": 23, \"y\": 20}, \"safeBefore\": {\"x\": 23, \"y\": 20}, \"stateErrors\": [], \"status\": \"returned\", \"storesAfter\": {\"charm\": 50, \"cloth\": 50, \"coin\": 50, \"perfume\": 3, \"wine\": 97}, \"storesBefore\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"survivingEquipment\": [\"perfume\"], \"survivingInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 27}}"
+    },
+    {
+      "section": "safe return",
+      "name": "public safe return ends in District at the persisted safe location",
+      "passed": true,
+      "detail": "{\"action\": \"DOM #worldReturn click\", \"active\": \"district\", \"position\": {\"x\": 23, \"y\": 20}, \"safeBefore\": {\"x\": 23, \"y\": 20}, \"stateErrors\": [], \"status\": \"returned\", \"storesAfter\": {\"charm\": 50, \"cloth\": 50, \"coin\": 50, \"perfume\": 3, \"wine\": 97}, \"storesBefore\": {\"charm\": 48, \"cloth\": 48, \"coin\": 48, \"perfume\": 2, \"wine\": 70}, \"survivingEquipment\": [\"perfume\"], \"survivingInventory\": {\"charm\": 2, \"cloth\": 2, \"coin\": 2, \"wine\": 27}}"
+    },
+    {
+      "section": "save metrics",
+      "name": "save remains below the 1 MiB import limit",
+      "passed": true,
+      "detail": "{\"estimatedOriginQuotaUtilization\": 4.6584755182266234e-07, \"importLimitBytes\": 1048576, \"originStorageEstimate\": {\"quotaBytes\": 10737418240, \"usageBytes\": 0}, \"parse\": {\"averageMs\": 0.009000000134110451, \"maxMs\": 0.10000000894069672, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.8000000268220901}, \"saveBytes\": 5002, \"serialize\": {\"averageMs\": 0.00699999988079071, \"maxMs\": 0.20000000298023224, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.399999976158142}, \"stateErrors\": []}"
+    },
+    {
+      "section": "save metrics",
+      "name": "general origin-storage quota estimate has headroom for the localStorage save",
+      "passed": true,
+      "detail": "{\"estimatedOriginQuotaUtilization\": 4.6584755182266234e-07, \"importLimitBytes\": 1048576, \"originStorageEstimate\": {\"quotaBytes\": 10737418240, \"usageBytes\": 0}, \"parse\": {\"averageMs\": 0.009000000134110451, \"maxMs\": 0.10000000894069672, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.8000000268220901}, \"saveBytes\": 5002, \"serialize\": {\"averageMs\": 0.00699999988079071, \"maxMs\": 0.20000000298023224, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.399999976158142}, \"stateErrors\": []}"
+    },
+    {
+      "section": "save metrics",
+      "name": "serialize and parse timings contain 200 finite samples each",
+      "passed": true,
+      "detail": "{\"estimatedOriginQuotaUtilization\": 4.6584755182266234e-07, \"importLimitBytes\": 1048576, \"originStorageEstimate\": {\"quotaBytes\": 10737418240, \"usageBytes\": 0}, \"parse\": {\"averageMs\": 0.009000000134110451, \"maxMs\": 0.10000000894069672, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.8000000268220901}, \"saveBytes\": 5002, \"serialize\": {\"averageMs\": 0.00699999988079071, \"maxMs\": 0.20000000298023224, \"p95Ms\": 0.09999999403953552, \"samples\": 200, \"totalMs\": 1.399999976158142}, \"stateErrors\": []}"
+    },
+    {
+      "section": "runtime health",
+      "name": "main G2 journey has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "main G2 journey has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "main G2 journey has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "main G2 journey has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "main G2 journey has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "isolated viewport setup",
+      "name": "360x640 deterministic World context is valid",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"encountersLoaded\": true, \"fallback\": false, \"generatedOk\": true, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"travelOk\": true}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "360x640 loadout and embark use a reachable DOM control",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 1021, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 144, \"height\": 44, \"left\": 8, \"right\": 108, \"top\": 100, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"status\": \"active\", \"storeWineAfter\": 88, \"storeWineBefore\": 100, \"wineCarried\": 12}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "360x640 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 859, \"scrollLeft\": 0, \"scrollTop\": 307, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 489.9375, \"height\": 44, \"left\": 212, \"right\": 260, \"top\": 445.9375, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"direction\": \"east\", \"manhattanDelta\": 1, \"positionAfter\": {\"x\": 21, \"y\": 20}, \"positionBefore\": {\"x\": 20, \"y\": 20}, \"statusAfter\": \"active\", \"statusBefore\": \"active\", \"wineAfter\": 11, \"wineBefore\": 12, \"wineDelta\": 1}"
+    },
+    {
+      "section": "isolated viewport reachability",
+      "name": "360x640 measures panel dimensions and both-axis intersections for all public controls",
+      "passed": true,
+      "detail": "{\"passableMovement\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 859, \"scrollLeft\": 0, \"scrollTop\": 307, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 489.9375, \"height\": 44, \"left\": 212, \"right\": 260, \"top\": 445.9375, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldEmbark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 1021, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 144, \"height\": 44, \"left\": 8, \"right\": 108, \"top\": 100, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldLandmark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": true, \"display\": \"inline-block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 859, \"scrollLeft\": 0, \"scrollTop\": 307, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 545.9375, \"height\": 44, \"left\": 21, \"right\": 151, \"top\": 501.9375, \"width\": 130}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldLandmark\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldReturn\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 552, \"clientWidth\": 360, \"scrollHeight\": 859, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 360}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 640, \"height\": 552, \"left\": 0, \"right\": 360, \"top\": 88, \"width\": 360}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 144, \"height\": 44, \"left\": 8, \"right\": 128, \"top\": 100, \"width\": 120}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldReturn\", \"viewport\": {\"height\": 640, \"width\": 360}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}}"
+    },
+    {
+      "section": "screenshot integrity",
+      "name": "360x640 screenshot is a non-trivial rendered PNG",
+      "passed": true,
+      "detail": "{\"bitDepth\": 8, \"bytes\": 46367, \"colorEntropyBits\": 3.6998865530411402, \"colorType\": 2, \"dominantColorRatio\": 0.3515668402777778, \"height\": 640, \"pixelCount\": 230400, \"screenshot\": \"gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-360x640.png\", \"sha256\": \"2785f571918c7c4441f63cf1c55f9173f46cf0854996f216cb5be9f1e4226d44\", \"uniqueColors\": 8425, \"width\": 360}"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 360x640 has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 360x640 has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 360x640 has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 360x640 has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 360x640 has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "isolated viewport setup",
+      "name": "768x1024 deterministic World context is valid",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"encountersLoaded\": true, \"fallback\": false, \"generatedOk\": true, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"travelOk\": true}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "768x1024 loadout and embark use a reachable DOM control",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 204, \"right\": 304, \"top\": 50, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"status\": \"active\", \"storeWineAfter\": 88, \"storeWineBefore\": 100, \"wineCarried\": 12}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "768x1024 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 482, \"height\": 44, \"left\": 416, \"right\": 464, \"top\": 438, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"direction\": \"east\", \"manhattanDelta\": 1, \"positionAfter\": {\"x\": 21, \"y\": 20}, \"positionBefore\": {\"x\": 20, \"y\": 20}, \"statusAfter\": \"active\", \"statusBefore\": \"active\", \"wineAfter\": 11, \"wineBefore\": 12, \"wineDelta\": 1}"
+    },
+    {
+      "section": "isolated viewport reachability",
+      "name": "768x1024 measures panel dimensions and both-axis intersections for all public controls",
+      "passed": true,
+      "detail": "{\"passableMovement\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 482, \"height\": 44, \"left\": 416, \"right\": 464, \"top\": 438, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldEmbark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 204, \"right\": 304, \"top\": 50, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldLandmark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": true, \"display\": \"inline-block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 538, \"height\": 44, \"left\": 217, \"right\": 347, \"top\": 494, \"width\": 130}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldLandmark\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldReturn\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 994, \"clientWidth\": 700, \"scrollHeight\": 994, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 1024, \"height\": 994, \"left\": 34, \"right\": 734, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 204, \"right\": 324, \"top\": 50, \"width\": 120}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldReturn\", \"viewport\": {\"height\": 1024, \"width\": 768}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}}"
+    },
+    {
+      "section": "screenshot integrity",
+      "name": "768x1024 screenshot is a non-trivial rendered PNG",
+      "passed": true,
+      "detail": "{\"bitDepth\": 8, \"bytes\": 76433, \"colorEntropyBits\": 1.662683186188516, \"colorType\": 2, \"dominantColorRatio\": 0.8413658142089844, \"height\": 1024, \"pixelCount\": 786432, \"screenshot\": \"gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-768x1024.png\", \"sha256\": \"3e8b9127ea65cc506aeec3d6c8b6468f0caa81ff3db3ab76c12f726bbece10ec\", \"uniqueColors\": 11908, \"width\": 768}"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 768x1024 has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 768x1024 has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 768x1024 has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 768x1024 has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 768x1024 has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "isolated viewport setup",
+      "name": "1366x768 deterministic World context is valid",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"encountersLoaded\": true, \"fallback\": false, \"generatedOk\": true, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"travelOk\": true}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "1366x768 loadout and embark use a reachable DOM control",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 750, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 503, \"right\": 603, \"top\": 50, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"status\": \"active\", \"storeWineAfter\": 88, \"storeWineBefore\": 100, \"wineCarried\": 12}"
+    },
+    {
+      "section": "isolated viewport action",
+      "name": "1366x768 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1",
+      "passed": true,
+      "detail": "{\"control\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 482, \"height\": 44, \"left\": 715, \"right\": 763, \"top\": 438, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"direction\": \"east\", \"manhattanDelta\": 1, \"positionAfter\": {\"x\": 21, \"y\": 20}, \"positionBefore\": {\"x\": 20, \"y\": 20}, \"statusAfter\": \"active\", \"statusBefore\": \"active\", \"wineAfter\": 11, \"wineBefore\": 12, \"wineDelta\": 1}"
+    },
+    {
+      "section": "isolated viewport reachability",
+      "name": "1366x768 measures panel dimensions and both-axis intersections for all public controls",
+      "passed": true,
+      "detail": "{\"passableMovement\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 482, \"height\": 44, \"left\": 715, \"right\": 763, \"top\": 438, \"width\": 48}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#world_move_east\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 48, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldEmbark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 750, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 503, \"right\": 603, \"top\": 50, \"width\": 100}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldEmbark\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 100, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldLandmark\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": true, \"display\": \"inline-block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 538, \"height\": 44, \"left\": 516, \"right\": 646, \"top\": 494, \"width\": 130}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldLandmark\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 130, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}, \"worldReturn\": {\"ariaDisabled\": null, \"disabled\": false, \"disabledClass\": false, \"display\": \"block\", \"exists\": true, \"panel\": {\"clientHeight\": 738, \"clientWidth\": 700, \"scrollHeight\": 738, \"scrollLeft\": 0, \"scrollTop\": 0, \"scrollWidth\": 700}, \"panelIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"panelRect\": {\"bottom\": 768, \"height\": 738, \"left\": 333, \"right\": 1033, \"top\": 30, \"width\": 700}, \"pointerEvents\": \"auto\", \"rect\": {\"bottom\": 94, \"height\": 44, \"left\": 503, \"right\": 623, \"top\": 50, \"width\": 120}, \"scrollIntoViewIfNeeded\": true, \"selector\": \"#worldReturn\", \"viewport\": {\"height\": 768, \"width\": 1366}, \"viewportIntersection\": {\"horizontal\": true, \"horizontalPixels\": 120, \"vertical\": true, \"verticalPixels\": 44}, \"visibility\": \"visible\"}}"
+    },
+    {
+      "section": "screenshot integrity",
+      "name": "1366x768 screenshot is a non-trivial rendered PNG",
+      "passed": true,
+      "detail": "{\"bitDepth\": 8, \"bytes\": 139509, \"colorEntropyBits\": 2.064777174560206, \"colorType\": 2, \"dominantColorRatio\": 0.81439307284041, \"height\": 768, \"pixelCount\": 1049088, \"screenshot\": \"gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-1366x768.png\", \"sha256\": \"5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9\", \"uniqueColors\": 20577, \"width\": 1366}"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 1366x768 has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 1366x768 has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 1366x768 has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 1366x768 has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated viewport 1366x768 has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "wine-insufficient setup",
+      "name": "isolated deterministic World setup is valid",
+      "passed": true,
+      "detail": "{\"active\": \"world\", \"districtInitialized\": true, \"encountersLoaded\": true, \"fallback\": false, \"generatedOk\": true, \"saveOk\": true, \"seed\": \"g2-browser-audit-v1\", \"stateErrors\": [], \"travelOk\": true, \"worldInitialized\": false}"
+    },
+    {
+      "section": "wine-insufficient",
+      "name": "second passable DOM movement reports the exact notification",
+      "passed": true,
+      "detail": "{\"actions\": [\"DOM #worldEmbark click with 1 wine\", \"DOM #world_move_east click\", \"DOM #world_move_east click\"], \"notificationExpected\": \"the last measure of wine is gone.\", \"notificationObserved\": \"the last measure of wine is gone.\", \"positionAfter\": {\"x\": 21, \"y\": 20}, \"positionBefore\": {\"x\": 21, \"y\": 20}, \"route\": {\"directions\": [\"east\", \"east\", \"east\"], \"landmarkId\": \"lantern-house\", \"passable\": true, \"route\": [{\"x\": 20, \"y\": 20}, {\"x\": 21, \"y\": 20}, {\"x\": 22, \"y\": 20}, {\"x\": 23, \"y\": 20}], \"target\": {\"x\": 23, \"y\": 20}}, \"saveByteExact\": true, \"saveBytes\": 4562, \"saveSha256After\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"saveSha256Before\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"stateByteExact\": true, \"stateBytes\": 4562, \"stateErrorsAfter\": [], \"stateErrorsBefore\": [], \"stateSha256After\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"stateSha256Before\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"wineAfter\": 0, \"wineBefore\": 0}"
+    },
+    {
+      "section": "wine-insufficient",
+      "name": "rejected movement preserves State and save byte-for-byte",
+      "passed": true,
+      "detail": "{\"actions\": [\"DOM #worldEmbark click with 1 wine\", \"DOM #world_move_east click\", \"DOM #world_move_east click\"], \"notificationExpected\": \"the last measure of wine is gone.\", \"notificationObserved\": \"the last measure of wine is gone.\", \"positionAfter\": {\"x\": 21, \"y\": 20}, \"positionBefore\": {\"x\": 21, \"y\": 20}, \"route\": {\"directions\": [\"east\", \"east\", \"east\"], \"landmarkId\": \"lantern-house\", \"passable\": true, \"route\": [{\"x\": 20, \"y\": 20}, {\"x\": 21, \"y\": 20}, {\"x\": 22, \"y\": 20}, {\"x\": 23, \"y\": 20}], \"target\": {\"x\": 23, \"y\": 20}}, \"saveByteExact\": true, \"saveBytes\": 4562, \"saveSha256After\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"saveSha256Before\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"stateByteExact\": true, \"stateBytes\": 4562, \"stateErrorsAfter\": [], \"stateErrorsBefore\": [], \"stateSha256After\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"stateSha256Before\": \"0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890\", \"wineAfter\": 0, \"wineBefore\": 0}"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated wine-insufficient journey has zero console errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated wine-insufficient journey has zero page errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated wine-insufficient journey has zero failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated wine-insufficient journey has zero HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "section": "runtime health",
+      "name": "isolated wine-insufficient journey has zero external requests",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "runtime": {
+    "current-v1 migration": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "legacy-v0 migration": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "malformed-world recovery": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "main G2 journey": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "isolated viewport 360x640": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "isolated viewport 768x1024": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "isolated viewport 1366x768": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    "isolated wine-insufficient journey": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "externalRequests": []
+    }
+  },
+  "evidence": {
+    "fixtures": {
+      "current-v1.json": {
+        "schemaVersion": 3,
+        "migrationHistory": [
+          "1-to-2",
+          "2-to-3"
+        ],
+        "wine": 44,
+        "parlour": true,
+        "expedition": {},
+        "world": {},
+        "stored": {
+          "meta": {
+            "schemaVersion": 3,
+            "gameVersion": "1.0",
+            "savedAt": 0,
+            "migrationHistory": [
+              "1-to-2",
+              "2-to-3"
+            ]
+          },
+          "features": {
+            "location": {
+              "den": true,
+              "parlour": true
+            }
+          },
+          "stores": {
+            "wine": 44,
+            "coin": 9,
+            "charm": 12,
+            "cloth": 5
+          },
+          "character": {
+            "perks": {
+              "silver tongue": true
+            }
+          },
+          "income": {},
+          "game": {
+            "candles": {
+              "value": 3,
+              "text": "warm"
+            },
+            "buildings": {
+              "parlour": 1
+            },
+            "parlour": {
+              "companion": {
+                "level": 2
+              },
+              "candles": {
+                "value": 0,
+                "text": "dead"
+              },
+              "atmosphere": {
+                "value": 0,
+                "text": "cold"
+              }
+            },
+            "atmosphere": {
+              "value": 0,
+              "text": "cold"
+            },
+            "splashSeen": true
+          },
+          "config": {
+            "asciiMode": true
+          },
+          "expedition": {},
+          "world": {},
+          "timers": {
+            "events": {
+              "nextEventAt": 1784754762420
+            }
+          },
+          "district": {},
+          "encounter": {},
+          "combat": {},
+          "setpieces": {},
+          "cooldown": {}
+        }
+      },
+      "legacy-v0.json": {
+        "schemaVersion": 3,
+        "migrationHistory": [
+          "0-to-1",
+          "1-to-2",
+          "2-to-3"
+        ],
+        "wine": 44,
+        "charm": 12,
+        "parlour": true,
+        "currentExists": true,
+        "legacyRemoved": true
+      },
+      "current-v2-malformed-world.json": {
+        "beforeSame": true,
+        "afterSame": true,
+        "saveRejected": true,
+        "writeBlocked": true,
+        "recovery": [
+          "import",
+          "reset",
+          "compatible-backup"
+        ],
+        "backupExact": true
+      }
+    },
+    "metrics": {
+      "saveBytes": 5002,
+      "importLimitBytes": 1048576,
+      "serialize": {
+        "samples": 200,
+        "totalMs": 1.399999976158142,
+        "averageMs": 0.00699999988079071,
+        "p95Ms": 0.09999999403953552,
+        "maxMs": 0.20000000298023224
+      },
+      "parse": {
+        "samples": 200,
+        "totalMs": 1.8000000268220901,
+        "averageMs": 0.009000000134110451,
+        "p95Ms": 0.09999999403953552,
+        "maxMs": 0.10000000894069672
+      },
+      "originStorageEstimate": {
+        "usageBytes": 0,
+        "quotaBytes": 10737418240
+      },
+      "stateErrors": [],
+      "estimatedOriginQuotaUtilization": 4.6584755182266234e-07
+    },
+    "route": {
+      "exists": true,
+      "length": 25,
+      "first": {
+        "x": 20,
+        "y": 20
+      },
+      "last": {
+        "x": 38,
+        "y": 20
+      },
+      "expectedLast": {
+        "x": 38,
+        "y": 20
+      },
+      "landmarkIndexes": [
+        3,
+        7,
+        11,
+        15,
+        20,
+        24
+      ],
+      "orthogonal": true,
+      "passable": true
+    },
+    "provenance": {
+      "seed": {
+        "expected": "g2-browser-audit-v1",
+        "observed": "g2-browser-audit-v1"
+      },
+      "generatorVersion": {
+        "expected": 1,
+        "runtimeRule": 1,
+        "observed": 1
+      },
+      "generatedByFallback": false,
+      "generationApi": "WorldService.loadOrGenerate",
+      "runtimePath": {
+        "servedRoot": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game",
+        "entrypoint": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\index.html",
+        "entrypointSha256": "e02b90e8a1c2744ad831c34d77a43f186398fae2c3c560a1f5bb49dd94eb7cce",
+        "documentUrl": "http://127.0.0.1:53614/index.html",
+        "pathname": "/index.html",
+        "baseUri": "http://127.0.0.1:53614/index.html",
+        "scriptPaths": [
+          "/script/startup_audit.js",
+          "/script/g1_bootstrap.js",
+          "/vendor/jquery.min.js",
+          "/vendor/jquery.color-2.1.2.min.js",
+          "/script/scheduler.js",
+          "/script/state_gateway.js",
+          "/script/Button.js",
+          "/script/engine.js",
+          "/script/state_manager.js",
+          "/script/header.js",
+          "/script/notifications.js",
+          "/script/content_registry.js",
+          "/script/game_coordinator.js",
+          "/script/district_economy.js",
+          "/script/expedition_service.js",
+          "/script/world_service.js",
+          "/script/combat_service.js",
+          "/script/events/encounters.js",
+          "/script/events/setpieces.js",
+          "/script/events.js",
+          "/script/den.js",
+          "/script/parlour.js",
+          "/script/district.js",
+          "/script/world.js",
+          "/script/events/global.js",
+          "/script/events/den.js",
+          "/script/events/parlour.js",
+          "/script/events/district.js"
+        ]
+      }
+    },
+    "seed": {
+      "value": "g2-browser-audit-v1",
+      "expectedValue": "g2-browser-audit-v1",
+      "generatorVersion": 1,
+      "expectedGeneratorVersion": 1,
+      "generatedByFallback": false
+    },
+    "journey": {
+      "embark": {
+        "action": "DOM #worldEmbark click",
+        "storesBefore": {
+          "wine": 100,
+          "cloth": 50,
+          "coin": 50,
+          "charm": 50,
+          "perfume": 3
+        },
+        "storesAfter": {
+          "wine": 70,
+          "cloth": 48,
+          "coin": 48,
+          "charm": 48,
+          "perfume": 2
+        },
+        "expedition": {
+          "status": "active",
+          "inventory": {
+            "wine": 30,
+            "cloth": 2,
+            "coin": 2,
+            "charm": 2
+          },
+          "equipment": [
+            "perfume"
+          ],
+          "capacity": 40,
+          "currentWeight": 34.5,
+          "health": 10,
+          "maxHealth": 10,
+          "safeReturnPoint": {
+            "x": 20,
+            "y": 20
+          },
+          "startedAt": 1784754585892,
+          "returnReason": null,
+          "defeat": null
+        },
+        "seed": "g2-browser-audit-v1",
+        "position": {
+          "x": 20,
+          "y": 20
+        },
+        "unrelatedExact": true,
+        "stateErrors": []
+      },
+      "movement": {
+        "action": "DOM #world_move_east click",
+        "direction": "east",
+        "beforePosition": {
+          "x": 20,
+          "y": 20
+        },
+        "afterPosition": {
+          "x": 21,
+          "y": 20
+        },
+        "beforeInventory": {
+          "wine": 30,
+          "cloth": 2,
+          "coin": 2,
+          "charm": 2
+        },
+        "afterInventory": {
+          "wine": 29,
+          "cloth": 2,
+          "coin": 2,
+          "charm": 2
+        },
+        "expectedVisible": [
+          "21,18",
+          "20,19",
+          "21,19",
+          "22,19",
+          "19,20",
+          "20,20",
+          "21,20",
+          "22,20",
+          "23,20",
+          "20,21",
+          "21,21",
+          "22,21",
+          "21,22"
+        ],
+        "expectedAllRevealed": [
+          "18,20",
+          "19,19",
+          "19,20",
+          "19,21",
+          "20,18",
+          "20,19",
+          "20,20",
+          "20,21",
+          "20,22",
+          "21,18",
+          "21,19",
+          "21,20",
+          "21,21",
+          "21,22",
+          "22,19",
+          "22,20",
+          "22,21",
+          "23,20"
+        ],
+        "revealed": [
+          "18,20",
+          "19,19",
+          "19,20",
+          "19,21",
+          "20,18",
+          "20,19",
+          "20,20",
+          "20,21",
+          "20,22",
+          "21,18",
+          "21,19",
+          "21,20",
+          "21,21",
+          "21,22",
+          "22,19",
+          "22,20",
+          "22,21",
+          "23,20"
+        ],
+        "stateErrors": []
+      },
+      "reload": {
+        "stateRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}",
+        "saveRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}",
+        "stores": {
+          "wine": 70,
+          "cloth": 48,
+          "coin": 48,
+          "charm": 48,
+          "perfume": 2
+        },
+        "expedition": {
+          "status": "active",
+          "inventory": {
+            "wine": 27,
+            "cloth": 2,
+            "coin": 2,
+            "charm": 2
+          },
+          "equipment": [
+            "perfume"
+          ],
+          "capacity": 40,
+          "currentWeight": 31.5,
+          "health": 10,
+          "maxHealth": 10,
+          "safeReturnPoint": {
+            "x": 23,
+            "y": 20
+          },
+          "startedAt": 1784754585892,
+          "returnReason": null,
+          "defeat": null
+        },
+        "world": {
+          "seed": "g2-browser-audit-v1",
+          "generatorVersion": 1,
+          "width": 41,
+          "height": 41,
+          "home": {
+            "x": 20,
+            "y": 20
+          },
+          "position": {
+            "x": 23,
+            "y": 20
+          },
+          "rows": [
+            "...!..#........!.!...!.....#!#........!.#",
+            "....#.....#...#..#.#...##..#.........##..",
+            "#!!.#....!.#.!.....#.....#.!.....#...#!..",
+            "...#.....!!.!....!......!...#..#.........",
+            "..#....!....#!....#!#!#....#.!....#......",
+            ".....!.....#.!....!.#..#...#.......###!..",
+            ".#.!...#..#.........#................##..",
+            "...!#.........#..!#.......#.#..........##",
+            "...##....##..!#!#.........#....!...!#....",
+            ".......#..#!..!...............#.#.......!",
+            "...........#.!.#....#.!..!..#.#.!..#.....",
+            "......!...#.#..#..#.#.#.!...#.!......#...",
+            ".!...!......!...!#..!..#...!..!!....!#...",
+            "..!.......!.#.!!......!!#......#.##......",
+            "........!....#..#.....!.........#........",
+            "#..!..!.......#.#.!.!..#......!!...!..#..",
+            "..#....#....#!.!..#....##....!#.......!.#",
+            "!##.....#..#.#!.........###.#............",
+            ".!..#.#........##..!..#..!........#....#.",
+            "..#..!!.......!.#.#!..#.....#!.#.........",
+            "...........#......#.................#....",
+            "#.!#.#....!......##.....#.....#.....#.#..",
+            "..#..#.............!!!#.....#..#!!..#....",
+            ".#..#...#......!..............#..#..#....",
+            "...#..#........#.##..##....!...........#.",
+            "....!..##....!............#...!!.#.......",
+            ".##......#..#.......#.#.............#....",
+            "...#..#....#........!...!...#!....!.!##!.",
+            ".......##...#........#.#!!!.......#......",
+            "..!.......##...#...#.#.#..#!####........!",
+            "....#!......#..#..!.....#.!....#.#...#..#",
+            "......#..#....#.#..#...#.#...#.!..!!.!###",
+            "...#.#..#............#...#..#......##.!..",
+            ".#.##...#............#....!...#........##",
+            "....#......##.#..#....!......#.#...#.....",
+            "..!..!....#...!.####!.#...............#..",
+            "!.!.......##...#..#......!..!.!........#.",
+            ".#!...!.#..##......#.#.....!..#.........!",
+            "..#.!..!##..#..#.#....!......#.!....#...#",
+            "##.#..#.!.......#......................!.",
+            "..#..##.....#..!...!.#....#.....#...!..#."
+          ],
+          "revealed": [
+            "18,20",
+            "19,19",
+            "19,20",
+            "19,21",
+            "20,18",
+            "20,19",
+            "20,20",
+            "20,21",
+            "20,22",
+            "21,18",
+            "21,19",
+            "21,20",
+            "21,21",
+            "21,22",
+            "22,18",
+            "22,19",
+            "22,20",
+            "22,21",
+            "22,22",
+            "23,18",
+            "23,19",
+            "23,20",
+            "23,21",
+            "23,22",
+            "24,19",
+            "24,20",
+            "24,21",
+            "25,20"
+          ],
+          "visitedLandmarks": [
+            "lantern-house"
+          ],
+          "clearedLandmarks": [
+            "lantern-house"
+          ],
+          "landmarks": {
+            "lantern-house": {
+              "id": "lantern-house",
+              "coordinate": {
+                "x": 23,
+                "y": 20
+              },
+              "type": "safe-refuge",
+              "setpieceId": "lantern-house",
+              "requires": [],
+              "status": "cleared",
+              "completedAt": null,
+              "oneShot": true
+            },
+            "abandoned-loom": {
+              "id": "abandoned-loom",
+              "coordinate": {
+                "x": 26,
+                "y": 21
+              },
+              "type": "resource",
+              "setpieceId": "abandoned-loom",
+              "requires": [
+                "lantern-house"
+              ],
+              "status": "available",
+              "completedAt": null,
+              "oneShot": false
+            },
+            "old-checkpoint": {
+              "id": "old-checkpoint",
+              "coordinate": {
+                "x": 29,
+                "y": 20
+              },
+              "type": "hostile",
+              "setpieceId": "old-checkpoint",
+              "requires": [
+                "abandoned-loom"
+              ],
+              "status": "available",
+              "completedAt": null,
+              "oneShot": true
+            },
+            "night-market": {
+              "id": "night-market",
+              "coordinate": {
+                "x": 32,
+                "y": 21
+              },
+              "type": "social",
+              "setpieceId": "night-market",
+              "requires": [
+                "old-checkpoint"
+              ],
+              "status": "available",
+              "completedAt": null,
+              "oneShot": true
+            },
+            "quiet-hospital": {
+              "id": "quiet-hospital",
+              "coordinate": {
+                "x": 35,
+                "y": 19
+              },
+              "type": "lore",
+              "setpieceId": "quiet-hospital",
+              "requires": [
+                "night-market"
+              ],
+              "status": "available",
+              "completedAt": null,
+              "oneShot": true
+            },
+            "red-gate": {
+              "id": "red-gate",
+              "coordinate": {
+                "x": 38,
+                "y": 20
+              },
+              "type": "final-gate",
+              "setpieceId": "red-gate",
+              "requires": [
+                "quiet-hospital"
+              ],
+              "status": "available",
+              "completedAt": null,
+              "oneShot": true
+            }
+          },
+          "encounterCounter": 0,
+          "generatedByFallback": false,
+          "setpieces": {
+            "completed": {
+              "lantern-house": true
+            },
+            "completedAt": {
+              "lantern-house": 1784754586126
+            },
+            "completions": {
+              "lantern-house": {
+                "count": 1,
+                "lastCompletedAt": 1784754586126
+              }
+            },
+            "flags": {
+              "lantern-house-found": true
+            },
+            "unlocks": {
+              "abandoned-loom": true
+            },
+            "cooldowns": {},
+            "safeReturnPoint": "lantern-house",
+            "active": null
+          }
+        },
+        "active": "world",
+        "panels": 1,
+        "tabs": 1,
+        "stateErrors": []
+      },
+      "landmark": {
+        "action": "DOM #worldLandmark click",
+        "route": {
+          "landmarkId": "lantern-house",
+          "target": {
+            "x": 23,
+            "y": 20
+          },
+          "route": [
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 21,
+              "y": 20
+            },
+            {
+              "x": 22,
+              "y": 20
+            },
+            {
+              "x": 23,
+              "y": 20
+            }
+          ],
+          "directions": [
+            "east",
+            "east",
+            "east"
+          ],
+          "passable": true
+        },
+        "position": {
+          "x": 23,
+          "y": 20
+        },
+        "safeReturnPoint": {
+          "x": 23,
+          "y": 20
+        },
+        "visited": [
+          "lantern-house"
+        ],
+        "cleared": [
+          "lantern-house"
+        ],
+        "landmarkStatus": "cleared",
+        "stateErrors": [],
+        "replay": false,
+        "revisit": {
+          "action": "DOM #worldLandmark click after real reload",
+          "notificationExpected": "only the cleared rooms remain. they do not ask twice.",
+          "notificationsObserved": [
+            "only the cleared rooms remain. they do not ask twice."
+          ],
+          "clearedLandmarksBefore": [
+            "lantern-house"
+          ],
+          "clearedLandmarksAfter": [
+            "lantern-house"
+          ],
+          "visitedLandmarksBefore": [
+            "lantern-house"
+          ],
+          "visitedLandmarksAfter": [
+            "lantern-house"
+          ],
+          "clearedLandmarksUnchanged": true,
+          "visitedLandmarksUnchanged": true,
+          "expeditionUnchanged": true,
+          "stateErrors": [],
+          "replay": false
+        },
+        "reachability": {
+          "selector": "#worldLandmark",
+          "exists": true,
+          "scrollIntoViewIfNeeded": true,
+          "rect": {
+            "left": 516,
+            "top": 494,
+            "right": 646,
+            "bottom": 538,
+            "width": 130,
+            "height": 44
+          },
+          "panelRect": {
+            "left": 333,
+            "top": 30,
+            "right": 1033,
+            "bottom": 768,
+            "width": 700,
+            "height": 738
+          },
+          "viewportIntersection": {
+            "horizontalPixels": 130,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "panelIntersection": {
+            "horizontalPixels": 130,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "display": "inline-block",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "disabled": false,
+          "disabledClass": false,
+          "ariaDisabled": null,
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "panel": {
+            "clientWidth": 700,
+            "clientHeight": 738,
+            "scrollWidth": 700,
+            "scrollHeight": 738,
+            "scrollLeft": 0,
+            "scrollTop": 0
+          }
+        }
+      },
+      "safeReturn": {
+        "action": "DOM #worldReturn click",
+        "storesBefore": {
+          "wine": 70,
+          "cloth": 48,
+          "coin": 48,
+          "charm": 48,
+          "perfume": 2
+        },
+        "survivingInventory": {
+          "wine": 27,
+          "cloth": 2,
+          "coin": 2,
+          "charm": 2
+        },
+        "survivingEquipment": [
+          "perfume"
+        ],
+        "storesAfter": {
+          "wine": 97,
+          "cloth": 50,
+          "coin": 50,
+          "charm": 50,
+          "perfume": 3
+        },
+        "status": "returned",
+        "active": "district",
+        "safeBefore": {
+          "x": 23,
+          "y": 20
+        },
+        "position": {
+          "x": 23,
+          "y": 20
+        },
+        "stateErrors": [],
+        "reachability": {
+          "selector": "#worldReturn",
+          "exists": true,
+          "scrollIntoViewIfNeeded": true,
+          "rect": {
+            "left": 503,
+            "top": 50,
+            "right": 623,
+            "bottom": 94,
+            "width": 120,
+            "height": 44
+          },
+          "panelRect": {
+            "left": 333,
+            "top": 30,
+            "right": 1033,
+            "bottom": 768,
+            "width": 700,
+            "height": 738
+          },
+          "viewportIntersection": {
+            "horizontalPixels": 120,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "panelIntersection": {
+            "horizontalPixels": 120,
+            "verticalPixels": 44,
+            "horizontal": true,
+            "vertical": true
+          },
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "disabled": false,
+          "disabledClass": false,
+          "ariaDisabled": null,
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "panel": {
+            "clientWidth": 700,
+            "clientHeight": 738,
+            "scrollWidth": 700,
+            "scrollHeight": 738,
+            "scrollLeft": 0,
+            "scrollTop": 0
+          }
+        }
+      }
+    },
+    "viewports": {
+      "360x640": {
+        "isolatedContext": true,
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "reachabilityObserved": true,
+        "encounters": false,
+        "viewport": {
+          "width": 360,
+          "height": 640
+        },
+        "panel": {
+          "clientWidth": 360,
+          "clientHeight": 552,
+          "scrollWidth": 360,
+          "scrollHeight": 859,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 8,
+              "top": 100,
+              "right": 108,
+              "bottom": 144,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 1021,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 212,
+              "top": 445.9375,
+              "right": 260,
+              "bottom": 489.9375,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 307
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 21,
+              "top": 501.9375,
+              "right": 151,
+              "bottom": 545.9375,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 307
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 8,
+              "top": 100,
+              "right": 128,
+              "bottom": 144,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 0,
+              "top": 88,
+              "right": 360,
+              "bottom": 640,
+              "width": 360,
+              "height": 552
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 360,
+              "height": 640
+            },
+            "panel": {
+              "clientWidth": 360,
+              "clientHeight": 552,
+              "scrollWidth": 360,
+              "scrollHeight": 859,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "embark": {
+          "status": "active",
+          "wine": 12,
+          "actionObserved": true
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        },
+        "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-360x640.png",
+        "sha256": "2785f571918c7c4441f63cf1c55f9173f46cf0854996f216cb5be9f1e4226d44",
+        "bytes": 46367,
+        "width": 360,
+        "height": 640,
+        "pixelCount": 230400,
+        "bitDepth": 8,
+        "colorType": 2,
+        "uniqueColors": 8425,
+        "colorEntropyBits": 3.6998865530411402,
+        "dominantColorRatio": 0.3515668402777778
+      },
+      "768x1024": {
+        "isolatedContext": true,
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "reachabilityObserved": true,
+        "encounters": false,
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "panel": {
+          "clientWidth": 700,
+          "clientHeight": 994,
+          "scrollWidth": 700,
+          "scrollHeight": 994,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 204,
+              "top": 50,
+              "right": 304,
+              "bottom": 94,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 416,
+              "top": 438,
+              "right": 464,
+              "bottom": 482,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 217,
+              "top": 494,
+              "right": 347,
+              "bottom": 538,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 204,
+              "top": 50,
+              "right": 324,
+              "bottom": 94,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 34,
+              "top": 30,
+              "right": 734,
+              "bottom": 1024,
+              "width": 700,
+              "height": 994
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 994,
+              "scrollWidth": 700,
+              "scrollHeight": 994,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "embark": {
+          "status": "active",
+          "wine": 12,
+          "actionObserved": true
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        },
+        "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-768x1024.png",
+        "sha256": "3e8b9127ea65cc506aeec3d6c8b6468f0caa81ff3db3ab76c12f726bbece10ec",
+        "bytes": 76433,
+        "width": 768,
+        "height": 1024,
+        "pixelCount": 786432,
+        "bitDepth": 8,
+        "colorType": 2,
+        "uniqueColors": 11908,
+        "colorEntropyBits": 1.662683186188516,
+        "dominantColorRatio": 0.8413658142089844
+      },
+      "1366x768": {
+        "isolatedContext": true,
+        "interaction": "playwright-dom-click",
+        "actionObserved": true,
+        "reachabilityObserved": true,
+        "encounters": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "panel": {
+          "clientWidth": 700,
+          "clientHeight": 738,
+          "scrollWidth": 700,
+          "scrollHeight": 738,
+          "scrollLeft": 0,
+          "scrollTop": 0
+        },
+        "controls": {
+          "worldEmbark": {
+            "selector": "#worldEmbark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 503,
+              "top": 50,
+              "right": 603,
+              "bottom": 94,
+              "width": 100,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 100,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 750,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "passableMovement": {
+            "selector": "#world_move_east",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 715,
+              "top": 438,
+              "right": 763,
+              "bottom": 482,
+              "width": 48,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 48,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldLandmark": {
+            "selector": "#worldLandmark",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 516,
+              "top": 494,
+              "right": 646,
+              "bottom": 538,
+              "width": 130,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 130,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "inline-block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": true,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          },
+          "worldReturn": {
+            "selector": "#worldReturn",
+            "exists": true,
+            "scrollIntoViewIfNeeded": true,
+            "rect": {
+              "left": 503,
+              "top": 50,
+              "right": 623,
+              "bottom": 94,
+              "width": 120,
+              "height": 44
+            },
+            "panelRect": {
+              "left": 333,
+              "top": 30,
+              "right": 1033,
+              "bottom": 768,
+              "width": 700,
+              "height": 738
+            },
+            "viewportIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "panelIntersection": {
+              "horizontalPixels": 120,
+              "verticalPixels": 44,
+              "horizontal": true,
+              "vertical": true
+            },
+            "display": "block",
+            "visibility": "visible",
+            "pointerEvents": "auto",
+            "disabled": false,
+            "disabledClass": false,
+            "ariaDisabled": null,
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "panel": {
+              "clientWidth": 700,
+              "clientHeight": 738,
+              "scrollWidth": 700,
+              "scrollHeight": 738,
+              "scrollLeft": 0,
+              "scrollTop": 0
+            }
+          }
+        },
+        "embark": {
+          "status": "active",
+          "wine": 12,
+          "actionObserved": true
+        },
+        "movement": {
+          "selector": "#world_move_east",
+          "passable": true,
+          "statusBefore": "active",
+          "statusAfter": "active",
+          "manhattanDelta": 1,
+          "wineDelta": 1,
+          "actionObserved": true
+        },
+        "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-1366x768.png",
+        "sha256": "5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9",
+        "bytes": 139509,
+        "width": 1366,
+        "height": 768,
+        "pixelCount": 1049088,
+        "bitDepth": 8,
+        "colorType": 2,
+        "uniqueColors": 20577,
+        "colorEntropyBits": 2.064777174560206,
+        "dominantColorRatio": 0.81439307284041
+      }
+    },
+    "screenshotPolicy": {
+      "minimumBytes": 4096,
+      "minimumUniqueColors": 16,
+      "minimumColorEntropyBits": 0.1,
+      "maximumDominantColorRatio": 0.995,
+      "dimensions": "decoded full-page PNG width equals viewport width and height is at least viewport height"
+    },
+    "wineInsufficient": {
+      "actions": [
+        "DOM #worldEmbark click with 1 wine",
+        "DOM #world_move_east click",
+        "DOM #world_move_east click"
+      ],
+      "route": {
+        "landmarkId": "lantern-house",
+        "target": {
+          "x": 23,
+          "y": 20
+        },
+        "route": [
+          {
+            "x": 20,
+            "y": 20
+          },
+          {
+            "x": 21,
+            "y": 20
+          },
+          {
+            "x": 22,
+            "y": 20
+          },
+          {
+            "x": 23,
+            "y": 20
+          }
+        ],
+        "directions": [
+          "east",
+          "east",
+          "east"
+        ],
+        "passable": true
+      },
+      "notificationExpected": "the last measure of wine is gone.",
+      "notificationObserved": "the last measure of wine is gone.",
+      "stateByteExact": true,
+      "saveByteExact": true,
+      "stateBytes": 4562,
+      "saveBytes": 4562,
+      "stateSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890",
+      "stateSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890",
+      "saveSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890",
+      "saveSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890",
+      "positionBefore": {
+        "x": 21,
+        "y": 20
+      },
+      "positionAfter": {
+        "x": 21,
+        "y": 20
+      },
+      "wineBefore": 0,
+      "wineAfter": 0,
+      "stateErrorsBefore": [],
+      "stateErrorsAfter": []
+    }
+  }
+}

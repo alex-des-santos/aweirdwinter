@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html class="startup-audit-pending">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <style>
+    html.startup-audit-pending body { visibility: hidden; }
+    html.startup-audit-blocked body { visibility: visible; }
+    #startupAuditFailure { margin: 3rem; color: #b44; font: 16px monospace; }
+  </style>
+  <!--
+    The Red Den
+    ===========
+    NSFW browser game built on the A Dark Room engine architecture.
+    Reverse-engineered and adapted from adarkroom by doublespeakgames.
+    (Renamed from "A Warm Room" in 2026.)
+
+    To add content:
+      - New locations  → create script/<location>.js  (see den.js as template)
+      - New events     → create script/events/<name>.js (see events/den.js)
+      - New scenes     → add entries to existing event files
+      - New items      → add to Den.Craftables / Den.TradeGoods
+  -->
+  <title>The Red Den</title>
+
+  <!--
+    ================================
+    THE RED DEN
+
+    Year: unclear. The last autumn.
+
+    They say a sickness took the men.
+    No one will say plainly how few are left.
+    You keep the candles lit because the dark
+    has become a different kind of threat.
+
+    You are the last.
+    Or one of the last.
+    It no longer matters which.
+
+    Fuel is wine.
+    Heat is human presence.
+    Every door you open admits someone
+    who has not been touched in a year.
+
+    Survive. Be careful. Be kind.
+    Not always in that order.
+    ================================
+  -->
+
+  <!-- Startup audit must run before every runtime dependency. -->
+  <script src="script/startup_audit.js"></script>
+
+  <!-- G1 runtime evidence is generated locally by the District gate flow. -->
+  <script src="script/g1_bootstrap.js"></script>
+
+  <!-- Vendored runtime libraries (order is significant). -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/jquery.color-2.1.2.min.js"></script>
+
+  <!-- Core engine -->
+  <script src="script/scheduler.js"></script>
+  <script src="script/state_gateway.js"></script>
+  <script src="script/Button.js"></script>
+  <script src="script/engine.js"></script>
+  <script src="script/state_manager.js"></script>
+  <script src="script/header.js"></script>
+  <script src="script/notifications.js"></script>
+  <script src="script/content_registry.js"></script>
+  <script src="script/game_coordinator.js"></script>
+  <script src="script/district_economy.js"></script>
+  <script src="script/expedition_service.js"></script>
+  <script src="script/world_service.js"></script>
+  <script src="script/combat_service.js"></script>
+  <script src="script/events/encounters.js"></script>
+  <script src="script/events/setpieces.js"></script>
+  <script src="script/events.js"></script>
+
+  <!-- Location modules (add new ones here, in unlock order) -->
+  <script src="script/den.js"></script>
+  <script src="script/parlour.js"></script>
+  <script src="script/district.js"></script>
+  <script src="script/world.js"></script>
+
+  <!-- Event modules -->
+  <script src="script/events/global.js"></script>
+  <script src="script/events/den.js"></script>
+  <script src="script/events/parlour.js"></script>
+  <script src="script/events/district.js"></script>
+
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/den.css"/>
+  <link rel="stylesheet" href="css/parlour.css"/>
+  <link rel="stylesheet" href="css/district.css"/>
+  <link rel="stylesheet" href="css/world.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+  <div id="wrapper">
+    <div id="saveNotify">saved.</div>
+    <div id="splash" style="display:flex">
+      <img id="splashImg" src="img/woman_1_the_lamplighter.png" alt=""/>
+      <div id="splashText">
+        <div class="splashTitle">The Red Den</div>
+        <div class="splashByline">— the last autumn —</div>
+        <div class="splashBody">
+          <p>the sickness took the men.</p>
+          <p>no one will say plainly how few are left.</p>
+          <p>you keep the candles lit because the dark
+          has become a different kind of threat.</p>
+        </div>
+        <button id="splashBegin" class="button">enter. &nbsp;&rsaquo;</button>
+      </div>
+    </div>
+    <div id="sceneImage"></div>
+    <div id="sceneImageToggle">ascii.</div>
+    <div id="content">
+      <div id="outerSlider">
+        <div id="main">
+          <div id="header"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

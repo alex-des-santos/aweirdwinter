@@ -1,0 +1,53 @@
+/* District — population, production, and preparation panel. */
+#location_district { color: #8f8172; }
+#location_district.selected { color: #d1b58f; border-bottom-color: #916f4f; }
+#districtPanel { color: #aaa095; }
+#districtSummary {
+  margin: 8px 0 16px;
+  padding: 10px;
+  border: 1px solid #4a4036;
+  color: #d1b58f;
+  line-height: 1.5;
+}
+.districtGrid,
+.districtCapabilities {
+  width: 100%;
+  max-width: 520px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #332d28;
+}
+.districtGrid::before,
+.districtCapabilities::before {
+  content: attr(data-legend);
+  display: block;
+  margin: -20px 0 10px;
+  padding: 0 4px;
+  width: max-content;
+  background: #1b1b1b;
+  color: #776b60;
+}
+.districtRow {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 44px 44px 44px minmax(130px, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  border-bottom: 1px dotted #302a25;
+}
+.districtRow:last-child { border-bottom: 0; }
+.districtRow .button { margin: 0; min-width: 38px; text-align: center; }
+.districtValue { color: #d1b58f; text-align: center; }
+.districtRate,
+.districtCost { color: #766d64; font-size: 11px; }
+.districtCapabilities { line-height: 1.8; word-spacing: 4px; }
+@media (max-width: 600px) {
+  #districtPanel { padding-left: 12px; padding-right: 12px; }
+  .districtGrid, .districtCapabilities { box-sizing: border-box; max-width: none; }
+  .districtRow {
+    grid-template-columns: minmax(80px, 1fr) 32px 44px 44px;
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .districtRate, .districtCost { grid-column: 1 / -1; padding-bottom: 4px; }
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "gate": "World/G2 run",
+  "executedAt": "2026-07-22T21:06:57.206Z",
+  "environment": {
+    "platform": "win32-x64",
+    "node": "v22.20.0",
+    "python": "Python 3.13.9"
+  },
+  "parentExecution": {
+    "protocol": "the-red-den/g2-parent-execution-v3",
+    "runId": "37c3c1963e32cdd77b61bb320a0b1b41",
+    "nonceSha256": "936035f342b0a3fe6c09e754f27a5c2a3072865873ebd6fa4daae89434816e43",
+    "parentRunnerSha256": "b8b491b11a208e1d8a5047914e6fbe1238737ab3d28f5c3f55c02b4694cdf84c",
+    "childRunnerSha256": "fa638a3a10fba80874ffe4a7e5c2fada351eb9f2ae0f06b95ce78670c8b5dcb1",
+    "inventorySha256": "d6c9501b28c8603f9e4eacd6ab36836bca2fec2ef56cb8d5c4cef7c00d81f77a",
+    "policySha256": "9b814c7e03ed23fd4cfd5848c07a2460df2e140646db75090471064fe54443b2",
+    "sourceTreeSha256": "811fbc6f9cda2b30d5942c133a1a8605bf0db19ae29fcc031fd5d5f157f3cc43",
+    "scannedFilesDigest": "7cd8bcedafce4a87448650607aecb48e47ee3e36223ec91d2e213aaf1afcce40",
+    "commandsDigest": "f9fc0dfcaa5bc07437ba71af7d24c49b70c274c0e1bcf4391464f8c3951b85cc",
+    "storeSha256": "027f9d55280721376e9aa413915c85b7d15b97aabc5ab4cbc5e4ca1bc4c5225d",
+    "g1Sha256": "a17f80b63288db450717ffaabee966aa6f208a45c711dc91541fd84bb63a8177",
+    "storeRevision": 3,
+    "identitySha256": "a720dd8b906e41ad22c4c7a28d8c018d7cbb047a946fd118ce170d8960edd84e"
+  },
+  "executionIdentity": {
+    "protocol": "the-red-den/g2-parent-execution-v3",
+    "runId": "37c3c1963e32cdd77b61bb320a0b1b41",
+    "nonceSha256": "936035f342b0a3fe6c09e754f27a5c2a3072865873ebd6fa4daae89434816e43",
+    "parentRunnerSha256": "b8b491b11a208e1d8a5047914e6fbe1238737ab3d28f5c3f55c02b4694cdf84c",
+    "childRunnerSha256": "fa638a3a10fba80874ffe4a7e5c2fada351eb9f2ae0f06b95ce78670c8b5dcb1",
+    "inventorySha256": "d6c9501b28c8603f9e4eacd6ab36836bca2fec2ef56cb8d5c4cef7c00d81f77a",
+    "policySha256": "9b814c7e03ed23fd4cfd5848c07a2460df2e140646db75090471064fe54443b2",
+    "sourceTreeSha256": "811fbc6f9cda2b30d5942c133a1a8605bf0db19ae29fcc031fd5d5f157f3cc43",
+    "scannedFilesDigest": "7cd8bcedafce4a87448650607aecb48e47ee3e36223ec91d2e213aaf1afcce40",
+    "commandsDigest": "f9fc0dfcaa5bc07437ba71af7d24c49b70c274c0e1bcf4391464f8c3951b85cc",
+    "storeSha256": "027f9d55280721376e9aa413915c85b7d15b97aabc5ab4cbc5e4ca1bc4c5225d",
+    "g1Sha256": "a17f80b63288db450717ffaabee966aa6f208a45c711dc91541fd84bb63a8177",
+    "storeRevision": 3,
+    "identitySha256": "a720dd8b906e41ad22c4c7a28d8c018d7cbb047a946fd118ce170d8960edd84e"
+  },
+  "commandManifest": {
+    "node": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+    "javascript-properties": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+    "python-properties": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+    "gate-evaluator": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js",
+    "python-tooling": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -c \"import sys, unittest; sys.path.insert(0, \\\"tools\\\"); suite = unittest.defaultTestLoader.loadTestsFromNames([\\\"test_dependency_inventory\\\",\\\"test_foundation_baseline\\\",\\\"test_manifest_archiver\\\",\\\"test_standalone_gate\\\",\\\"test_standalone_tools\\\",\\\"test_vendor_dependencies\\\"]); result = unittest.TextTestRunner().run(suite); raise SystemExit(0 if result.wasSuccessful() else 1)\"",
+    "browser": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py && d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_g2_browser.py --report d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\37c3c1963e32cdd77b61bb320a0b1b41\\browser-report.json --screenshots d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\37c3c1963e32cdd77b61bb320a0b1b41\\screenshots",
+    "package-inputs": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+    "active-reference-audit": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py"
+  },
+  "checks": [
+    {
+      "name": "node",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 492,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-node.log"
+    },
+    {
+      "name": "javascript-properties",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-javascript-properties.log"
+    },
+    {
+      "name": "python-properties",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-properties.log"
+    },
+    {
+      "name": "gate-evaluator",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 64,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-gate-evaluator.log"
+    },
+    {
+      "name": "python-tooling",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -c \"import sys, unittest; sys.path.insert(0, \\\"tools\\\"); suite = unittest.defaultTestLoader.loadTestsFromNames([\\\"test_dependency_inventory\\\",\\\"test_foundation_baseline\\\",\\\"test_manifest_archiver\\\",\\\"test_standalone_gate\\\",\\\"test_standalone_tools\\\",\\\"test_vendor_dependencies\\\"]); result = unittest.TextTestRunner().run(suite); raise SystemExit(0 if result.wasSuccessful() else 1)\"",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 66,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-tooling.log"
+    },
+    {
+      "name": "browser",
+      "status": "FAIL",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py && d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_g2_browser.py --report d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\37c3c1963e32cdd77b61bb320a0b1b41\\browser-report.json --screenshots d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\37c3c1963e32cdd77b61bb320a0b1b41\\screenshots",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 1,
+      "passed": 191,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-browser.log"
+    },
+    {
+      "name": "package-inputs",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-package-inputs.log",
+      "metadata": {
+        "packageInputs": 46
+      }
+    },
+    {
+      "name": "active-reference-audit",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-active-reference-audit.log"
+    }
+  ],
+  "resultCounts": {
+    "checksPassed": 7,
+    "checksFailed": 1,
+    "assertionsPassed": 832,
+    "assertionsFailed": 0
+  },
+  "missingPaths": [],
+  "blockers": [
+    "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded.",
+    "wine-insufficient-public-byte-exact"
+  ],
+  "runtimeErrors": [
+    "isolated wine-insufficient journey.consoleErrors: Failed to load resource: net::ERR_NO_BUFFER_SPACE",
+    "isolated wine-insufficient journey.consoleErrors: [StartupAudit] missing asset: http://127.0.0.1:62779/script/header.js",
+    "isolated wine-insufficient journey.consoleErrors: [StartupAudit] engine bootstrap blocked {root: http://127.0.0.1:62779/, approved: false, completed: true, requests: Array(70), missing: Array(1)}",
+    "isolated wine-insufficient journey.requestFailures: {\"url\":\"http://127.0.0.1:62779/script/header.js\",\"error\":\"net::ERR_NO_BUFFER_SPACE\"}"
+  ],
+  "defects": [
+    {
+      "id": "world-g2-browser",
+      "severity": "BLOCKER",
+      "summary": "browser failed."
+    },
+    {
+      "id": "world-g2-browser-blockers",
+      "severity": "BLOCKER",
+      "summary": "browser blockers"
+    },
+    {
+      "id": "world-g2-runtime-errors",
+      "severity": "BLOCKER",
+      "summary": "runtime errors"
+    }
+  ],
+  "artifactBindings": {
+    "nodeLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-node.log",
+      "sha256": "cdc075a0409414fa2db9e7596ca9041b8b7103c4ed2ec83f568a0c964ecefcd4",
+      "bytes": 31972
+    },
+    "javascriptPropertiesLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-javascript-properties.log",
+      "sha256": "f237a91ed2ae92d75cf200cec78931089094074a33b42fc7545c32f9a2394257",
+      "bytes": 2862
+    },
+    "pythonPropertiesLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-properties.log",
+      "sha256": "3b630e10087aa3640724bce6f030f13becd2aadcb1e48d41b195a2f8603ea8d7",
+      "bytes": 382
+    },
+    "gateEvaluatorLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-gate-evaluator.log",
+      "sha256": "c3f2dc84db6679129c6a5d86451c4460f0b1aae6d9c35a0228a32bffb386f374",
+      "bytes": 14705
+    },
+    "pythonToolingLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-tooling.log",
+      "sha256": "ab85e25e25fd4bbfb0ea96bec014f896040efea9b36c703270cf3bde510db400",
+      "bytes": 876
+    },
+    "browserLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-browser.log",
+      "sha256": "78661ba03ce16a81363b93a8b605f119ffa855460bd9db11539d5103227ab565",
+      "bytes": 132050
+    },
+    "packageInputsLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-package-inputs.log",
+      "sha256": "d5d273207b3b58c7cfd9876b0e35cc4271a979fc4d719356ac7114ab5b013137",
+      "bytes": 166
+    },
+    "activeReferenceAuditLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-active-reference-audit.log",
+      "sha256": "9488fe074acc96e4625c9233e7e6ede6c40026750eab8ecaef4c299982b2f9eb",
+      "bytes": 172
+    },
+    "g2BrowserReport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/browser-report.json",
+      "sha256": "16f923a2eb5f739fc5f29c1a8d8ffd47439fe451739fedc0b94b0acd4c3a63ce",
+      "bytes": 177651
+    },
+    "worldMobileViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-360x640.png",
+      "sha256": "f5086493d3132f44212878f28cbe7782b35a9c7b3c23c20acf1464ef7634fae1",
+      "bytes": 46368
+    },
+    "worldTabletViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-768x1024.png",
+      "sha256": "009bcd1205f34fcbeb670ca580e3ce868477993dd563ec2e5941602cd1bf5eac",
+      "bytes": 76440
+    },
+    "worldDesktopViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-1366x768.png",
+      "sha256": "5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9",
+      "bytes": 139509
+    }
+  },
+  "decision": "FAIL"
+}

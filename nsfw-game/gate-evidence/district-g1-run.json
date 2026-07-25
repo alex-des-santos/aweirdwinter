@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "gate": "District/G1 run",
+  "executedAt": "2026-07-21T20:37:18.142Z",
+  "environment": {
+    "platform": "win32-x64",
+    "node": "v22.20.0",
+    "python": "Python 3.13.9"
+  },
+  "prerequisiteGates": {
+    "G0": {
+      "decision": "PASS",
+      "recordedAt": "2026-07-21T20:35:27.126Z",
+      "assertionCounts": {
+        "passed": 1822,
+        "failed": 0
+      },
+      "blockerDefects": [],
+      "missingArtifacts": [],
+      "nextMilestoneLock": {
+        "milestone": "District",
+        "locked": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "node",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 476,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-node.log"
+    },
+    {
+      "name": "javascript-properties",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-javascript-properties.log"
+    },
+    {
+      "name": "python-properties",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-python-properties.log"
+    },
+    {
+      "name": "gate-evaluator",
+      "status": "PASS",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 26,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-gate-evaluator.log"
+    },
+    {
+      "name": "python-tooling",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 59,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-python-tooling.log"
+    },
+    {
+      "name": "browser",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 109,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-browser.log"
+    },
+    {
+      "name": "package-inputs",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-package-inputs.log"
+    },
+    {
+      "name": "active-reference-audit",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/district-active-reference-audit.log"
+    }
+  ],
+  "resultCounts": {
+    "checksPassed": 8,
+    "checksFailed": 0,
+    "assertionsPassed": 689,
+    "assertionsFailed": 0
+  },
+  "missingPaths": [],
+  "defects": [],
+  "decision": "PASS"
+}

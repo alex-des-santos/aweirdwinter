@@ -1,0 +1,2349 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "G0-coverage": {
+      "schemaVersion": 1,
+      "gate": "G0-coverage",
+      "milestone": "Foundation",
+      "requirements": [],
+      "executedAt": "2026-07-21T20:32:20.266402+00:00",
+      "recordedAt": "2026-07-21T20:35:26.999Z",
+      "commands": [
+        {
+          "command": "node test/run.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/toolchain.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "npm.cmd ls --all --package-lock-only",
+          "workingDirectory": ".",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m pip check",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        }
+      ],
+      "environment": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.9",
+        "pythonExecutable": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe",
+        "node": "v22.20.0",
+        "npm": "10.9.3",
+        "declaredDependencies": {
+          "node": "22.20.0",
+          "gameNode": "22.20.0",
+          "npm": "npm@10.9.3",
+          "fastCheck": "4.9.0",
+          "lockedFastCheck": "4.9.0",
+          "python": "3.13",
+          "pythonRequirements": [
+            "playwright==1.61.0",
+            "greenlet==3.2.4",
+            "pyee==13.0.1",
+            "typing_extensions==4.15.0"
+          ],
+          "javascriptLocks": [
+            "package-lock.json"
+          ],
+          "workspaceScripts": {
+            "bootstrap": "npm ci && npm run bootstrap:python --workspace=the-red-den",
+            "test:baseline": "npm run test:baseline --workspace=the-red-den",
+            "test:node": "npm run test:node --workspace=the-red-den",
+            "test:fast-check": "npm run test:fast-check --workspace=the-red-den",
+            "test:properties": "npm run test:properties --workspace=the-red-den",
+            "test:browser": "npm run test:browser --workspace=the-red-den",
+            "test:python": "npm run test:python --workspace=the-red-den",
+            "test:gate": "npm run test:gate --workspace=the-red-den",
+            "test:canonical": "npm run test:canonical --workspace=the-red-den",
+            "test:g0": "npm run test:g0 --workspace=the-red-den",
+            "test:g1": "npm run test:g1 --workspace=the-red-den"
+          },
+          "gameScripts": {
+            "bootstrap:python": "powershell -ExecutionPolicy Bypass -File tools/bootstrap_venv.ps1",
+            "test:node": "node test/run.js",
+            "test:fast-check": "node --test test/toolchain.test.js",
+            "test:properties": "npm run test:fast-check && .venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+            "test:toolchain": "npm run test:properties",
+            "test:browser": ".venv\\Scripts\\python.exe test/verify_browser.py",
+            "test:python": ".venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+            "test:gate": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+            "test:canonical": "npm run test:node && npm run test:properties && npm run test:gate && npm run test:python && npm run test:browser",
+            "test:baseline": ".venv\\Scripts\\python.exe tools/foundation_baseline.py",
+            "test:g0": "npm run test:baseline && .venv\\Scripts\\python.exe tools\\standalone_gate.py --post-archive --evidence gate-evidence\\post-archive-standalone.json && .venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive && node tools/quality_gate_runner.js record-g0",
+            "test:g1": "node tools/district_gate_runner.js"
+          }
+        }
+      },
+      "testResults": [
+        {
+          "name": "node",
+          "status": "PASS",
+          "command": "node test/run.js",
+          "assertionsPassed": 476,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-node.log"
+        },
+        {
+          "name": "browser",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "assertionsPassed": 109,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-browser.log"
+        },
+        {
+          "name": "python-tooling",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-tooling.log"
+        },
+        {
+          "name": "javascript-properties",
+          "status": "PASS",
+          "command": "node --test test/toolchain.test.js",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-javascript-properties.log"
+        },
+        {
+          "name": "python-properties",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-properties.log"
+        },
+        {
+          "name": "gate-evaluator",
+          "status": "PASS",
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-gate-evaluator.log"
+        },
+        {
+          "name": "npm-dependency-consistency",
+          "status": "PASS",
+          "command": "npm.cmd ls --all --package-lock-only",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-npm-dependency-consistency.log"
+        },
+        {
+          "name": "python-dependency-consistency",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m pip check",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-dependency-consistency.log"
+        }
+      ],
+      "assertionCounts": {
+        "passed": 591,
+        "failed": 0
+      },
+      "resultCounts": {},
+      "pbt": [
+        {
+          "property": "Property 20",
+          "seed": 20014678,
+          "counterexample": null
+        },
+        {
+          "property": "Property 21",
+          "seed": 21014101112,
+          "counterexample": null
+        },
+        {
+          "property": "Property 19",
+          "seed": 19001413,
+          "counterexample": null
+        },
+        {
+          "property": "Property 10: scene terminality",
+          "seed": 104729,
+          "counterexample": null
+        },
+        {
+          "property": "Property 15: save round-trip",
+          "seed": 15009009,
+          "counterexample": null
+        },
+        {
+          "property": "Property 16: preserving migration",
+          "seed": 16009109,
+          "counterexample": null
+        },
+        {
+          "property": "Property 17: unique initialization",
+          "seed": 17009209,
+          "counterexample": null
+        },
+        {
+          "property": "Property 18: milestone blocking",
+          "seed": 18009209,
+          "counterexample": null
+        },
+        {
+          "property": "Property 1: population conservation",
+          "seed": 10306007,
+          "counterexample": null
+        },
+        {
+          "property": "Property 3: income idempotence",
+          "seed": 30512005,
+          "counterexample": null
+        },
+        {
+          "property": "Property 4: temporal chunking independence",
+          "seed": 40512007,
+          "counterexample": null
+        },
+        {
+          "property": "Property 5: embark conservation",
+          "seed": 50512004,
+          "counterexample": null
+        },
+        {
+          "property": "Property 7: world determinism",
+          "seed": 70512006,
+          "counterexample": null
+        },
+        {
+          "property": "Property 8: spatial safety",
+          "seed": 80512005,
+          "counterexample": null
+        },
+        {
+          "property": "Property 9: recoverable progression",
+          "seed": 90512009,
+          "counterexample": null
+        },
+        {
+          "property": "Property 20",
+          "seed": 20014678,
+          "counterexample": null
+        },
+        {
+          "property": "Property 21",
+          "seed": 21014101112,
+          "counterexample": null
+        },
+        {
+          "property": "Property 19",
+          "seed": 19001413,
+          "counterexample": null
+        }
+      ],
+      "defects": [],
+      "blockerDefects": [],
+      "requiredArtifacts": [
+        "baseline",
+        "nodeLog",
+        "browserLog",
+        "mobileViewport",
+        "tabletViewport",
+        "desktopViewport"
+      ],
+      "artifacts": [
+        "baseline",
+        "nodeLog",
+        "browserLog",
+        "mobileViewport",
+        "tabletViewport",
+        "desktopViewport"
+      ],
+      "artifactPaths": {
+        "baseline": "gate-evidence/foundation-baseline.json",
+        "nodeLog": "gate-evidence/logs/foundation-node.log",
+        "browserLog": "gate-evidence/logs/foundation-browser.log",
+        "mobileViewport": "test/screenshots/viewport_360x640.png",
+        "tabletViewport": "test/screenshots/viewport_768x1024.png",
+        "desktopViewport": "test/screenshots/viewport_1366x768.png"
+      },
+      "artifactBindings": {},
+      "missingArtifacts": [],
+      "missingPaths": [],
+      "capabilityCoverage": {
+        "freshSaveToParlourViaBuildingGate": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "candles start at 0 (Dead)",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "Parlour remains locked before its building exists",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "building Parlour unlocks it exactly once",
+              "found": true
+            }
+          ]
+        },
+        "reloadWithoutDuplicateIncome": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "restoring the same income key replaces rather than fans out",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "a replaced income timer still applies one tick only",
+              "found": true
+            }
+          ]
+        },
+        "invalidImportPreservation": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "invalid import preserves the previously committed current save",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "invalid import reports failure without claiming success",
+              "found": true
+            }
+          ]
+        },
+        "legacyMigration": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "legacy fixture migrates to redDenState with schema version 1",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "legacy source is removed only after validated migration commit",
+              "found": true
+            }
+          ]
+        },
+        "sceneTransitions": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "all registered content passes ids/scopes/costs/images/transitions validation",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "probability map covers values immediately below one",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "event panel closes after button click",
+              "found": true
+            }
+          ]
+        },
+        "browserViewports": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "360x640 keeps required controls reachable without horizontal overflow",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "768x1024 has no horizontally clipped interactive controls",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "1366x768 scene image does not overlap interactive controls",
+              "found": true
+            }
+          ]
+        },
+        "consoleAndRuntimeErrors": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "no console or runtime errors across the complete G0 journey",
+              "found": true
+            }
+          ]
+        }
+      },
+      "sourceEvidence": {},
+      "decision": "PASS",
+      "nextMilestoneLock": {
+        "milestone": "G0 final evaluation",
+        "locked": false
+      }
+    },
+    "G0": {
+      "schemaVersion": 1,
+      "gate": "G0",
+      "milestone": "Foundation",
+      "requirements": [
+        "2.3",
+        "2.4",
+        "2.5",
+        "12.1",
+        "12.2",
+        "12.9",
+        "12.12",
+        "12.13",
+        "12.14",
+        "14.10",
+        "14.11",
+        "14.12",
+        "14.13",
+        "14.14"
+      ],
+      "executedAt": "2026-07-21T20:35:26.611160+00:00",
+      "recordedAt": "2026-07-21T20:35:27.126Z",
+      "commands": [
+        {
+          "command": "node test/run.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/toolchain.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "npm.cmd ls --all --package-lock-only",
+          "workingDirectory": ".",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m pip check",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "npm.cmd --prefix D:\\Dev\\Reverse_Engeniring\\adarkroom run test:canonical",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node test/run.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/toolchain.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_property_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node test/startup-audit.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe tools/active_reference_audit.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe tools/asset_crawl.py --report gate-evidence/source-assets.json",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe tools/package_builder.py --output dist/pre-archive-standalone.zip",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe test/verify_browser.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe test/standalone_browser.py --root . --report gate-evidence/source-browser.json",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "bind current inventory and archived move list to gate evidence",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "verify and extract package",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe tools/asset_crawl.py --root dist/pre-archive-extracted --report gate-evidence/package-assets.json",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv/Scripts/python.exe test/standalone_browser.py --root dist/pre-archive-extracted --report gate-evidence/package-browser.json",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "verify _legacy present and unchanged after archive",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": ".venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node tools/quality_gate_runner.js record-g0",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        }
+      ],
+      "environment": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.9",
+        "pythonExecutable": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe",
+        "node": "v22.20.0",
+        "npm": "10.9.3",
+        "declaredDependencies": {
+          "node": "22.20.0",
+          "gameNode": "22.20.0",
+          "npm": "npm@10.9.3",
+          "fastCheck": "4.9.0",
+          "lockedFastCheck": "4.9.0",
+          "python": "3.13",
+          "pythonRequirements": [
+            "playwright==1.61.0",
+            "greenlet==3.2.4",
+            "pyee==13.0.1",
+            "typing_extensions==4.15.0"
+          ],
+          "javascriptLocks": [
+            "package-lock.json"
+          ],
+          "workspaceScripts": {
+            "bootstrap": "npm ci && npm run bootstrap:python --workspace=the-red-den",
+            "test:baseline": "npm run test:baseline --workspace=the-red-den",
+            "test:node": "npm run test:node --workspace=the-red-den",
+            "test:fast-check": "npm run test:fast-check --workspace=the-red-den",
+            "test:properties": "npm run test:properties --workspace=the-red-den",
+            "test:browser": "npm run test:browser --workspace=the-red-den",
+            "test:python": "npm run test:python --workspace=the-red-den",
+            "test:gate": "npm run test:gate --workspace=the-red-den",
+            "test:canonical": "npm run test:canonical --workspace=the-red-den",
+            "test:g0": "npm run test:g0 --workspace=the-red-den",
+            "test:g1": "npm run test:g1 --workspace=the-red-den"
+          },
+          "gameScripts": {
+            "bootstrap:python": "powershell -ExecutionPolicy Bypass -File tools/bootstrap_venv.ps1",
+            "test:node": "node test/run.js",
+            "test:fast-check": "node --test test/toolchain.test.js",
+            "test:properties": "npm run test:fast-check && .venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+            "test:toolchain": "npm run test:properties",
+            "test:browser": ".venv\\Scripts\\python.exe test/verify_browser.py",
+            "test:python": ".venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+            "test:gate": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+            "test:canonical": "npm run test:node && npm run test:properties && npm run test:gate && npm run test:python && npm run test:browser",
+            "test:baseline": ".venv\\Scripts\\python.exe tools/foundation_baseline.py",
+            "test:g0": "npm run test:baseline && .venv\\Scripts\\python.exe tools\\standalone_gate.py --post-archive --evidence gate-evidence\\post-archive-standalone.json && .venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive && node tools/quality_gate_runner.js record-g0",
+            "test:g1": "node tools/district_gate_runner.js"
+          }
+        },
+        "postArchive": {
+          "python": "3.13.9",
+          "pythonExecutable": ".venv/Scripts/python.exe",
+          "browserPythonCommand": ".venv/Scripts/python.exe",
+          "node": "C:\\Program Files\\nodejs\\node.EXE",
+          "platform": "Windows-11-10.0.26200-SP0"
+        },
+        "repositoryRoot": "d:\\Dev\\Reverse_Engeniring\\adarkroom"
+      },
+      "testResults": [
+        {
+          "name": "node",
+          "status": "PASS",
+          "command": "node test/run.js",
+          "assertionsPassed": 476,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-node.log"
+        },
+        {
+          "name": "browser",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "assertionsPassed": 109,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-browser.log"
+        },
+        {
+          "name": "python-tooling",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-tooling.log"
+        },
+        {
+          "name": "javascript-properties",
+          "status": "PASS",
+          "command": "node --test test/toolchain.test.js",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-javascript-properties.log"
+        },
+        {
+          "name": "python-properties",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-properties.log"
+        },
+        {
+          "name": "gate-evaluator",
+          "status": "PASS",
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-gate-evaluator.log"
+        },
+        {
+          "name": "npm-dependency-consistency",
+          "status": "PASS",
+          "command": "npm.cmd ls --all --package-lock-only",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-npm-dependency-consistency.log"
+        },
+        {
+          "name": "python-dependency-consistency",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m pip check",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/foundation-python-dependency-consistency.log"
+        },
+        {
+          "name": "post-archive:workspace-canonical",
+          "status": "PASS",
+          "command": "npm.cmd --prefix D:\\Dev\\Reverse_Engeniring\\adarkroom run test:canonical",
+          "assertionsPassed": 476,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/workspace-canonical.log"
+        },
+        {
+          "name": "post-archive:logical-runner",
+          "status": "PASS",
+          "command": "node test/run.js",
+          "assertionsPassed": 476,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/logical-runner.log"
+        },
+        {
+          "name": "post-archive:javascript-properties",
+          "status": "PASS",
+          "command": "node --test test/toolchain.test.js",
+          "assertionsPassed": 14,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/javascript-properties.log"
+        },
+        {
+          "name": "post-archive:python-properties",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_property_*.py",
+          "assertionsPassed": 3,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/python-properties.log"
+        },
+        {
+          "name": "post-archive:gate-evaluator",
+          "status": "PASS",
+          "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js",
+          "assertionsPassed": 23,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/gate-evaluator.log"
+        },
+        {
+          "name": "post-archive:startup-audit-unit",
+          "status": "PASS",
+          "command": "node test/startup-audit.test.js",
+          "assertionsPassed": 4,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/startup-audit-unit.log"
+        },
+        {
+          "name": "post-archive:python-tooling-unit",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe -m unittest discover -s tools -p test_*.py",
+          "assertionsPassed": 59,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/python-tooling-unit.log"
+        },
+        {
+          "name": "post-archive:active-reference-audit",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe tools/active_reference_audit.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/active-reference-audit.log"
+        },
+        {
+          "name": "post-archive:source-asset-crawl",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe tools/asset_crawl.py --report gate-evidence/source-assets.json",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/source-asset-crawl.log"
+        },
+        {
+          "name": "post-archive:package-build",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe tools/package_builder.py --output dist/pre-archive-standalone.zip",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/package-build.log"
+        },
+        {
+          "name": "post-archive:browser-regression",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe test/verify_browser.py",
+          "assertionsPassed": 109,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/browser-regression.log"
+        },
+        {
+          "name": "post-archive:source-standalone-browser",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe test/standalone_browser.py --root . --report gate-evidence/source-browser.json",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/source-standalone-browser.log"
+        },
+        {
+          "name": "post-archive:archive-manifest-approval",
+          "status": "PASS",
+          "command": "bind current inventory and archived move list to gate evidence",
+          "assertionsPassed": 16,
+          "assertionsFailed": 0,
+          "log": null
+        },
+        {
+          "name": "post-archive:package-content",
+          "status": "PASS",
+          "command": "verify and extract package",
+          "assertionsPassed": 43,
+          "assertionsFailed": 0,
+          "log": null
+        },
+        {
+          "name": "post-archive:package-asset-crawl",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe tools/asset_crawl.py --root dist/pre-archive-extracted --report gate-evidence/package-assets.json",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/package-asset-crawl.log"
+        },
+        {
+          "name": "post-archive:package-offline-browser",
+          "status": "PASS",
+          "command": ".venv/Scripts/python.exe test/standalone_browser.py --root dist/pre-archive-extracted --report gate-evidence/package-browser.json",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/package-offline-browser.log"
+        },
+        {
+          "name": "post-archive:legacy-invariant",
+          "status": "PASS",
+          "command": "verify _legacy present and unchanged after archive",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": null
+        },
+        {
+          "name": "archive-rollback-validation",
+          "status": "PASS",
+          "command": ".venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": null
+        }
+      ],
+      "assertionCounts": {
+        "passed": 1822,
+        "failed": 0
+      },
+      "resultCounts": {
+        "checksPassed": 26,
+        "checksFailed": 0,
+        "assertionsPassed": 1822,
+        "assertionsFailed": 0,
+        "baselineAssertionsPassed": 591,
+        "postArchiveChecksPassed": 17,
+        "postArchiveChecksFailed": 0,
+        "postArchiveAssertionsPassed": 1230,
+        "postArchiveAssertionsFailed": 0
+      },
+      "pbt": [
+        {
+          "property": "Property 10: scene terminality",
+          "seed": 104729,
+          "counterexample": null
+        },
+        {
+          "property": "Property 15: save round-trip",
+          "seed": 15009009,
+          "counterexample": null
+        },
+        {
+          "property": "Property 16: preserving migration",
+          "seed": 16009109,
+          "counterexample": null
+        },
+        {
+          "property": "Property 17: unique initialization",
+          "seed": 17009209,
+          "counterexample": null
+        },
+        {
+          "property": "Property 18: milestone blocking",
+          "seed": 18009209,
+          "counterexample": null
+        },
+        {
+          "property": "Property 19",
+          "seed": 19001413,
+          "counterexample": null
+        },
+        {
+          "property": "Property 20",
+          "seed": 20014678,
+          "counterexample": null
+        },
+        {
+          "property": "Property 21",
+          "seed": 21014101112,
+          "counterexample": null
+        }
+      ],
+      "defects": [],
+      "blockerDefects": [],
+      "requiredArtifacts": [
+        "baseline",
+        "nodeLog",
+        "browserLog",
+        "mobileViewport",
+        "tabletViewport",
+        "desktopViewport",
+        "postArchiveEvidence",
+        "archiveRollback",
+        "dependencyInventory",
+        "standaloneArchive",
+        "extractedPackage",
+        "sourceAssetReport",
+        "packageAssetReport",
+        "sourceBrowserReport",
+        "packageBrowserReport"
+      ],
+      "artifacts": [
+        "baseline",
+        "nodeLog",
+        "browserLog",
+        "mobileViewport",
+        "tabletViewport",
+        "desktopViewport",
+        "postArchiveEvidence",
+        "archiveRollback",
+        "dependencyInventory",
+        "standaloneArchive",
+        "extractedPackage",
+        "sourceAssetReport",
+        "packageAssetReport",
+        "sourceBrowserReport",
+        "packageBrowserReport"
+      ],
+      "artifactPaths": {
+        "baseline": "gate-evidence/foundation-baseline.json",
+        "nodeLog": "gate-evidence/logs/foundation-node.log",
+        "browserLog": "gate-evidence/logs/foundation-browser.log",
+        "mobileViewport": "test/screenshots/viewport_360x640.png",
+        "tabletViewport": "test/screenshots/viewport_768x1024.png",
+        "desktopViewport": "test/screenshots/viewport_1366x768.png",
+        "postArchiveEvidence": "gate-evidence/post-archive-standalone.json",
+        "archiveRollback": "gate-evidence/archive-rollback.json",
+        "dependencyInventory": "tools/dependency-inventory.json",
+        "standaloneArchive": "dist/pre-archive-standalone.zip",
+        "extractedPackage": "dist/pre-archive-extracted",
+        "sourceAssetReport": "gate-evidence/source-assets.json",
+        "packageAssetReport": "gate-evidence/package-assets.json",
+        "sourceBrowserReport": "gate-evidence/source-browser.json",
+        "packageBrowserReport": "gate-evidence/package-browser.json"
+      },
+      "artifactBindings": {
+        "standaloneArchive": {
+          "path": "dist/pre-archive-standalone.zip",
+          "sha256": "f5cca7e35d6932f97c22062f213dad5636fa7d3661ed17f047fd6510bbe2123c",
+          "treeSha256": "97c844ed853fab8773189a78958ec7cd804d3d938fbaebd826b6b3293b581e47",
+          "files": 43
+        },
+        "extractedPackage": {
+          "path": "dist/pre-archive-extracted",
+          "treeSha256": "97c844ed853fab8773189a78958ec7cd804d3d938fbaebd826b6b3293b581e47",
+          "files": 43
+        },
+        "sourceAssetReport": {
+          "path": "gate-evidence/source-assets.json",
+          "sha256": "b911997c3f33b2560dea7a65875807faa0d6021386735e7c0965174782220dcc"
+        },
+        "packageAssetReport": {
+          "path": "gate-evidence/package-assets.json",
+          "sha256": "73ea7fe62b1226c4dca45025511bf3c24b618779c429ede95e885340a58fc5d3"
+        },
+        "sourceBrowserReport": {
+          "path": "gate-evidence/source-browser.json",
+          "sha256": "cc2dab2416df648c4a2ce5f5e29913fe9bda02190ab2636bea1f2ac658e842f0"
+        },
+        "packageBrowserReport": {
+          "path": "gate-evidence/package-browser.json",
+          "sha256": "d97d924030d89420d1403dfd254ee51da3b51eaf9cce404f7bbb6cc083043bbf"
+        }
+      },
+      "missingArtifacts": [],
+      "missingPaths": [],
+      "capabilityCoverage": {
+        "freshSaveToParlourViaBuildingGate": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "candles start at 0 (Dead)",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "Parlour remains locked before its building exists",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "building Parlour unlocks it exactly once",
+              "found": true
+            }
+          ]
+        },
+        "reloadWithoutDuplicateIncome": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "restoring the same income key replaces rather than fans out",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "a replaced income timer still applies one tick only",
+              "found": true
+            }
+          ]
+        },
+        "invalidImportPreservation": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "invalid import preserves the previously committed current save",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "invalid import reports failure without claiming success",
+              "found": true
+            }
+          ]
+        },
+        "legacyMigration": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "legacy fixture migrates to redDenState with schema version 1",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "legacy source is removed only after validated migration commit",
+              "found": true
+            }
+          ]
+        },
+        "sceneTransitions": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "all registered content passes ids/scopes/costs/images/transitions validation",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "probability map covers values immediately below one",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "event panel closes after button click",
+              "found": true
+            }
+          ]
+        },
+        "browserViewports": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "360x640 keeps required controls reachable without horizontal overflow",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "768x1024 has no horizontally clipped interactive controls",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "1366x768 scene image does not overlap interactive controls",
+              "found": true
+            }
+          ]
+        },
+        "consoleAndRuntimeErrors": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "no console or runtime errors across the complete G0 journey",
+              "found": true
+            }
+          ]
+        }
+      },
+      "sourceEvidence": {
+        "foundationBaseline": "gate-evidence/foundation-baseline.json",
+        "postArchiveStandalone": "gate-evidence/post-archive-standalone.json",
+        "archiveRollback": "gate-evidence/archive-rollback.json",
+        "postArchiveDecision": "PASS",
+        "archiveDecision": "ARCHIVED",
+        "rollbackResult": "VERIFIED_NOT_EXECUTED",
+        "rollbackVerification": "PASS",
+        "archiveManifestSha256": "a3eb51565549fc9e2157a3c2fe666a3e2e73af3a698e4b44e9cc323800d3c48c",
+        "currentManifestSha256": "e521cb9acb484a276b6403d45d2075b4528c9435c39d1cd8804f8384b35319db"
+      },
+      "decision": "PASS",
+      "nextMilestoneLock": {
+        "milestone": "District",
+        "locked": false
+      }
+    },
+    "G1": {
+      "schemaVersion": 1,
+      "gate": "G1",
+      "milestone": "District",
+      "requirements": [
+        "2.3",
+        "2.4",
+        "2.5",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10",
+        "11.7",
+        "12.1",
+        "12.3",
+        "12.4",
+        "12.5",
+        "12.10",
+        "12.12",
+        "12.13",
+        "12.14"
+      ],
+      "executedAt": "2026-07-21T20:37:18.142Z",
+      "recordedAt": "2026-07-21T20:37:18.240Z",
+      "commands": [
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node tools/quality_gate_runner.js record-g1 --run gate-evidence/district-g1-run.json",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        }
+      ],
+      "environment": {
+        "platform": "win32-x64",
+        "node": "v22.20.0",
+        "python": "Python 3.13.9"
+      },
+      "testResults": [
+        {
+          "name": "node",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+          "assertionsPassed": 476,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-node.log"
+        },
+        {
+          "name": "javascript-properties",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+          "assertionsPassed": 14,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-javascript-properties.log"
+        },
+        {
+          "name": "python-properties",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "assertionsPassed": 3,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-python-properties.log"
+        },
+        {
+          "name": "gate-evaluator",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+          "assertionsPassed": 26,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-gate-evaluator.log"
+        },
+        {
+          "name": "python-tooling",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+          "assertionsPassed": 59,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-python-tooling.log"
+        },
+        {
+          "name": "browser",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+          "assertionsPassed": 109,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-browser.log"
+        },
+        {
+          "name": "package-inputs",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-package-inputs.log"
+        },
+        {
+          "name": "active-reference-audit",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/logs/district-active-reference-audit.log"
+        }
+      ],
+      "assertionCounts": {
+        "passed": 689,
+        "failed": 0
+      },
+      "resultCounts": {
+        "checksPassed": 8,
+        "checksFailed": 0,
+        "assertionsPassed": 689,
+        "assertionsFailed": 0
+      },
+      "pbt": [
+        {
+          "property": "Property 1: population conservation",
+          "seed": 10306007,
+          "counterexample": null
+        },
+        {
+          "property": "Property 3: income idempotence",
+          "seed": 30512005,
+          "counterexample": null
+        },
+        {
+          "property": "Property 4: temporal chunking independence",
+          "seed": 40512007,
+          "counterexample": null
+        }
+      ],
+      "defects": [],
+      "blockerDefects": [],
+      "requiredArtifacts": [
+        "districtRun",
+        "nodeLog",
+        "javascriptPropertiesLog",
+        "pythonPropertiesLog",
+        "gateEvaluatorLog",
+        "pythonToolingLog",
+        "browserLog",
+        "packageInputsLog",
+        "activeReferenceAuditLog",
+        "districtMobileViewport",
+        "districtTabletViewport",
+        "districtDesktopViewport"
+      ],
+      "artifacts": [
+        "districtRun",
+        "nodeLog",
+        "javascriptPropertiesLog",
+        "pythonPropertiesLog",
+        "gateEvaluatorLog",
+        "pythonToolingLog",
+        "browserLog",
+        "packageInputsLog",
+        "activeReferenceAuditLog",
+        "districtMobileViewport",
+        "districtTabletViewport",
+        "districtDesktopViewport"
+      ],
+      "artifactPaths": {
+        "districtRun": "gate-evidence/district-g1-run.json",
+        "nodeLog": "gate-evidence/logs/district-node.log",
+        "javascriptPropertiesLog": "gate-evidence/logs/district-javascript-properties.log",
+        "pythonPropertiesLog": "gate-evidence/logs/district-python-properties.log",
+        "gateEvaluatorLog": "gate-evidence/logs/district-gate-evaluator.log",
+        "pythonToolingLog": "gate-evidence/logs/district-python-tooling.log",
+        "browserLog": "gate-evidence/logs/district-browser.log",
+        "packageInputsLog": "gate-evidence/logs/district-package-inputs.log",
+        "activeReferenceAuditLog": "gate-evidence/logs/district-active-reference-audit.log",
+        "districtMobileViewport": "test/screenshots/district_360x640.png",
+        "districtTabletViewport": "test/screenshots/district_768x1024.png",
+        "districtDesktopViewport": "test/screenshots/district_1366x768.png"
+      },
+      "artifactBindings": {},
+      "missingArtifacts": [],
+      "missingPaths": [],
+      "capabilityCoverage": {
+        "unlockAndLifecycle": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "Parlour District gate unlocks the feature one-shot",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "Parlour building gate unlocks District one-shot",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "repeated unlock/init keeps one District panel, tab, handler, and timer",
+              "found": true
+            }
+          ]
+        },
+        "populationAssignmentsAndBounds": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "unlock creates the documented initial population and capacity",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "assign decreases available population without changing total population",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "assignment bounds reject over-allocation without changing population",
+              "found": true
+            }
+          ]
+        },
+        "buildingsAndThresholds": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "tenement pays documented costs and increases capacity by four",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "population twelve unlocks expedition once without relocking earlier capabilities",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "population twelve unlocks expedition and road preparation",
+              "found": true
+            }
+          ]
+        },
+        "productionCatchUpAndIdempotence": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "assigned jobs produce corresponding Shared Resources at documented intervals",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "collecting twice at the same timestamp is idempotent",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "offline production is arithmetically capped at the documented 24 hours",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "four hosts produce eight wine over two documented intervals",
+              "found": true
+            }
+          ]
+        },
+        "defenseAndDeterministicLoss": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "watch-post defense mitigates population loss by its documented rating",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "loss reduces assignments deterministically in documented reverse order",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "watch-post defense mitigates loss and removes assignments deterministically",
+              "found": true
+            }
+          ]
+        },
+        "persistenceAndReload": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "production timestamps and District branches remain persistable data",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "reload restores District gate, feature, population, assignments, buildings, and unlocks",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "reload preserves production timestamps",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "reload keeps one panel, tab, scheduler key, and no duplicate DOM ids",
+              "found": true
+            }
+          ]
+        },
+        "scopesAndPortraits": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "T-002 gives the remaining silversmith and widow portraits standalone Den events",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "runtime event selection admits only Global and active-location scopes",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "runtime scope filter excludes Den and Parlour events while in District",
+              "found": true
+            }
+          ]
+        },
+        "denAndParlourRegressions": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "adjacent keyboard navigation reaches Parlour and returns to District",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "Den and Parlour remain initialized once after District reload",
+              "found": true
+            }
+          ]
+        },
+        "districtViewports": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "360x640 keeps all District controls reachable without horizontal overflow",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "768x1024 keeps District controls unclipped",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "1366x768 keeps District controls unclipped and active",
+              "found": true
+            }
+          ]
+        },
+        "consoleAndRuntimeErrors": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "no console or runtime errors across unlock, production, loss, reload, and viewports",
+              "found": true
+            }
+          ]
+        }
+      },
+      "sourceEvidence": {
+        "districtRun": "gate-evidence/district-g1-run.json",
+        "g0Decision": "PASS",
+        "g0RecordedAt": "2026-07-21T20:35:27.126Z"
+      },
+      "decision": "PASS",
+      "nextMilestoneLock": {
+        "milestone": "World Exploration",
+        "locked": false
+      }
+    },
+    "G2": {
+      "schemaVersion": 1,
+      "gate": "G2",
+      "milestone": "World Exploration",
+      "requirements": [
+        "2.3",
+        "2.4",
+        "2.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "4.10",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.7",
+        "5.8",
+        "5.9",
+        "12.1",
+        "12.6",
+        "12.10",
+        "12.11",
+        "12.12",
+        "12.13",
+        "12.14"
+      ],
+      "executedAt": "2026-07-22T21:09:57.284Z",
+      "recordedAt": "2026-07-22T21:09:57.748Z",
+      "commands": [
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -c \"import sys, unittest; sys.path.insert(0, \\\"tools\\\"); suite = unittest.defaultTestLoader.loadTestsFromNames([\\\"test_dependency_inventory\\\",\\\"test_foundation_baseline\\\",\\\"test_manifest_archiver\\\",\\\"test_standalone_gate\\\",\\\"test_standalone_tools\\\",\\\"test_vendor_dependencies\\\"]); result = unittest.TextTestRunner().run(suite); raise SystemExit(0 if result.wasSuccessful() else 1)\"",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py && d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_g2_browser.py --report d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\browser-report.json --screenshots d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\screenshots",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        },
+        {
+          "command": "node tools/quality_gate_runner.js execute-g2",
+          "workingDirectory": "nsfw-game",
+          "exitCode": 0
+        }
+      ],
+      "environment": {
+        "platform": "win32-x64",
+        "node": "v22.20.0",
+        "python": "Python 3.13.9"
+      },
+      "testResults": [
+        {
+          "name": "node",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" test/run.js",
+          "assertionsPassed": 492,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-node.log"
+        },
+        {
+          "name": "javascript-properties",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/toolchain.test.js",
+          "assertionsPassed": 14,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-javascript-properties.log"
+        },
+        {
+          "name": "python-properties",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+          "assertionsPassed": 3,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-properties.log"
+        },
+        {
+          "name": "gate-evaluator",
+          "status": "PASS",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js",
+          "assertionsPassed": 64,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-gate-evaluator.log"
+        },
+        {
+          "name": "python-tooling",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -c \"import sys, unittest; sys.path.insert(0, \\\"tools\\\"); suite = unittest.defaultTestLoader.loadTestsFromNames([\\\"test_dependency_inventory\\\",\\\"test_foundation_baseline\\\",\\\"test_manifest_archiver\\\",\\\"test_standalone_gate\\\",\\\"test_standalone_tools\\\",\\\"test_vendor_dependencies\\\"]); result = unittest.TextTestRunner().run(suite); raise SystemExit(0 if result.wasSuccessful() else 1)\"",
+          "assertionsPassed": 66,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-tooling.log"
+        },
+        {
+          "name": "browser",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py && d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_g2_browser.py --report d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\browser-report.json --screenshots d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\screenshots",
+          "assertionsPassed": 199,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-browser.log"
+        },
+        {
+          "name": "package-inputs",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/package_builder.py --check",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-package-inputs.log"
+        },
+        {
+          "name": "active-reference-audit",
+          "status": "PASS",
+          "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe tools/active_reference_audit.py",
+          "assertionsPassed": 1,
+          "assertionsFailed": 0,
+          "log": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-active-reference-audit.log"
+        }
+      ],
+      "assertionCounts": {
+        "passed": 840,
+        "failed": 0
+      },
+      "resultCounts": {
+        "checksPassed": 8,
+        "checksFailed": 0,
+        "assertionsPassed": 840,
+        "assertionsFailed": 0
+      },
+      "pbt": [
+        {
+          "property": "Property 5: embark conservation",
+          "seed": 50512004,
+          "counterexample": null
+        },
+        {
+          "property": "Property 7: world determinism",
+          "seed": 70512006,
+          "counterexample": null
+        },
+        {
+          "property": "Property 8: spatial safety",
+          "seed": 80512005,
+          "counterexample": null
+        },
+        {
+          "property": "Property 9: recoverable progression",
+          "seed": 90512009,
+          "counterexample": null
+        }
+      ],
+      "defects": [],
+      "blockerDefects": [],
+      "requiredArtifacts": [
+        "worldRun",
+        "nodeLog",
+        "javascriptPropertiesLog",
+        "pythonPropertiesLog",
+        "gateEvaluatorLog",
+        "pythonToolingLog",
+        "browserLog",
+        "packageInputsLog",
+        "activeReferenceAuditLog",
+        "g2BrowserReport",
+        "worldMobileViewport",
+        "worldTabletViewport",
+        "worldDesktopViewport"
+      ],
+      "artifacts": [
+        "worldRun",
+        "nodeLog",
+        "javascriptPropertiesLog",
+        "pythonPropertiesLog",
+        "gateEvaluatorLog",
+        "pythonToolingLog",
+        "browserLog",
+        "packageInputsLog",
+        "activeReferenceAuditLog",
+        "g2BrowserReport",
+        "worldMobileViewport",
+        "worldTabletViewport",
+        "worldDesktopViewport"
+      ],
+      "artifactPaths": {
+        "worldRun": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/run.json",
+        "nodeLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-node.log",
+        "javascriptPropertiesLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-javascript-properties.log",
+        "pythonPropertiesLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-properties.log",
+        "gateEvaluatorLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-gate-evaluator.log",
+        "pythonToolingLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-tooling.log",
+        "browserLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-browser.log",
+        "packageInputsLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-package-inputs.log",
+        "activeReferenceAuditLog": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-active-reference-audit.log",
+        "g2BrowserReport": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/browser-report.json",
+        "worldMobileViewport": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-360x640.png",
+        "worldTabletViewport": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-768x1024.png",
+        "worldDesktopViewport": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-1366x768.png"
+      },
+      "artifactBindings": {
+        "worldRun": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/run.json",
+          "sha256": "a94edf7edaebdbf02b57ee826068c17ff68efb1db8e77109d98ea3dca1f18705"
+        },
+        "nodeLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-node.log",
+          "sha256": "cdc075a0409414fa2db9e7596ca9041b8b7103c4ed2ec83f568a0c964ecefcd4"
+        },
+        "javascriptPropertiesLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-javascript-properties.log",
+          "sha256": "801b4d6e7870871ac6f7f1e489b6f976c3cc746976ab34a3ddddfe1df535d7be"
+        },
+        "pythonPropertiesLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-properties.log",
+          "sha256": "c98bdf84fea6b94d7089b00ad9217932d4d96d2afe1efac22c5cc627f4a398ff"
+        },
+        "gateEvaluatorLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-gate-evaluator.log",
+          "sha256": "4fbedc5d0aefe6c9ae7446fcad9f7aa281889be7a58820f6c02d8d27612f54ce"
+        },
+        "pythonToolingLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-python-tooling.log",
+          "sha256": "2636c929c30734091804904a30a3495be4b947ddbcc138d1d4ed8f59cec34801"
+        },
+        "browserLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-browser.log",
+          "sha256": "a6614886f3e9f6e765d0713c077af0f6001acb5ff15f191413e4a6e75ccc9b14"
+        },
+        "packageInputsLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-package-inputs.log",
+          "sha256": "d5d273207b3b58c7cfd9876b0e35cc4271a979fc4d719356ac7114ab5b013137"
+        },
+        "activeReferenceAuditLog": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/logs/world-active-reference-audit.log",
+          "sha256": "9488fe074acc96e4625c9233e7e6ede6c40026750eab8ecaef4c299982b2f9eb"
+        },
+        "g2BrowserReport": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/browser-report.json",
+          "sha256": "39196a677902b90ce4146817170f414dae7ab7a888248faf87b12a87b167f809"
+        },
+        "worldMobileViewport": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-360x640.png",
+          "sha256": "2785f571918c7c4441f63cf1c55f9173f46cf0854996f216cb5be9f1e4226d44"
+        },
+        "worldTabletViewport": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-768x1024.png",
+          "sha256": "3e8b9127ea65cc506aeec3d6c8b6468f0caa81ff3db3ab76c12f726bbece10ec"
+        },
+        "worldDesktopViewport": {
+          "path": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-1366x768.png",
+          "sha256": "5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9"
+        },
+        "g2PersistedPayload": {
+          "sha256": "a2f8945733fc02de9d4b8cec2e6fa60f5e70a3c26d1663282b85d40953f056d7"
+        }
+      },
+      "missingArtifacts": [],
+      "missingPaths": [],
+      "capabilityCoverage": {
+        "loadoutAndEmbarkation": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "valid loadout reports exact weight, capacity, and no missing resources without mutation",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "public embark conserves every selected store item atomically",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "public embark receives the exact DOM loadout and deterministic World",
+              "found": true
+            }
+          ]
+        },
+        "recoverableMapAndRoute": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "generated map has all six landmarks and a recoverable ordered progression route",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "seeded World has a passable orthogonal progression route",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "all prerequisite landmarks occur in progression order",
+              "found": true
+            }
+          ]
+        },
+        "movementVisibilityAndRejectedConsumption": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "accepted orthogonal move consumes one wine, moves one cell, and reveals radius two",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "public movement advances exactly one orthogonal passable cell",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "movement reveals exactly the prior cells plus the Manhattan radius-2 neighborhood",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "rejected movement preserves State and save byte-for-byte",
+              "found": true
+            }
+          ]
+        },
+        "persistenceAndReload": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "reload exactly restores expedition and persistent World state",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "reload initializes exactly one World panel and tab",
+              "found": true
+            }
+          ]
+        },
+        "landmarkReturnAndDefeat": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "node",
+              "assertion": "safe refuge persists a return point and a cleared one-shot revisit outcome",
+              "found": true
+            },
+            {
+              "check": "node",
+              "assertion": "defeat never enters successful return processing and loses only expedition cargo",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "public movement reaches and #worldLandmark clears the safe refuge",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "cleared landmark DOM revisit reports no replay",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "public safe return transfers surviving carried items exactly once",
+              "found": true
+            }
+          ]
+        },
+        "migrationAndRecovery": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "current-v1 migrates through the runtime to schema 3",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "legacy-v0 migrates contiguously to schema 3",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "malformed World blocks writes with documented recovery choices",
+              "found": true
+            }
+          ]
+        },
+        "worldViewports": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "360x640 measures panel dimensions and both-axis intersections for all public controls",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "768x1024 measures panel dimensions and both-axis intersections for all public controls",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "1366x768 measures panel dimensions and both-axis intersections for all public controls",
+              "found": true
+            }
+          ]
+        },
+        "saveMetrics": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "save remains below the 1 MiB import limit",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "serialize and parse timings contain 200 finite samples each",
+              "found": true
+            }
+          ]
+        },
+        "consoleAndRuntimeErrors": {
+          "status": "PASS",
+          "evidence": [
+            {
+              "check": "browser",
+              "assertion": "main G2 journey has zero console errors",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "main G2 journey has zero page errors",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "main G2 journey has zero failed requests",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "main G2 journey has zero HTTP errors",
+              "found": true
+            },
+            {
+              "check": "browser",
+              "assertion": "main G2 journey has zero external requests",
+              "found": true
+            }
+          ]
+        }
+      },
+      "sourceEvidence": {
+        "worldRun": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/run.json",
+        "g1Decision": "PASS",
+        "g1RecordedAt": "2026-07-21T20:37:18.240Z",
+        "g1Sha256": "5b11afd3b6a209b231b7a03159b118ea3787354cd7aa88231e2afb95722bf816",
+        "g2BrowserReportSha256": "39196a677902b90ce4146817170f414dae7ab7a888248faf87b12a87b167f809",
+        "persistedPayloadSha256": "a2f8945733fc02de9d4b8cec2e6fa60f5e70a3c26d1663282b85d40953f056d7",
+        "browserSeed": "g2-browser-audit-v1",
+        "browserGeneratorVersion": 1,
+        "browserGeneratedByFallback": false,
+        "parentExecution": {
+          "protocol": "the-red-den/g2-parent-execution-v3",
+          "runId": "97161b33b9705f35f35d67a22b5a32c0",
+          "nonceSha256": "fc48d24e38a79dcd7739289f17cda1d70ab00517e4c62a7396a4fef6da18305c",
+          "parentRunnerSha256": "b8b491b11a208e1d8a5047914e6fbe1238737ab3d28f5c3f55c02b4694cdf84c",
+          "childRunnerSha256": "fa638a3a10fba80874ffe4a7e5c2fada351eb9f2ae0f06b95ce78670c8b5dcb1",
+          "inventorySha256": "d6c9501b28c8603f9e4eacd6ab36836bca2fec2ef56cb8d5c4cef7c00d81f77a",
+          "policySha256": "9b814c7e03ed23fd4cfd5848c07a2460df2e140646db75090471064fe54443b2",
+          "sourceTreeSha256": "811fbc6f9cda2b30d5942c133a1a8605bf0db19ae29fcc031fd5d5f157f3cc43",
+          "scannedFilesDigest": "7cd8bcedafce4a87448650607aecb48e47ee3e36223ec91d2e213aaf1afcce40",
+          "commandsDigest": "9cb3f5c780382fda0fdd0a25d8379e3dc40512975baace9d62aec9aa77cf31ae",
+          "storeSha256": "027f9d55280721376e9aa413915c85b7d15b97aabc5ab4cbc5e4ca1bc4c5225d",
+          "g1Sha256": "a17f80b63288db450717ffaabee966aa6f208a45c711dc91541fd84bb63a8177",
+          "storeRevision": 3,
+          "identitySha256": "fe65ef53ddb4dbce01a839a170849712cece580aa1161002726978daf9be859a"
+        }
+      },
+      "decision": "PASS",
+      "nextMilestoneLock": {
+        "milestone": "Encounters and Setpieces",
+        "locked": false
+      }
+    }
+  },
+  "debtRoutes": [],
+  "history": [
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-20T18:21:59.207Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-20T20:32:41.424Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-20T20:36:31.202Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-20T21:55:35.564Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-20T21:55:35.571Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T10:09:13.979Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_REOPENED",
+      "gate": "G0",
+      "at": "2026-07-21T14:48:24.401Z",
+      "defectId": "foundation-problem-3-base64-distribution",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T15:54:16.101Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T15:54:16.107Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T16:26:50.384Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T16:26:50.389Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T16:37:52.550Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T19:17:07.591Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T19:17:07.692Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T19:25:04.504Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T19:25:04.601Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T19:32:28.825Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T19:32:28.941Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T19:38:56.156Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T19:38:56.262Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T19:40:41.431Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T19:49:40.462Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T19:49:40.566Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T19:51:06.824Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T20:04:37.176Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T20:04:37.291Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T20:06:15.134Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T20:14:53.194Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T20:14:53.312Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T20:16:29.810Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0-coverage",
+      "at": "2026-07-21T20:35:26.999Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G0",
+      "at": "2026-07-21T20:35:27.126Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G1",
+      "at": "2026-07-21T20:37:18.240Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-21T23:46:48.709Z",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-21T23:50:47.685Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_REOPENED",
+      "gate": "G2",
+      "at": "2026-07-21T23:51:23.657Z",
+      "defectId": "world-g2-rerun-pending",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-21T23:52:32.320Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_REOPENED",
+      "gate": "G2",
+      "at": "2026-07-21T23:53:34.616Z",
+      "defectId": "world-g2-rerun-pending",
+      "decision": "FAIL"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-21T23:54:41.140Z",
+      "decision": "PASS"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-22T13:23:51.616Z",
+      "decision": "PASS",
+      "runId": "07fd2ebbe49661cbd356cf36fbdd856a",
+      "executionIdentitySha256": "32bbc5f233886c22e5962574b4e96f87273c11a9aca7708632b6c263bb6690ac"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-22T14:34:51.765Z",
+      "decision": "PASS",
+      "runId": "e1a5c7053ffc2dc0b6d509c231388abd",
+      "executionIdentitySha256": "3ebab30b7ed4fe66d6609aa4442331c8ab03dd2a9621a91e20ba088bad75d389"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-22T18:49:16.574Z",
+      "decision": "PASS",
+      "runId": "ae6798c527077c814a2898277b6dc3c1",
+      "executionIdentitySha256": "276798d04874aa3d75c54ce4db7c433f0db659a08021375c08df75b01e965960"
+    },
+    {
+      "type": "GATE_RECORDED",
+      "gate": "G2",
+      "at": "2026-07-22T21:09:57.748Z",
+      "decision": "PASS",
+      "runId": "97161b33b9705f35f35d67a22b5a32c0",
+      "executionIdentitySha256": "fe65ef53ddb4dbce01a839a170849712cece580aa1161002726978daf9be859a"
+    }
+  ],
+  "revision": 4
+}

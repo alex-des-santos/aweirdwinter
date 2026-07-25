@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "gameVersion": "1.0",
+    "savedAt": 0,
+    "migrationHistory": []
+  },
+  "expedition": {
+    "status": "wandering",
+    "inventory": { "wine": -1 },
+    "equipment": ["unknown", "unknown"],
+    "capacity": 0,
+    "currentWeight": -1,
+    "health": 11,
+    "maxHealth": 10,
+    "safeReturnPoint": { "x": -1, "y": 41 },
+    "startedAt": "yesterday",
+    "returnReason": 7,
+    "defeat": []
+  },
+  "world": {}
+}

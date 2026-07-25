@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "runId": "37c3c1963e32cdd77b61bb320a0b1b41",
+  "files": {
+    "nodeLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-node.log",
+      "bytes": 31972,
+      "sha256": "cdc075a0409414fa2db9e7596ca9041b8b7103c4ed2ec83f568a0c964ecefcd4"
+    },
+    "javascriptPropertiesLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-javascript-properties.log",
+      "bytes": 2862,
+      "sha256": "f237a91ed2ae92d75cf200cec78931089094074a33b42fc7545c32f9a2394257"
+    },
+    "pythonPropertiesLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-properties.log",
+      "bytes": 382,
+      "sha256": "3b630e10087aa3640724bce6f030f13becd2aadcb1e48d41b195a2f8603ea8d7"
+    },
+    "gateEvaluatorLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-gate-evaluator.log",
+      "bytes": 14705,
+      "sha256": "c3f2dc84db6679129c6a5d86451c4460f0b1aae6d9c35a0228a32bffb386f374"
+    },
+    "pythonToolingLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-python-tooling.log",
+      "bytes": 876,
+      "sha256": "ab85e25e25fd4bbfb0ea96bec014f896040efea9b36c703270cf3bde510db400"
+    },
+    "browserLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-browser.log",
+      "bytes": 132050,
+      "sha256": "78661ba03ce16a81363b93a8b605f119ffa855460bd9db11539d5103227ab565"
+    },
+    "packageInputsLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-package-inputs.log",
+      "bytes": 166,
+      "sha256": "d5d273207b3b58c7cfd9876b0e35cc4271a979fc4d719356ac7114ab5b013137"
+    },
+    "activeReferenceAuditLog": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/logs/world-active-reference-audit.log",
+      "bytes": 172,
+      "sha256": "9488fe074acc96e4625c9233e7e6ede6c40026750eab8ecaef4c299982b2f9eb"
+    },
+    "g2BrowserReport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/browser-report.json",
+      "bytes": 177651,
+      "sha256": "16f923a2eb5f739fc5f29c1a8d8ffd47439fe451739fedc0b94b0acd4c3a63ce"
+    },
+    "worldMobileViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-360x640.png",
+      "bytes": 46368,
+      "sha256": "f5086493d3132f44212878f28cbe7782b35a9c7b3c23c20acf1464ef7634fae1"
+    },
+    "worldTabletViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-768x1024.png",
+      "bytes": 76440,
+      "sha256": "009bcd1205f34fcbeb670ca580e3ce868477993dd563ec2e5941602cd1bf5eac"
+    },
+    "worldDesktopViewport": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/screenshots/world-1366x768.png",
+      "bytes": 139509,
+      "sha256": "5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9"
+    },
+    "worldRun": {
+      "path": "gate-evidence/.g2-runs/37c3c1963e32cdd77b61bb320a0b1b41/run.json",
+      "bytes": 12544,
+      "sha256": "d4f18258eb57f6cc61038743f97613e1fd97e42161e60ca5ec7d20b27241c7ba"
+    }
+  }
+}

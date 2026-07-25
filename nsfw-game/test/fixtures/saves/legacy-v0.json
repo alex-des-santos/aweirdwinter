@@ -1,0 +1,30 @@
+{
+  "features": {
+    "location": {
+      "den": true,
+      "parlour": true
+    }
+  },
+  "stores": {
+    "wine": 44,
+    "coin": 9,
+    "charm": 12,
+    "cloth": 5
+  },
+  "character": {
+    "perks": {
+      "silver tongue": true
+    }
+  },
+  "income": {},
+  "game": {
+    "candles": { "value": 3, "text": "warm" },
+    "buildings": { "parlour": 1 },
+    "parlour": {
+      "companion": { "level": 2 }
+    }
+  },
+  "config": {
+    "asciiMode": true
+  }
+}

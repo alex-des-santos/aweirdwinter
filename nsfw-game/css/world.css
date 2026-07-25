@@ -1,0 +1,165 @@
+/* World — expedition preparation, persistent map, and movement controls. */
+#location_world { color: #75806f; }
+#location_world.selected { color: #b8c5a9; border-bottom-color: #65735d; }
+#worldPanel { color: #a4aa9f; }
+#worldPanel .locationActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#worldPanel .locationActions .button,
+#worldLandmark {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.worldStatus,
+.worldLoadoutValidation,
+.worldLandmarkStatus {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  margin: 8px 0 14px;
+  padding: 10px;
+  border: 1px solid #354033;
+  color: #b8c5a9;
+  line-height: 1.5;
+}
+.worldPreparation,
+.worldExploration {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #2c332a;
+}
+.worldLegend {
+  margin: 6px 0;
+  color: #778270;
+  text-transform: lowercase;
+}
+.worldLoadoutRow,
+.worldEquipmentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px dotted #2d352b;
+}
+.worldLoadoutRow input[type='number'] {
+  width: 72px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid #465141;
+  background: #151815;
+  color: #c2cbb9;
+  font: inherit;
+}
+.worldEquipmentRow { justify-content: flex-start; }
+.worldEquipmentRow input[type='checkbox'] { width: 44px; height: 44px; margin: 0; }
+#worldMap {
+  width: max-content;
+  min-width: 11ch;
+  min-height: 11em;
+  margin: 0 auto 12px;
+  padding: 12px;
+  border: 1px solid #465141;
+  background: #111411;
+  color: #aebba5;
+  font: 18px/1 monospace;
+  letter-spacing: 3px;
+  overflow: hidden;
+}
+.worldMovement {
+  display: grid;
+  grid-template-areas: '. north .' 'west south east';
+  grid-template-columns: repeat(3, 48px);
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+}
+#world_move_north { grid-area: north; }
+#world_move_west { grid-area: west; }
+#world_move_south { grid-area: south; }
+#world_move_east { grid-area: east; }
+.worldMovement .button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  #worldPanel { padding-left: 12px; padding-right: 12px; }
+  .worldPreparation,
+  .worldExploration,
+  .worldStatus,
+  .worldLoadoutValidation,
+  .worldLandmarkStatus { max-width: none; }
+  #worldMap { max-width: calc(100vw - 72px); font-size: 16px; }
+}
+
+
+.worldInteraction {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #465141;
+  background: #111411;
+  overflow-wrap: anywhere;
+}
+.worldInteraction h2,
+.worldInteraction h3 { margin: 0 0 8px; color: #c2cbb9; font-weight: normal; }
+.worldThreat,
+.worldCombatHp {
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #354033;
+  color: #c5ac88;
+}
+.worldChoiceCard {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #2d352b;
+}
+.worldChoiceCard p { margin: 0; line-height: 1.45; }
+.worldChoiceMeta { color: #899383; }
+.worldBlocked { color: #c48778; }
+.worldActionButton {
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+  white-space: normal;
+}
+.worldCombatActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.worldSceneImage {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  max-height: 240px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+.worldNarrative { line-height: 1.55; }
+@media (max-width: 600px) {
+  .worldInteraction { max-width: none; }
+  .worldCombatActions { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  #worldPanel { padding-left: 8px; padding-right: 8px; }
+  .worldInteraction,
+  .worldChoiceCard { padding: 8px; }
+  #worldMap { max-width: calc(100vw - 48px); letter-spacing: 2px; }
+}

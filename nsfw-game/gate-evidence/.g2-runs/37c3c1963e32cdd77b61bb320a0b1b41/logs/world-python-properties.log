@@ -1,0 +1,13 @@
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe -m unittest discover -s tools -p test_property_*.py
+[exitCode=0]
+Property 20 PBT seed=20014678 cases=128
+Property 21 PBT seed=21014101112 cases=128
+Property 19 PBT seed=19001413 cases=128
+
+[stderr]
+...
+----------------------------------------------------------------------
+Ran 3 tests in 31.404s
+
+OK
+

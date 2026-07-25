@@ -1,0 +1,53 @@
+{
+  "pbtResults": {
+    "1.6 Escrever teste baseado na Property 19: Segurança da classificação e preservação": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571771464
+    },
+    "1.7 Escrever teste baseado na Property 20: Bloqueio do arquivamento pelo standalone": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571771820
+    },
+    "1.9 Escrever teste baseado na Property 21: Reversibilidade do arquivamento": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571772076
+    },
+    "2.6 Escrever teste baseado na Property 10: Terminalidade de cena": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571772538
+    },
+    "2.7 Escrever teste baseado na Property 15: Round-trip de save": {
+      "status": "passed",
+      "lastRunTimestamp": 1784570281575
+    },
+    "2.8 Escrever teste baseado na Property 16: Migração preservadora": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571772824
+    },
+    "2.9 Escrever teste baseado na Property 17: Inicialização única": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571772963
+    },
+    "2.10 Escrever teste baseado na Property 18: Bloqueio de milestone": {
+      "status": "passed",
+      "lastRunTimestamp": 1784571323399
+    },
+    "7.7 Escrever teste baseado na Property 7: Determinismo do mapa": {
+      "status": "passed",
+      "lastRunTimestamp": 1784652683264
+    },
+    "7.6 Escrever teste baseado na Property 5: Conservação de embarque": {
+      "status": "passed",
+      "lastRunTimestamp": 1784652682761
+    },
+    "7.8 Escrever teste baseado na Property 8: Segurança espacial": {
+      "status": "passed",
+      "lastRunTimestamp": 1784652683591
+    },
+    "7.9 Escrever teste baseado na Property 9: Progressão recuperável": {
+      "status": "passed",
+      "lastRunTimestamp": 1784652683876
+    }
+  },
+  "executionHistory": {}
+}

@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "gameVersion": "1.0",
+    "savedAt": 0,
+    "migrationHistory": ["1-to-2"]
+  },
+  "expedition": {
+    "status": "idle",
+    "inventory": { "wine": 0, "cloth": 0, "coin": 0, "charm": 0 },
+    "equipment": [],
+    "capacity": 40,
+    "currentWeight": 0,
+    "health": 10,
+    "maxHealth": 10,
+    "safeReturnPoint": { "x": 20, "y": 20 },
+    "startedAt": null,
+    "returnReason": null,
+    "defeat": null
+  },
+  "world": {}
+}

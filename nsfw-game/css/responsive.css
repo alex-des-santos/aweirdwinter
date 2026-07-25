@@ -1,0 +1,261 @@
+/* Foundation responsive shell for Den and Parlour. */
+
+#wrapper,
+#header,
+#main {
+  width: min(700px, 100vw);
+  max-width: 700px;
+}
+
+.location {
+  padding: 20px 170px;
+}
+
+.locationActions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+
+.locationActions .button {
+  margin: 0;
+}
+
+.locationStatus:empty {
+  display: none;
+}
+
+.locationEmptyState {
+  max-width: 320px;
+  margin: 12px 0;
+  color: #777;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+#notifications {
+  top: 100px;
+}
+
+#storesContainer {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 160px;
+  padding-top: 4px;
+  z-index: 10;
+}
+
+#sceneImage {
+  width: min(280px, 20vw);
+  height: auto;
+  max-height: calc(100vh - 100px);
+  aspect-ratio: 14 / 19;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1100px) {
+  #sceneImage {
+    top: auto;
+    bottom: 16px;
+    width: min(180px, 24vw);
+  }
+
+  #sceneImageToggle {
+    top: auto;
+    right: 16px;
+    bottom: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #wrapper {
+    width: 100vw;
+    max-width: none;
+    overflow: hidden;
+  }
+
+  #header {
+    left: 0;
+    transform: none;
+    width: 100vw;
+    max-width: none;
+    height: 44px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .headerButton {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+
+  .menu {
+    top: 44px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100vw;
+    height: 44px;
+    padding: 0 8px;
+    overflow-x: auto;
+    background: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin-left: 0;
+  }
+
+  #content {
+    top: 88px;
+    height: calc(100% - 88px);
+  }
+
+  #main {
+    width: 100vw;
+    max-width: none;
+  }
+
+  .location {
+    width: 100vw;
+    height: 100%;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #denPanel {
+    padding-left: 12px;
+  }
+
+  .locationActions {
+    position: relative;
+    z-index: 20;
+    min-height: 44px;
+    margin-bottom: 12px;
+  }
+
+  .locationStatus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .locationStatus:empty {
+    display: none;
+  }
+
+  .locationStatus #notifications,
+  .locationStatus #storesContainer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #2e2e2e;
+    background: #181818;
+  }
+
+  .locationStatus #notifications {
+    height: 120px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .locationStatus #notifyGradient {
+    position: sticky;
+    display: block;
+    height: 24px;
+    margin-top: -24px;
+  }
+
+  .locationStatus #storesContainer {
+    min-height: 44px;
+  }
+
+  .button,
+  #buttons .button,
+  #splashBegin {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #buttons .button + .button {
+    margin-top: 8px;
+  }
+
+  #event,
+  .eventPanel {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 112px);
+    padding: 16px;
+  }
+
+  #sceneImage {
+    right: 12px;
+    bottom: 56px;
+    width: min(220px, calc(100vw - 24px));
+    max-height: 36vh;
+    pointer-events: none;
+  }
+
+  #sceneImageToggle {
+    right: 12px;
+    bottom: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 14px 0 0 8px;
+  }
+
+  #splash {
+    align-content: flex-start;
+    gap: 16px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  #splashImg {
+    width: auto;
+    max-width: 70vw;
+    max-height: 32vh;
+  }
+
+  #splashText {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .splashTitle {
+    font-size: 28px;
+  }
+
+  .splashByline {
+    margin-bottom: 16px;
+  }
+
+  #splashBegin {
+    margin-top: 12px;
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "status": "PASS",
+  "root": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\dist\\pre-archive-extracted",
+  "url": "http://127.0.0.1:64385/index.html",
+  "counts": {
+    "assertionsPassed": 15,
+    "assertionsFailed": 0,
+    "requestsCaptured": 33,
+    "responsesCaptured": 33,
+    "networkRequestsBlocked": 1,
+    "missingPaths": 0,
+    "outsideRootPaths": 0,
+    "javascriptErrors": 0
+  },
+  "assertions": [
+    {
+      "name": "navigation returned HTTP 200",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "initial screen exists",
+      "passed": true,
+      "detail": "wrapper count=1"
+    },
+    {
+      "name": "initial screen is visible",
+      "passed": true,
+      "detail": "visible"
+    },
+    {
+      "name": "startup audit completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "startup audit approved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "startup audit found no outside-root paths",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "startup audit found no missing paths",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "runtime made no external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "runtime requests stayed below the served origin",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "runtime had no failed requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "runtime responses contain no HTTP errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "browser reported no JavaScript errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "browser captured local runtime requests",
+      "passed": true,
+      "detail": "captured=33"
+    },
+    {
+      "name": "external network probe was blocked",
+      "passed": true,
+      "detail": "[\"https://standalone-network-probe.invalid/blocked\"]"
+    },
+    {
+      "name": "startup failure UI is absent",
+      "passed": true,
+      "detail": "failure count=0"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:64385/index.html",
+    "http://127.0.0.1:64385/script/startup_audit.js",
+    "http://127.0.0.1:64385/script/g1_bootstrap.js",
+    "http://127.0.0.1:64385/vendor/jquery.min.js",
+    "http://127.0.0.1:64385/vendor/jquery.color-2.1.2.min.js",
+    "http://127.0.0.1:64385/script/scheduler.js",
+    "http://127.0.0.1:64385/script/state_gateway.js",
+    "http://127.0.0.1:64385/script/Button.js",
+    "http://127.0.0.1:64385/script/engine.js",
+    "http://127.0.0.1:64385/script/state_manager.js",
+    "http://127.0.0.1:64385/script/header.js",
+    "http://127.0.0.1:64385/script/notifications.js",
+    "http://127.0.0.1:64385/script/content_registry.js",
+    "http://127.0.0.1:64385/script/game_coordinator.js",
+    "http://127.0.0.1:64385/script/district_economy.js",
+    "http://127.0.0.1:64385/script/expedition_service.js",
+    "http://127.0.0.1:64385/script/world_service.js",
+    "http://127.0.0.1:64385/script/events.js",
+    "http://127.0.0.1:64385/script/den.js",
+    "http://127.0.0.1:64385/script/parlour.js",
+    "http://127.0.0.1:64385/script/district.js",
+    "http://127.0.0.1:64385/script/world.js",
+    "http://127.0.0.1:64385/script/events/global.js",
+    "http://127.0.0.1:64385/script/events/den.js",
+    "http://127.0.0.1:64385/script/events/parlour.js",
+    "http://127.0.0.1:64385/script/events/district.js",
+    "http://127.0.0.1:64385/css/main.css",
+    "http://127.0.0.1:64385/css/den.css",
+    "http://127.0.0.1:64385/css/parlour.css",
+    "http://127.0.0.1:64385/css/district.css",
+    "http://127.0.0.1:64385/css/world.css",
+    "http://127.0.0.1:64385/css/responsive.css",
+    "http://127.0.0.1:64385/img/woman_1_the_lamplighter.png"
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:64385/index.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/g1_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/state_gateway.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/scheduler.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/startup_audit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/vendor/jquery.color-2.1.2.min.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/Button.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/vendor/jquery.min.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/notifications.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/state_manager.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/header.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/engine.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/game_coordinator.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/district_economy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/expedition_service.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/content_registry.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/world_service.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/den.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/events.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/parlour.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/district.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/world.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/main.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/events/global.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/den.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/parlour.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/events/den.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/events/parlour.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/script/events/district.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/district.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/world.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/css/responsive.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:64385/img/woman_1_the_lamplighter.png",
+      "status": 200
+    }
+  ],
+  "blockedRequests": [
+    "https://standalone-network-probe.invalid/blocked"
+  ],
+  "requestFailures": [],
+  "javascriptErrors": [],
+  "networkProbe": {
+    "url": "https://standalone-network-probe.invalid/blocked",
+    "blocked": true,
+    "diagnostics": [
+      {
+        "url": "https://standalone-network-probe.invalid/blocked",
+        "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      }
+    ]
+  },
+  "missingPaths": [],
+  "outsideRootPaths": [],
+  "startupAudit": {
+    "root": "http://127.0.0.1:64385/",
+    "approved": true,
+    "completed": true,
+    "requests": [
+      {
+        "path": "http://127.0.0.1:64385/script/g1_bootstrap.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/vendor/jquery.min.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/vendor/jquery.color-2.1.2.min.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/scheduler.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/state_gateway.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/Button.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/engine.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/state_manager.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/header.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/notifications.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/content_registry.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/game_coordinator.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/district_economy.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/expedition_service.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/world_service.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/den.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/parlour.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/district.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/world.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/global.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/den.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/parlour.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/district.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/main.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/den.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/parlour.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/district.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/world.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/responsive.css",
+        "kind": "link"
+      },
+      {
+        "path": "http://127.0.0.1:64385/img/woman_1_the_lamplighter.png",
+        "kind": "img"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/startup_audit.js",
+        "kind": "script"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/startup_audit.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/g1_bootstrap.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/vendor/jquery.color-2.1.2.min.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/vendor/jquery.min.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/state_gateway.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/scheduler.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/Button.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/state_manager.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/engine.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/notifications.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/header.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/content_registry.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/game_coordinator.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/district_economy.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/expedition_service.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/world_service.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/den.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/parlour.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/district.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/world.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/global.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/den.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/parlour.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/script/events/district.js",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/main.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/parlour.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/den.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/district.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/world.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/css/responsive.css",
+        "kind": "resource"
+      },
+      {
+        "path": "http://127.0.0.1:64385/img/woman_1_the_lamplighter.png",
+        "kind": "resource"
+      }
+    ],
+    "missing": [],
+    "outsideRoot": []
+  }
+}

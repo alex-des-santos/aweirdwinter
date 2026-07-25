@@ -1,0 +1,1141 @@
+
+> the-red-den-workspace@1.0.0 test:canonical
+> npm run test:canonical --workspace=the-red-den
+
+
+> the-red-den@1.0.0 test:canonical
+> npm run test:node && npm run test:properties && npm run test:gate && npm run test:python && npm run test:browser
+
+
+> the-red-den@1.0.0 test:node
+> node test/run.js
+
+
+── 0. Registries — automatic discovery and validation
+  ✓ every event from every loaded pool is registered automatically
+  ✓ event ids are globally unique
+  ✓ the complete 25-event catalog retains stable ids
+  ✓ Global, Den, Parlour, and District scopes are represented
+  ✓ event scopes contain 6 Global, 9 Den, 5 Parlour, and 5 District definitions
+  ✓ World registers six stable landmark definitions with ordered prerequisites
+  ✓ T-002 gives the remaining silversmith and widow portraits standalone Den events
+  ✓ runtime event selection admits only Global and active-location scopes
+  ✓ discoverEvents ignores runtime arrays and is idempotent during initialization
+  ✓ all registered content passes ids/scopes/costs/images/transitions validation
+  ✓ a newly declared event pool automatically participates in transition validation
+  ✓ Den, Parlour, District, and World are registered
+  ✓ all locations satisfy id/name/unlock/init/onArrival/dispose contracts
+
+── 0.1 Content validator — rejected definitions
+  ✓ invalid ids are rejected
+  ✓ invalid scopes are rejected
+  ✓ unknown or non-positive costs are rejected
+  ✓ escaping or missing images are rejected
+  ✓ probability gaps and missing destinations are rejected
+  ✓ invalid location ids and missing dispose are rejected
+
+── 0.2 Scene resolver — strings and probability boundaries
+  ✓ a non-terminal string destination resolves directly
+  ✓ the end destination resolves directly
+  ✓ probability map resolves lower interval
+  ✓ probability map resolves exact threshold into next interval
+  ✓ probability map covers values immediately below one
+
+── 0.3 Foundation regressions — locations and shared foundation
+  ✓ the shared resource registry remains wine/coin/charm/cloth only
+  ✓ the complete seven-portrait set remains mapped and present
+  ✓ Den is always the starting unlocked location
+  ✓ Parlour remains locked without its independent feature flag
+  ✓ Parlour feature flag alone cannot bypass the building gate
+  ✓ Parlour unlock requires its persisted feature flag and building
+  ✓ Den arrival preserves established companion level-3 to level-4 progression
+  ✓ Parlour arrival preserves independent hostess progression and shared income
+  ✓ Den and Parlour dispose contracts release lifecycle resources safely
+
+── 0.4 Game Coordinator — lifecycle, travel, and milestone locks
+  ✓ World is locked before G1 evidence and is not initialized
+  ✓ initialize is idempotent
+  ✓ World travel is fail-closed before G1 without side effects
+  ✓ unknown locations reject travel without side effects
+  ✓ a failed G1 keeps World locked without travel side effects
+  ✓ only complete clean G1 District evidence unlocks World
+  ✓ unlocked District travel initializes then delegates to Engine
+  ✓ adjacent location navigation follows registered unlocked order
+  ✓ reopened G1 restores the World lock and blocks travel
+  ✓ distributed bootstrap API is valid, hash-bound, and deeply frozen
+  ✓ standalone bootstrap consumes packaged G1 evidence without fetch or test injection
+  ✓ item and job registries retain stable definitions by id
+  ✓ registered item/job definitions participate in validation
+  ✓ registries reject a second definition with the same id
+
+── 0.5 District — unlock, interface contract, and registries
+  ✓ District is registered before the fourth World location
+  ✓ District remains locked before both its feature and building gate exist
+  ✓ feature flag alone cannot bypass the District building gate
+  ✓ District unlock requires persisted feature and building gate
+  ✓ four shared-resource jobs and five District items are registered
+  ✓ District jobs cover wine, coin, charm, and cloth exactly once
+  ✓ Parlour District gate unlocks the feature one-shot
+
+── 0.6.1 District Economy — population and assignment conservation
+  ✓ threshold zero remains locked until District unlock
+  ✓ unlock creates the documented initial population and capacity
+  ✓ threshold zero and population-four trade unlock fire on initial state
+  ✓ threshold unlocks are one-shot
+  ✓ assign decreases available population without changing total population
+  ✓ assignment beyond available population rejects without mutation
+  ✓ unassign returns workers to the available population
+  ✓ negative and unknown assignments are rejected
+
+── 0.6.2 District Economy — buildings, costs, capacity, and limits
+  ✓ tenement pays documented costs and increases capacity by four
+  ✓ population can grow to new capacity and unlock defense at threshold eight
+  ✓ population growth cannot exceed capacity
+  ✓ building levels stop at their documented maximum
+  ✓ building rejects atomically when a documented resource is insufficient
+
+── 0.6.3 District Economy — thresholds and one-shot progression
+  ✓ population twelve unlocks expedition once without relocking earlier capabilities
+  ✓ normalization does not duplicate already persisted threshold notifications
+
+── 0.6.4 District Economy — defense, losses, and deterministic reduction
+  ✓ watch-post defense mitigates population loss by its documented rating
+  ✓ population loss clamps at zero and preserves conservation
+  ✓ loss reduces assignments deterministically in documented reverse order
+  ✓ oversized loss never creates negative population or assignments
+
+── 0.7 District Economy — temporal production, catch-up, and persistence
+  ✓ assigned jobs produce corresponding Shared Resources at documented intervals
+  ✓ collecting twice at the same timestamp is idempotent
+  ✓ chunked and single collection produce the same stores and timestamps
+  ✓ workroom productivity applies one documented bonus per four assigned workers
+  ✓ offline production is arithmetically capped at the documented 24 hours
+  ✓ collection rejects backwards time without changing persisted stores
+  ✓ production timestamps and District branches remain persistable data
+
+── 0.8 Expedition — loadout, transfer, return, and defeat
+  ✓ valid loadout reports exact weight, capacity, and no missing resources without mutation
+  ✓ missing and excess loadout identifies each blocker and remains unavailable
+  ✓ embark atomically transfers supplies and equipment into an active expedition
+  ✓ safe return conserves all surviving cargo and equipment back into stores
+  ✓ defeat never enters successful return processing and loses only expedition cargo
+  ✓ loot that exceeds capacity rejects without mutating expedition inventory
+
+── 0.9 World — generation, route, movement, landmarks, and recovery
+  ✓ first expedition generates a valid 41x41 versioned map with centered home
+  ✓ generated map has all six landmarks and a recoverable ordered progression route
+  ✓ same seed and generator version reproduce terrain, landmarks, and route exactly
+  ✓ accepted orthogonal move consumes one wine, moves one cell, and reveals radius two
+  ✓ blocked move reports terrain and preserves position, reveal, and supplies byte-for-byte
+  ✓ safe refuge persists a return point and a cleared one-shot revisit outcome
+  ✓ malformed persisted World state regenerates deterministically without mutating its source
+  ✓ World validation rejects arbitrary untrusted shapes without throwing
+  ✓ Expedition validation rejects arbitrary untrusted shapes without throwing
+  ✓ forced fallback is deterministic and preserves all 41x41 route, passability, and landmark invariants
+
+── Scheduler — fake clock and logical timer keys
+  ✓ manual clock starts at the injected timestamp
+  ✓ manual clock does not execute timers before they are due
+  ✓ manual clock executes due callbacks in timestamp order
+  ✓ manual clock reaches the requested final timestamp
+  ✓ manual clock cancellation removes pending callbacks
+  ✓ scheduling the same logical key keeps one pending timer
+  ✓ replacing a logical key prevents the previous callback
+  ✓ replacement callback fires once and removes its key
+  ✓ cancel reports and removes an existing key
+  ✓ cancel is idempotent for a missing key
+  ✓ cancelled scheduler callbacks never fire
+  ✓ scope disposal returns the number of cancelled timers
+  ✓ scope disposal leaves timers from other scopes active
+
+── Scheduler — timestamp restoration and catch-up
+  ✓ restored repeat is immediately due when its timestamp is in the past
+  ✓ restored repeat catches up elapsed income in one arithmetic batch
+  ✓ catch-up advances from the last complete persisted interval
+  ✓ partial intervals do not produce income
+  ✓ the next complete interval produces exactly one further tick
+  ✓ restoring the same income key replaces rather than fans out
+  ✓ a replaced income timer still applies one tick only
+  ✓ an expired restored cooldown resolves once without waiting real time
+
+── Scheduler — injectable deterministic RNG
+  ✓ equal seeds reproduce the same RNG sequence
+  ✓ different seeds produce a different RNG sequence
+  ✓ seeded RNG values remain in [0, 1)
+  ✓ scheduler consumes the injected RNG adapter
+  ✓ scheduler rejects invalid adapter RNG output
+  ✓ scheduler disposal clears all remaining timers
+
+── StateGateway — safe paths and documented defaults
+  ✓ quoted and dotted state paths are read without dynamic evaluation
+  ✓ safe path removal deletes only the selected key
+  ✓ unsafe prototype and executable-style paths are rejected
+  ✓ active state access contains no dynamic code evaluation
+  ✓ empty object save receives schema metadata and optional defaults
+  ✓ documented metadata defaults are deterministic
+
+── StateGateway — contiguous migrations and fixtures
+  ✓ older saves apply every migration in increasing version order
+  ✓ migration registries reject version gaps at construction
+  ✓ current fixture loads without losing progression
+  ✓ current-v1 fixture migrates to schema 2 with World and expedition defaults
+  ✓ current save missing optional branches receives defaults
+  ✓ legacy fixture migrates to redDenState with schema version 1 compatibility and current schema 2
+  ✓ legacy source is removed only after validated migration commit
+  ✓ legacy migration preserves established Den, Parlour, stores, perks, buildings, and config
+  ✓ malformed saves fail recoverably without overwriting source bytes
+  ✓ malformed load blocks incidental saves and notifies recovery choices
+  ✓ recovery export returns an exact compatible backup of preserved source
+  ✓ reset explicitly clears recovery data and re-enables commits
+
+── StateGateway — deep schema-v2 Expedition and World validation
+  ✓ schema-v2 idle Expedition fixture remains valid with an uninitialized World
+  ✓ complete schema-v2 Expedition and World state passes deep validation
+  ✓ all untrusted arrays, maps, statuses, inventory, equipment, coordinates, seed, version, rows, landmarks, visited, cleared, and revealed cases reject without throwing
+  ✓ current-v2-malformed-expedition.json preserves exact source bytes and enters recoverable write-blocked mode
+  ✓ current-v2-malformed-world.json preserves exact source bytes and enters recoverable write-blocked mode
+
+── StateGateway — transactional commit, import, and export
+  ✓ read-back validation failure rolls current save back byte-for-byte
+  ✓ read-back validation failure never alters a legacy source
+  ✓ legacy commit failure preserves source and reports migration failure
+  ✓ legacy removal failure restores the exact source bytes
+  ✓ export/import round-trip preserves schema and unlocked progression
+  ✓ export/import round-trip is semantically identical after defaults
+  ✓ native save codec preserves the established UTF-8 Base64 wire format
+  ✓ native save codec rejects malformed Base64 instead of returning corrupt text
+  ✓ invalid import preserves the previously committed current save
+  ✓ invalid import reports failure without claiming success
+
+── Foundation 2.5 — Parlour gate and scoped UI contracts
+  ✓ Parlour gate is closed before its building exists
+  ✓ unlockParlour rejects the pre-building timer path without side effects
+  ✓ the pre-build wine hint does not unlock Parlour
+  ✓ building Parlour opens the documented unlock gate
+  ✓ repeated unlock does not initialize Parlour twice
+  ✓ Den and Parlour declare exactly one shared storesContainer owner
+  ✓ Den primary selectors are scoped to its panel
+  ✓ Parlour primary selectors are scoped to its panel
+  ✓ Parlour defines one conditional empty-state node
+  ✓ viewport metadata is present
+  ✓ responsive rules cover mobile controls and proportional scene images
+
+── 1. StateManager — set / get / add
+  ✓ set then get returns same value
+  ✓ add increments correctly
+  ✓ stores clamped to 0 (no negatives)
+  ✓ get with noDefault=true returns 0 for missing
+  ✓ get without noDefault returns undefined for missing
+  ✓ values capped at MAX_STORE
+
+── 2. StateManager — NaN guard
+  ✓ add returns 0 on success after NaN reset
+  ✓ value is numeric after NaN recovery
+
+── 3. StateManager — addM / setM
+  ✓ addM sets wine
+  ✓ addM sets charm
+  ✓ setM sets coin
+
+── 4. StateManager — setget / remove
+  ✓ setget returns the newly set value
+  ✓ setget also persists the value
+  ✓ remove erases the key
+
+── 5. StateManager — perks
+  ✓ addPerk persists to character.perks
+  ✓ hasPerk returns true after addPerk
+  ✓ hasPerk returns false for unknown
+
+── 6. Den.CandleEnum — fromInt (all 5 states)
+  ✓ Dead       value=0, text="dead"
+  ✓ Dim        value=1, text="dim"
+  ✓ Flickering value=2, text="flickering"
+  ✓ Warm       value=3, text="warm"
+  ✓ Blazing    value=4, text="blazing"
+  ✓ invalid int returns null
+
+── 7. Den.AtmosEnum — fromInt (all 5 states)
+  ✓ Cold        value=0, text="cold"
+  ✓ Cool        value=1, text="cool"
+  ✓ Comfortable value=2, text="comfortable"
+  ✓ Warm        value=3, text="warm"
+  ✓ Intimate    value=4, text="intimate"
+  ✓ invalid int returns null
+
+── 8. Den.Craftables — structure validation
+  ✓ lounger: type is valid
+  ✓ lounger: cost() returns an object
+  ✓ lounger: cost() has ≥1 resource
+  ✓ lounger: maximum is a positive integer
+  ✓ wardrobe: type is valid
+  ✓ wardrobe: cost() returns an object
+  ✓ wardrobe: cost() has ≥1 resource
+  ✓ wardrobe: maximum is a positive integer
+  ✓ wine rack: type is valid
+  ✓ wine rack: cost() returns an object
+  ✓ wine rack: cost() has ≥1 resource
+  ✓ wine rack: maximum is a positive integer
+  ✓ parlour: type is valid
+  ✓ parlour: cost() returns an object
+  ✓ parlour: cost() has ≥1 resource
+  ✓ parlour: maximum is a positive integer
+  ✓ boutique: type is valid
+  ✓ boutique: cost() returns an object
+  ✓ boutique: cost() has ≥1 resource
+  ✓ boutique: maximum is a positive integer
+  ✓ boudoir: type is valid
+  ✓ boudoir: cost() returns an object
+  ✓ boudoir: cost() has ≥1 resource
+  ✓ boudoir: maximum is a positive integer
+  ✓ club: type is valid
+  ✓ club: cost() returns an object
+  ✓ club: cost() has ≥1 resource
+  ✓ club: maximum is a positive integer
+  ✓ perfume: type is valid
+  ✓ perfume: cost() returns an object
+  ✓ perfume: cost() has ≥1 resource
+  ✓ bribe: type is valid
+  ✓ bribe: cost() returns an object
+  ✓ bribe: cost() has ≥1 resource
+  ✓ evening wear: type is valid
+  ✓ evening wear: cost() returns an object
+  ✓ evening wear: cost() has ≥1 resource
+  ✓ evening wear: maximum is a positive integer
+  ✓ masquerade mask: type is valid
+  ✓ masquerade mask: cost() returns an object
+  ✓ masquerade mask: cost() has ≥1 resource
+  ✓ masquerade mask: maximum is a positive integer
+  ✓ formal attire: type is valid
+  ✓ formal attire: cost() returns an object
+  ✓ formal attire: cost() has ≥1 resource
+  ✓ formal attire: maximum is a positive integer
+  ✓ silk robe: type is valid
+  ✓ silk robe: cost() returns an object
+  ✓ silk robe: cost() has ≥1 resource
+  ✓ silk robe: maximum is a positive integer
+
+── 9. Den.TradeGoods — structure validation
+  ✓ contraband: type is valid
+  ✓ contraband: cost() returns an object
+  ✓ contraband: cost() has ≥1 resource
+  ✓ exotic scent: type is valid
+  ✓ exotic scent: cost() returns an object
+  ✓ exotic scent: cost() has ≥1 resource
+  ✓ rare cloth: type is valid
+  ✓ rare cloth: cost() returns an object
+  ✓ rare cloth: cost() has ≥1 resource
+  ✓ key card: type is valid
+  ✓ key card: cost() returns an object
+  ✓ key card: cost() has ≥1 resource
+  ✓ pass: type is valid
+  ✓ pass: cost() returns an object
+  ✓ pass: cost() has ≥1 resource
+
+── 10. Events.Global — pool structure
+  ✓ is an array
+  ✓ is non-empty
+  ✓ "The Rumour Mill": title is a non-empty string
+  ✓ "The Rumour Mill": isAvailable is a function
+  ✓ "The Rumour Mill": has scenes.start
+  ✓ "A Wandering Musician": title is a non-empty string
+  ✓ "A Wandering Musician": isAvailable is a function
+  ✓ "A Wandering Musician": has scenes.start
+  ✓ "An Unexpected Gift": title is a non-empty string
+  ✓ "An Unexpected Gift": isAvailable is a function
+  ✓ "An Unexpected Gift": has scenes.start
+  ✓ "Rumours": title is a non-empty string
+  ✓ "Rumours": isAvailable is a function
+  ✓ "Rumours": has scenes.start
+  ✓ "A Passing Merchant": title is a non-empty string
+  ✓ "A Passing Merchant": isAvailable is a function
+  ✓ "A Passing Merchant": has scenes.start
+  ✓ "An Unwelcome Visitor": title is a non-empty string
+  ✓ "An Unwelcome Visitor": isAvailable is a function
+  ✓ "An Unwelcome Visitor": has scenes.start
+
+── 11. Events.Den — pool structure
+  ✓ is an array
+  ✓ is non-empty
+  ✓ "The Lamplighter": title is a non-empty string
+  ✓ "The Lamplighter": isAvailable is a function
+  ✓ "The Lamplighter": has scenes.start
+  ✓ "The Last Bottle": title is a non-empty string
+  ✓ "The Last Bottle": isAvailable is a function
+  ✓ "The Last Bottle": has scenes.start
+  ✓ "She Stays": title is a non-empty string
+  ✓ "She Stays": isAvailable is a function
+  ✓ "She Stays": has scenes.start
+  ✓ "Behind the Curtain": title is a non-empty string
+  ✓ "Behind the Curtain": isAvailable is a function
+  ✓ "Behind the Curtain": has scenes.start
+  ✓ "A Toast": title is a non-empty string
+  ✓ "A Toast": isAvailable is a function
+  ✓ "A Toast": has scenes.start
+  ✓ "The Wardrobe Suggests": title is a non-empty string
+  ✓ "The Wardrobe Suggests": isAvailable is a function
+  ✓ "The Wardrobe Suggests": has scenes.start
+  ✓ "The Stranger": title is a non-empty string
+  ✓ "The Stranger": isAvailable is a function
+  ✓ "The Stranger": has scenes.start
+  ✓ "Silver at Dawn": title is a non-empty string
+  ✓ "Silver at Dawn": isAvailable is a function
+  ✓ "Silver at Dawn": has scenes.start
+  ✓ "The Widow's Ledger": title is a non-empty string
+  ✓ "The Widow's Ledger": isAvailable is a function
+  ✓ "The Widow's Ledger": has scenes.start
+
+── 12. Scene structure — text / buttons / loot integrity
+  ✓ Global/"The Rumour Mill"/start: text is an array
+  ✓ Global/"The Rumour Mill"/start: text has ≥1 entry
+  ✓ Global/"The Rumour Mill"/start: buttons is object
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": has text string
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": cost is an object
+  ✓ Global/"The Rumour Mill"/start/btn:"spread_word": cost["coin"] is a positive number
+  ✓ Global/"The Rumour Mill"/start/btn:"stay_quiet": has text string
+  ✓ Global/"A Wandering Musician"/start: text is an array
+  ✓ Global/"A Wandering Musician"/start: text has ≥1 entry
+  ✓ Global/"A Wandering Musician"/start: buttons is object
+  ✓ Global/"A Wandering Musician"/start/btn:"listen": has text string
+  ✓ Global/"A Wandering Musician"/start/btn:"decline": has text string
+  ✓ Global/"An Unexpected Gift"/start: text is an array
+  ✓ Global/"An Unexpected Gift"/start: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/start: buttons is object
+  ✓ Global/"An Unexpected Gift"/start/btn:"open": has text string
+  ✓ Global/"An Unexpected Gift"/start/btn:"ignore": has text string
+  ✓ Global/"An Unexpected Gift"/wine: text is an array
+  ✓ Global/"An Unexpected Gift"/wine: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/wine: buttons is object
+  ✓ Global/"An Unexpected Gift"/wine/btn:"done": has text string
+  ✓ Global/"An Unexpected Gift"/charm: text is an array
+  ✓ Global/"An Unexpected Gift"/charm: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/charm: buttons is object
+  ✓ Global/"An Unexpected Gift"/charm/btn:"done": has text string
+  ✓ Global/"An Unexpected Gift"/coin: text is an array
+  ✓ Global/"An Unexpected Gift"/coin: text has ≥1 entry
+  ✓ Global/"An Unexpected Gift"/coin: buttons is object
+  ✓ Global/"An Unexpected Gift"/coin/btn:"done": has text string
+  ✓ Global/"Rumours"/start: text is an array
+  ✓ Global/"Rumours"/start: text has ≥1 entry
+  ✓ Global/"Rumours"/start: buttons is object
+  ✓ Global/"Rumours"/start/btn:"listen": has text string
+  ✓ Global/"Rumours"/start/btn:"dismiss": has text string
+  ✓ Global/"Rumours"/good: text is an array
+  ✓ Global/"Rumours"/good: text has ≥1 entry
+  ✓ Global/"Rumours"/good: buttons is object
+  ✓ Global/"Rumours"/good/btn:"done": has text string
+  ✓ Global/"Rumours"/bad: text is an array
+  ✓ Global/"Rumours"/bad: text has ≥1 entry
+  ✓ Global/"Rumours"/bad: buttons is object
+  ✓ Global/"Rumours"/bad/btn:"care": has text string
+  ✓ Global/"Rumours"/bad/btn:"shrug": has text string
+  ✓ Global/"A Passing Merchant"/start: text is an array
+  ✓ Global/"A Passing Merchant"/start: text has ≥1 entry
+  ✓ Global/"A Passing Merchant"/start: buttons is object
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": has text string
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": cost is an object
+  ✓ Global/"A Passing Merchant"/start/btn:"cloth": cost["coin"] is a positive number
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": has text string
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": cost is an object
+  ✓ Global/"A Passing Merchant"/start/btn:"charm": cost["coin"] is a positive number
+  ✓ Global/"A Passing Merchant"/start/btn:"decline": has text string
+  ✓ Global/"An Unwelcome Visitor"/start: text is an array
+  ✓ Global/"An Unwelcome Visitor"/start: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/start: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"confront": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": cost is an object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"charm_out": cost["charm"] is a positive number
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": has text string
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": cost is an object
+  ✓ Global/"An Unwelcome Visitor"/start/btn:"bribe_out": cost["coin"] is a positive number
+  ✓ Global/"An Unwelcome Visitor"/win: text is an array
+  ✓ Global/"An Unwelcome Visitor"/win: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/win: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/win/btn:"done": has text string
+  ✓ Global/"An Unwelcome Visitor"/draw: text is an array
+  ✓ Global/"An Unwelcome Visitor"/draw: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/draw: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/draw/btn:"done": has text string
+  ✓ Global/"An Unwelcome Visitor"/lose: text is an array
+  ✓ Global/"An Unwelcome Visitor"/lose: text has ≥1 entry
+  ✓ Global/"An Unwelcome Visitor"/lose: buttons is object
+  ✓ Global/"An Unwelcome Visitor"/lose/btn:"done": has text string
+  ✓ Den/"The Lamplighter"/start: text is an array
+  ✓ Den/"The Lamplighter"/start: text has ≥1 entry
+  ✓ Den/"The Lamplighter"/start: buttons is object
+  ✓ Den/"The Lamplighter"/start/btn:"answer": has text string
+  ✓ Den/"The Lamplighter"/start/btn:"wait": has text string
+  ✓ Den/"The Lamplighter"/invited: text is an array
+  ✓ Den/"The Lamplighter"/invited: text has ≥1 entry
+  ✓ Den/"The Lamplighter"/invited: buttons is object
+  ✓ Den/"The Lamplighter"/invited/btn:"done": has text string
+  ✓ Den/"The Last Bottle"/start: text is an array
+  ✓ Den/"The Last Bottle"/start: text has ≥1 entry
+  ✓ Den/"The Last Bottle"/start: buttons is object
+  ✓ Den/"The Last Bottle"/start/btn:"conserve": has text string
+  ✓ Den/"The Last Bottle"/start/btn:"use": has text string
+  ✓ Den/"She Stays"/start: text is an array
+  ✓ Den/"She Stays"/start: text has ≥1 entry
+  ✓ Den/"She Stays"/start: buttons is object
+  ✓ Den/"She Stays"/start/btn:"welcome": has text string
+  ✓ Den/"She Stays"/start/btn:"noncommittal": has text string
+  ✓ Den/"Behind the Curtain"/start: text is an array
+  ✓ Den/"Behind the Curtain"/start: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/start: buttons is object
+  ✓ Den/"Behind the Curtain"/start/btn:"enter": has text string
+  ✓ Den/"Behind the Curtain"/start/btn:"not_now": has text string
+  ✓ Den/"Behind the Curtain"/outcome_a: text is an array
+  ✓ Den/"Behind the Curtain"/outcome_a: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/outcome_a: buttons is object
+  ✓ Den/"Behind the Curtain"/outcome_a/btn:"done": has text string
+  ✓ Den/"Behind the Curtain"/outcome_b: text is an array
+  ✓ Den/"Behind the Curtain"/outcome_b: text has ≥1 entry
+  ✓ Den/"Behind the Curtain"/outcome_b: buttons is object
+  ✓ Den/"Behind the Curtain"/outcome_b/btn:"done": has text string
+  ✓ Den/"A Toast"/start: text is an array
+  ✓ Den/"A Toast"/start: text has ≥1 entry
+  ✓ Den/"A Toast"/start: buttons is object
+  ✓ Den/"A Toast"/start/btn:"cheers": has text string
+  ✓ Den/"A Toast"/start/btn:"cheers": cost is an object
+  ✓ Den/"A Toast"/start/btn:"cheers": cost["wine"] is a positive number
+  ✓ Den/"A Toast"/start/btn:"decline": has text string
+  ✓ Den/"The Wardrobe Suggests"/start: text is an array
+  ✓ Den/"The Wardrobe Suggests"/start: text has ≥1 entry
+  ✓ Den/"The Wardrobe Suggests"/start: buttons is object
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": has text string
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": cost is an object
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"try_it": cost["charm"] is a positive number
+  ✓ Den/"The Wardrobe Suggests"/start/btn:"not_yet": has text string
+  ✓ Den/"The Stranger"/start: text is an array
+  ✓ Den/"The Stranger"/start: text has ≥1 entry
+  ✓ Den/"The Stranger"/start: buttons is object
+  ✓ Den/"The Stranger"/start/btn:"welcome": has text string
+  ✓ Den/"The Stranger"/start/btn:"refused": has text string
+  ✓ Den/"Silver at Dawn"/start: text is an array
+  ✓ Den/"Silver at Dawn"/start: text has ≥1 entry
+  ✓ Den/"Silver at Dawn"/start: buttons is object
+  ✓ Den/"Silver at Dawn"/start/btn:"keep-cup": has text string
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": has text string
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": cost is an object
+  ✓ Den/"Silver at Dawn"/start/btn:"pay-her": cost["coin"] is a positive number
+  ✓ Den/"The Widow's Ledger"/start: text is an array
+  ✓ Den/"The Widow's Ledger"/start: text has ≥1 entry
+  ✓ Den/"The Widow's Ledger"/start: buttons is object
+  ✓ Den/"The Widow's Ledger"/start/btn:"read-names": has text string
+  ✓ Den/"The Widow's Ledger"/start/btn:"leave-closed": has text string
+
+── 13. nextScene probability maps — keys in (0, 1], max key === 1
+  ✓ Global/"An Unexpected Gift"/start/"open": all probability keys are 0–1
+  ✓ Global/"An Unexpected Gift"/start/"open": max key equals 1.0
+  ✓ Global/"An Unexpected Gift"/start/"open": all nextScene values are strings
+  ✓ Global/"Rumours"/start/"listen": all probability keys are 0–1
+  ✓ Global/"Rumours"/start/"listen": max key equals 1.0
+  ✓ Global/"Rumours"/start/"listen": all nextScene values are strings
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": all probability keys are 0–1
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": max key equals 1.0
+  ✓ Global/"An Unwelcome Visitor"/start/"confront": all nextScene values are strings
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": all probability keys are 0–1
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": max key equals 1.0
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out": all nextScene values are strings
+  ✓ Den/"Behind the Curtain"/start/"enter": all probability keys are 0–1
+  ✓ Den/"Behind the Curtain"/start/"enter": max key equals 1.0
+  ✓ Den/"Behind the Curtain"/start/"enter": all nextScene values are strings
+
+── 14. nextScene references — target scenes exist in same event
+  ✓ Global/"An Unexpected Gift"/start/"open" → "coin" scene exists
+  ✓ Global/"An Unexpected Gift"/start/"open" → "wine" scene exists
+  ✓ Global/"An Unexpected Gift"/start/"open" → "charm" scene exists
+  ✓ Global/"Rumours"/start/"listen" → "bad" scene exists
+  ✓ Global/"Rumours"/start/"listen" → "good" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "lose" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "win" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"confront" → "draw" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out" → "draw" scene exists
+  ✓ Global/"An Unwelcome Visitor"/start/"charm_out" → "win" scene exists
+  ✓ Den/"The Lamplighter"/start/"answer" → "invited" scene exists
+  ✓ Den/"Behind the Curtain"/start/"enter" → "outcome_b" scene exists
+  ✓ Den/"Behind the Curtain"/start/"enter" → "outcome_a" scene exists
+
+──────────────────────────────────────────────────
+  Results: 476 passed, 0 failed
+──────────────────────────────────────────────────
+
+
+> the-red-den@1.0.0 test:properties
+> npm run test:fast-check && .venv\Scripts\python.exe -m unittest discover -s tools -p test_property_*.py
+
+
+> the-red-den@1.0.0 test:fast-check
+> node --test test/toolchain.test.js
+
+TAP version 13
+# Subtest: fast-check is resolved at the Foundation-pinned version
+ok 1 - fast-check is resolved at the Foundation-pinned version
+  ---
+  duration_ms: 0.8278
+  type: 'test'
+  ...
+# Subtest: Property 10: scene terminality (seed=104729, cases=250)
+ok 2 - Property 10: scene terminality (seed=104729, cases=250)
+  ---
+  duration_ms: 46.9008
+  type: 'test'
+  ...
+# Subtest: Property 10 examples: malformed graph and threshold definitions are rejected
+ok 3 - Property 10 examples: malformed graph and threshold definitions are rejected
+  ---
+  duration_ms: 2.0373
+  type: 'test'
+  ...
+# Subtest: Property 15: save round-trip (seed=15009009, cases=300)
+ok 4 - Property 15: save round-trip (seed=15009009, cases=300)
+  ---
+  duration_ms: 109.2179
+  type: 'test'
+  ...
+# Subtest: Property 16: preserving migration (seed=16009109, cases=300)
+ok 5 - Property 16: preserving migration (seed=16009109, cases=300)
+  ---
+  duration_ms: 202.2214
+  type: 'test'
+  ...
+# Subtest: Property 17: unique initialization (seed=17009209, cases=300)
+ok 6 - Property 17: unique initialization (seed=17009209, cases=300)
+  ---
+  duration_ms: 814.3426
+  type: 'test'
+  ...
+# Subtest: Property 18: milestone blocking (seed=18009209, cases=500)
+ok 7 - Property 18: milestone blocking (seed=18009209, cases=500)
+  ---
+  duration_ms: 18.5627
+  type: 'test'
+  ...
+# Subtest: Property 1: population conservation (seed=10306007, cases=400)
+ok 8 - Property 1: population conservation (seed=10306007, cases=400)
+  ---
+  duration_ms: 50.6504
+  type: 'test'
+  ...
+# Subtest: Property 3: income idempotence (seed=30512005, cases=400)
+ok 9 - Property 3: income idempotence (seed=30512005, cases=400)
+  ---
+  duration_ms: 34.5888
+  type: 'test'
+  ...
+# Subtest: Property 4: temporal chunking independence (seed=40512007, cases=400)
+ok 10 - Property 4: temporal chunking independence (seed=40512007, cases=400)
+  ---
+  duration_ms: 31.2215
+  type: 'test'
+  ...
+# Subtest: Property 5: embark conservation (seed=50512004, cases=400)
+ok 11 - Property 5: embark conservation (seed=50512004, cases=400)
+  ---
+  duration_ms: 11.6641
+  type: 'test'
+  ...
+# Subtest: Property 7: world determinism (seed=70512006, cases=400)
+ok 12 - Property 7: world determinism (seed=70512006, cases=400)
+  ---
+  duration_ms: 417.7482
+  type: 'test'
+  ...
+# Subtest: Property 8: spatial safety (seed=80512005, cases=400)
+ok 13 - Property 8: spatial safety (seed=80512005, cases=400)
+  ---
+  duration_ms: 923.0691
+  type: 'test'
+  ...
+# Subtest: Property 9: recoverable progression (seed=90512009, cases=400)
+ok 14 - Property 9: recoverable progression (seed=90512009, cases=400)
+  ---
+  duration_ms: 146.6764
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2928.7599
+Property 20 PBT seed=20014678 cases=128
+Property 21 PBT seed=21014101112 cases=128
+Property 19 PBT seed=19001413 cases=128
+
+> the-red-den@1.0.0 test:gate
+> node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js
+
+TAP version 13
+# Subtest: generated G1 bootstrap exposes hash-bound deeply frozen PASS evidence
+ok 1 - generated G1 bootstrap exposes hash-bound deeply frozen PASS evidence
+  ---
+  duration_ms: 7.5923
+  type: 'test'
+  ...
+# Subtest: absent, FAIL, and reopened G1 evidence generate a locked bootstrap
+ok 2 - absent, FAIL, and reopened G1 evidence generate a locked bootstrap
+  ---
+  duration_ms: 17.229
+  type: 'test'
+  ...
+# Subtest: payload hash mismatch makes the distributed API return no evidence
+ok 3 - payload hash mismatch makes the distributed API return no evidence
+  ---
+  duration_ms: 6.9379
+  type: 'test'
+  ...
+# Subtest: complete PASS unlocks the next milestone and records aggregate evidence
+ok 4 - complete PASS unlocks the next milestone and records aggregate evidence
+  ---
+  duration_ms: 1.4909
+  type: 'test'
+  ...
+# Subtest: a failed assertion locks the next milestone even when suite statuses say PASS
+ok 5 - a failed assertion locks the next milestone even when suite statuses say PASS
+  ---
+  duration_ms: 0.1776
+  type: 'test'
+  ...
+# Subtest: an incomplete or failed suite locks the next milestone with zero failed assertions
+ok 6 - an incomplete or failed suite locks the next milestone with zero failed assertions
+  ---
+  duration_ms: 0.2356
+  type: 'test'
+  ...
+# Subtest: a blocker locks while a non-blocker alone does not
+ok 7 - a blocker locks while a non-blocker alone does not
+  ---
+  duration_ms: 0.2845
+  type: 'test'
+  ...
+# Subtest: missing required artifacts are recorded and keep the milestone locked
+ok 8 - missing required artifacts are recorded and keep the milestone locked
+  ---
+  duration_ms: 0.2645
+  type: 'test'
+  ...
+# Subtest: a gate with no attempted test results is not a complete PASS
+ok 9 - a gate with no attempted test results is not a complete PASS
+  ---
+  duration_ms: 0.8305
+  type: 'test'
+  ...
+# Subtest: PASS and FAIL decisions persist complete evidence and next-milestone lock state
+ok 10 - PASS and FAIL decisions persist complete evidence and next-milestone lock state
+  ---
+  duration_ms: 9.9165
+  type: 'test'
+  ...
+# Subtest: a later blocker reopens an affected previous PASS and restores the lock
+ok 11 - a later blocker reopens an affected previous PASS and restores the lock
+  ---
+  duration_ms: 5.8438
+  type: 'test'
+  ...
+# Subtest: critical technical debt routes to the next unpassed applicable gate
+ok 12 - critical technical debt routes to the next unpassed applicable gate
+  ---
+  duration_ms: 5.6534
+  type: 'test'
+  ...
+# Subtest: G0 aggregation requires every capability assertion and required artifact
+ok 13 - G0 aggregation requires every capability assertion and required artifact
+  ---
+  duration_ms: 6.307
+  type: 'test'
+  ...
+# Subtest: PBT metadata parser retains JavaScript and Python property evidence
+ok 14 - PBT metadata parser retains JavaScript and Python property evidence
+  ---
+  duration_ms: 0.2678
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+ok 15 - final G0 aggregation binds baseline, post-archive, rollback, properties, and District lock
+  ---
+  duration_ms: 28.625
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when a required post-archive check is absent
+ok 16 - final G0 aggregation fails closed when a required post-archive check is absent
+  ---
+  duration_ms: 24.3199
+  type: 'test'
+  ...
+# Subtest: final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+ok 17 - final G0 aggregation fails closed when post-archive resultCounts do not reconcile
+  ---
+  duration_ms: 31.4533
+  type: 'test'
+  ...
+# Subtest: final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+ok 18 - final G0 requires literal PASS and typed zero-success counts for every baseline and post-archive check
+  ---
+  duration_ms: 262.2243
+  type: 'test'
+  ...
+# Subtest: final G0 requires complete reconciled baseline and post-archive counts
+ok 19 - final G0 requires complete reconciled baseline and post-archive counts
+  ---
+  duration_ms: 183.3873
+  type: 'test'
+  ...
+# Subtest: final G0 preserves separate historical and current archive manifest bindings
+ok 20 - final G0 preserves separate historical and current archive manifest bindings
+  ---
+  duration_ms: 74.7178
+  type: 'test'
+  ...
+# Subtest: final G0 hash-binds and validates package and report artifact contents
+ok 21 - final G0 hash-binds and validates package and report artifact contents
+  ---
+  duration_ms: 37.9546
+  type: 'test'
+  ...
+# Subtest: final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+ok 22 - final G0 rejects a package tree that diverges from the ZIP and empty PASS reports
+  ---
+  duration_ms: 48.2666
+  type: 'test'
+  ...
+# Subtest: G1 aggregation records complete District evidence and unlocks World
+ok 23 - G1 aggregation records complete District evidence and unlocks World
+  ---
+  duration_ms: 19.0102
+  type: 'test'
+  ...
+# Subtest: G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+ok 24 - G1 aggregation fails closed for incomplete checks, properties, capabilities, or viewports
+  ---
+  duration_ms: 81.794
+  type: 'test'
+  ...
+# Subtest: G1 accepts only literal PASS with exitCode zero and zero failed assertions
+ok 25 - G1 accepts only literal PASS with exitCode zero and zero failed assertions
+  ---
+  duration_ms: 91.3035
+  type: 'test'
+  ...
+# Subtest: G1 resultCounts is mandatory, complete, non-negative, and reconciled
+ok 26 - G1 resultCounts is mandatory, complete, non-negative, and reconciled
+  ---
+  duration_ms: 122.344
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1143.7678
+
+> the-red-den@1.0.0 test:python
+> .venv\Scripts\python.exe -m unittest discover -s tools -p test_*.py
+
+Property 20 PBT seed=20014678 cases=128
+Property 21 PBT seed=21014101112 cases=128
+Property 19 PBT seed=19001413 cases=128
+
+> the-red-den@1.0.0 test:browser
+> .venv\Scripts\python.exe test/verify_browser.py
+
+
+── 1. Page load
+  ✓ status 200 (navigated)
+  ✓ title is 'The Red Den' — got 'The Red Den'
+  ✓ no JS errors on load — 0 error(s): 
+  ✓ distributed G1 bootstrap API is valid, hash-bound, and frozen — {'apiFrozen': True, 'sourceFrozen': True, 'valid': True, 'evidenceFrozen': True, 'sourceBound': True, 'decision': 'PASS', 'worldLocked': False}
+  ✓ packaged G1 PASS unlocks World without fetch or test injection — {'apiFrozen': True, 'sourceFrozen': True, 'valid': True, 'evidenceFrozen': True, 'sourceBound': True, 'decision': 'PASS', 'worldLocked': False}
+  📷 01_initial_load.png
+
+── 2. DOM structure
+  ✓ header bar (#header) exists
+  ✓ location slider (#locationSlider) exists
+  ✓ den panel (#denPanel) exists
+  ✓ notification log (#notifications) exists
+  ✓ stores sidebar (#storesContainer) exists
+  ✓ light candles button (#lightButton) exists
+  ✓ add oil button (#stokeButton) exists
+  ✓ The Red Den tab (#location_den) exists
+
+── 3. Initial button state (candles = Dead)
+  ✓ "light candles" visible at start
+  ✓ "add oil" hidden at start
+
+── 4. Menu buttons
+  ✓ menu has ≥3 items — got ['lights off.', 'hyper.', 'ascii.', 'restart.', 'save.']
+  ✓ "lights off." present
+  ✓ "restart." present
+  ✓ "save." present
+
+── 5. Startup notifications
+  ✓ at least 2 startup notifications — got ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  ✓ "candles are …" notification — ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  ✓ "room is …" notification — ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  📷 02_notifications_visible.png
+
+── 6. State values via $SM
+  ✓ candles start at 0 (Dead) — got 0
+  ✓ atmosphere starts at 0 (Cold) — got 0
+  ✓ companion.level = -1 — got -1
+  ✓ features.location.den = true
+  ✓ stores is an object
+
+── 7. Core mechanic — light candles
+  ✓ candles > 0 after lightCandles() — value = 3
+  ✓ wine decreased by 3 — wine = 7
+  ✓ "add oil" now visible
+  ✓ "light candles" now hidden
+  📷 03_candles_lit.png
+
+── 8. add oil (stoke candles)
+  ✓ stokeCandles() increments or caps candles — 3 → 4
+  ✓ wine consumed by stoke — wine = 6
+
+── 9. Event system
+  ✓ EventPool has ≥1 event — 25 events
+  ✓ every discovered event enters the runtime pool — pool=25, registered=25
+  ✓ Events.Global non-empty
+  ✓ Events.Den non-empty
+  ✓ Events.Parlour non-empty
+  ✓ registered events pass startup validation
+  ✓ Den, Parlour, and District lifecycle contracts are loaded with World — ['den', 'district', 'parlour', 'world']
+  ✓ eventStack is an array
+  ✓ event panel appears
+  ✓ event title renders correctly — got 'Test Event'
+  📷 04_event_panel.png
+  ✓ event panel closes after button click
+
+── 10. Persistence — save & export
+  ✓ localStorage.redDenState written
+  ✓ saved state has game key
+  ✓ saved state has stores key
+  ✓ saved state has current schema version — 2
+  ✓ export64() returns non-empty string — length = 552
+  ✓ export64() is clean base64
+  📷 05_final_state.png
+
+── 11. Notification spam guard (regression)
+  ✓ notification log doesn't grow unbounded on 20× spam click — before=6 → after=7 → final=7
+  ✓ hard-cap holds at ≤ 40 notifications — final=7
+  ✓ dedup keeps identical messages collapsed — before=6 → after=7 (expected ≤ before+1)
+
+── 12. Parlour gate, idempotent init, and scoped DOM
+  ✓ Parlour remains locked before its building exists
+  ✓ repeated Den.init keeps one panel and one tab — {'before': {'feature': None, 'panels': 0}, 'result': False, 'feature': None, 'denPanels': 1, 'denTabs': 1}
+  ✓ building Parlour unlocks it exactly once
+  ✓ repeated unlock/init keeps one Parlour panel, tab, and handler — {'first': True, 'second': True, 'feature': True, 'panels': 1, 'tabs': 1, 'stores': 1, 'emptyStates': 1, 'tabClickHandlers': 1, 'duplicateIds': []}
+  ✓ Den and Parlour share one storesContainer — 1
+  ✓ all live DOM ids are unique — []
+  ✓ one Parlour empty-state node exists
+  ✓ Parlour empty state is visible before its first guest
+  ✓ Parlour empty state disappears when a guest arrives
+
+── 13. Orientation retention and required viewports
+  ✓ orientation change retains location, scene, and input availability — before={'active': 'parlour', 'scene': 'start', 'inputAvailable': True}, after={'active': 'parlour', 'scene': 'start', 'inputAvailable': True}
+  📷 viewport_360x640.png
+  📷 viewport_768x1024.png
+  📷 viewport_1366x768.png
+  ✓ 360x640 keeps required controls reachable without horizontal overflow — {'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'overlaps': ['stay'], 'backgroundSize': 'contain', 'active': 'parlour', 'scene': 'start'}
+  ✓ 768x1024 has no horizontally clipped interactive controls — {'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'overlaps': [], 'backgroundSize': 'contain', 'active': 'parlour', 'scene': 'start'}
+  ✓ 1366x768 scene image does not overlap interactive controls — []
+  ✓ scene images preserve their proportions with contain sizing — {'360x640': 'contain', '768x1024': 'contain', '1366x768': 'contain'}
+  ✓ all viewport changes retain active Parlour event state
+
+── 14. Complete G0 journey runtime health
+  ✓ no console or runtime errors across the complete G0 journey — 0 error(s): 
+
+── 15. District unlock, one-shot lifecycle, and navigation
+  ✓ Parlour building gate unlocks District one-shot
+  ✓ repeated unlock/init keeps one District panel, tab, handler, and timer — {'gateButtonExists': True, 'gate': 1, 'feature': True, 'firstUnlock': True, 'secondUnlock': True, 'repeatedInit': False, 'panels': 1, 'tabs': 1, 'tabClickHandlers': 1, 'productionTimers': 1, 'state': {'unlocked': True, 'population': 4, 'capacity': 4, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 0, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784666027734, 'runner': 1784666027734, 'confidante': 1784666027734, 'seamstress': 1784666027734}, 'lastCollectedAt': 1784666027734, 'defenses': 0, 'unlocks': {'production': True, 'trade': True}}, 'jobs': 4, 'items': 5, 'districtEvents': 5, 'validation': []}
+  ✓ District starts with visible population contract 4/4
+  ✓ District jobs, items, and five scoped events validate — []
+  ✓ Coordinator navigates to District by stable location id
+  ✓ District panel exposes population, assignments, rates, and buildings — {'ok': True, 'active': 'district', 'summary': 'population 4/4 · unassigned 4 · defense 0', 'jobRows': 4, 'buildingRows': 4}
+  ✓ adjacent keyboard navigation reaches Parlour and returns to District — {'left': 'parlour', 'right': 'district'}
+  ✓ header tabs route through the Coordinator without losing District
+
+── 16. District bounds, thresholds, production, defense, and losses
+  ✓ assignment bounds reject over-allocation without changing population — {'assignHost': True, 'rejectedReason': 'population-insufficient', 'rejectedPopulation': 4, 'rejectedAssigned': 4, 'producedWine': 8, 'wineDelta': 8, 'firstTenement': True, 'atDefenseThreshold': {'unlocked': True, 'population': 8, 'capacity': 8, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 1, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784666028257, 'runner': 1784666048254, 'confidante': 1784666048254, 'seamstress': 1784666048254}, 'lastCollectedAt': 1784666048254, 'defenses': 0, 'unlocks': {'production': True, 'trade': True, 'defense': True}}, 'watchPost': True, 'beforeLossPopulation': 8, 'loss': {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}, 'secondTenement': True, 'roadOffice': True, 'finalState': {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}, 'lastCollectedAt': 1784666048254, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}, 'eligibleDistrictEvents': ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger'], 'activeScopedEvents': ['global', 'global', 'district', 'district', 'district', 'district', 'district'], 'summary': 'population 12/12 · unassigned 5 · defense 2', 'capabilities': '✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]'}
+  ✓ four hosts produce eight wine over two documented intervals — {'assignHost': True, 'rejectedReason': 'population-insufficient', 'rejectedPopulation': 4, 'rejectedAssigned': 4, 'producedWine': 8, 'wineDelta': 8, 'firstTenement': True, 'atDefenseThreshold': {'unlocked': True, 'population': 8, 'capacity': 8, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 1, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784666028257, 'runner': 1784666048254, 'confidante': 1784666048254, 'seamstress': 1784666048254}, 'lastCollectedAt': 1784666048254, 'defenses': 0, 'unlocks': {'production': True, 'trade': True, 'defense': True}}, 'watchPost': True, 'beforeLossPopulation': 8, 'loss': {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}, 'secondTenement': True, 'roadOffice': True, 'finalState': {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}, 'lastCollectedAt': 1784666048254, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}, 'eligibleDistrictEvents': ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger'], 'activeScopedEvents': ['global', 'global', 'district', 'district', 'district', 'district', 'district'], 'summary': 'population 12/12 · unassigned 5 · defense 2', 'capabilities': '✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]'}
+  ✓ first tenement raises capacity and population eight unlocks defense
+  ✓ watch-post defense mitigates loss and removes assignments deterministically — {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}
+  ✓ population twelve unlocks expedition and road preparation — {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}, 'lastCollectedAt': 1784666048254, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}
+  ✓ all five District narrative beats are eligible at the preparation threshold — ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger']
+  ✓ runtime scope filter excludes Den and Parlour events while in District — ['global', 'global', 'district', 'district', 'district', 'district', 'district']
+  ✓ District UI renders final assigned/unassigned/capability values — population 12/12 · unassigned 5 · defense 2 | ✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]
+
+── 17. District persistence and reload idempotence
+  ✓ reload restores District gate, feature, population, assignments, buildings, and unlocks
+  ✓ reload preserves production timestamps — {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}
+  ✓ reload keeps one panel, tab, scheduler key, and no duplicate DOM ids — {'active': 'den', 'feature': True, 'gate': 1, 'panels': 1, 'tabs': 1, 'districtTimers': 1, 'duplicateIds': [], 'denPanels': 1, 'parlourPanels': 1, 'state': {'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}, 'productionTimestamps': {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}}, 'validation': []}
+  ✓ Den and Parlour remain initialized once after District reload — {'active': 'den', 'feature': True, 'gate': 1, 'panels': 1, 'tabs': 1, 'districtTimers': 1, 'duplicateIds': [], 'denPanels': 1, 'parlourPanels': 1, 'state': {'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}, 'productionTimestamps': {'host': 1784666028272, 'runner': 1784666028273, 'confidante': 1784666028274, 'seamstress': 1784666028275}}, 'validation': []}
+  ✓ District remains navigable after reload
+
+── 18. District responsive viewports
+  📷 district_360x640.png
+  📷 district_768x1024.png
+  📷 district_1366x768.png
+  ✓ 360x640 keeps all District controls reachable without horizontal overflow — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+  ✓ 768x1024 keeps District controls unclipped — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+  ✓ 1366x768 keeps District controls unclipped and active — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+
+── 19. Complete District journey runtime health
+  ✓ no console or runtime errors across unlock, production, loss, reload, and viewports — 0 error(s): 
+
+── 20. World loadout controls and atomic embarkation
+  ✓ World unlock initializes one panel and tab with six registered landmarks — {'g1': {'ok': True, 'locked': False}, 'firstInit': False, 'secondInit': False, 'travel': True, 'before': '{"wine":200,"coin":50,"charm":50,"cloth":50,"perfume":1}', 'after': '{"wine":200,"coin":50,"charm":50,"cloth":50,"perfume":1}', 'invalid': {'valid': False, 'inventory': {'wine': 999, 'cloth': 0, 'coin': 0, 'charm': 0}, 'equipment': [], 'capacity': 40, 'weight': 999, 'excessWeight': 959, 'missingResources': {'wine': 799}, 'invalidQuantities': [], 'unknownItems': [], 'reasons': ['missing-resources', 'capacity-exceeded']}, 'panels': 1, 'tabs': 1, 'landmarks': 6}
+  ✓ invalid loadout reports missing resources and excess weight without mutating stores — {'valid': False, 'inventory': {'wine': 999, 'cloth': 0, 'coin': 0, 'charm': 0}, 'equipment': [], 'capacity': 40, 'weight': 999, 'excessWeight': 959, 'missingResources': {'wine': 799}, 'invalidQuantities': [], 'unknownItems': [], 'reasons': ['missing-resources', 'capacity-exceeded']}
+  ✓ loadout controls expose exact weight and ready state — 24.5/40 weight · ready
+  ✓ embark transfers selected supplies and equipment and generates the 41x41 map — {'status': 'active', 'inventory': {'wine': 20, 'cloth': 2, 'coin': 2, 'charm': 2}, 'equipment': ['perfume'], 'capacity': 40, 'currentWeight': 24.5, 'health': 10, 'maxHealth': 10, 'safeReturnPoint': {'x': 20, 'y': 20}, 'startedAt': 1784666031040, 'returnReason': None, 'defeat': None}
+
+── 21. World movement, visibility, reload, landmark, and safe return
+  ✓ accepted movement consumes exactly one wine and preserves bounded visibility — {'ok': True, 'beforeWine': 20, 'afterWine': 19, 'beforeRevealed': 13, 'afterRevealed': 18, 'position': {'x': 21, 'y': 20}}
+  ✓ reload rehydrates position, revealed cells, inventory, seed, and terrain exactly once — {'position': {'x': 21, 'y': 20}, 'revealed': ['18,20', '19,19', '19,20', '19,21', '20,18', '20,19', '20,20', '20,21', '20,22', '21,18', '21,19', '21,20', '21,21', '21,22', '22,19', '22,20', '22,21', '23,20'], 'inventory': {'wine': 19, 'cloth': 2, 'coin': 2, 'charm': 2}, 'seed': 'red-den-c3e7ba05-52bb-4075-937f-2904881db146', 'rows': ['.#......#.....#.#..#...#.....#....#.!..#.', '!..#.!.......#...........!!#..#.....###.#', '.#......#........!!......##.!.....##.!.#.', '....#.....!#..!..#.!..##..#.!....##..#!!#', '##........!..#!.##..##........#.....##...', '#....................#..##!.#!..#!..#....', '#..!..#....#......##.....#....#.....##..#', '..###....#.............#!...........#..#.', '......#.!.......#..#...#.!.......##......', '.......#...........!..#!#.....##...#.....', '.....!.!!...#..!...#.#....#...!....#!....', '......##....!#!..#!...#....#...#....!..#.', '.!...............#.......#..#.###...#....', '......#..!..#..#..#.......!!...#..!..#...', '.!..#..........!................#..#..#..', '.#......#........!.....!...............#.', '#..#.....#!...#.#.....#..#......#.....#!.', '....!.##....#.!....#!....#.....#........#', '.##.......!.......#........#..#.....#..!.', '#..!.......#...#....!#.##..#.....##......', '##.......#..#.#..#.............!....!#.#.', '!..#.....#.##.!#..#...#.#.#.#....#..!...#', '#!#.........#..!......##..!.....#......#!', '.#..#..#....#......#.!.###....!..##..!..!', '...#.!.#!.....!...#.............!.##.#.#.', '.!.........#.....###.#!.#....#.#...#.#.#.', '#!.#.#..!....!...##....##.##..........#!.', '#..!.#.......#.!#......!.!..##!.#......!.', '#.#..#.#........##..!...!...!...!.!....!.', '.!!#.....#....!..!......!...!#.#....!.#..', '......!.!...##.........!..##.!.#...#.....', '!........#..!!.#.#..#.!#...!#............', '.....!......!#......................##.!.', '......#.....#...!.....!#........#.....#.#', '.#.#.!#.#....#..#.........#.#.##..!#....!', '...#.........#............#..####...#..#.', '#!..!..........!...#.!..!#...###.....#.#.', '.#.#...!.......#!.......!..#.....!.....#.', '..........!................!..#.!...!!!!.', '...#...#...#.!.!!....#...!.....#.........', '....#.###..##....#.......#.#..#.......#!.'], 'panels': 1, 'tabs': 1, 'active': 'active'}
+  ✓ safe refuge persists return point and cleared revisits never replay — {'activated': 'safe-return-activated', 'safe': {'x': 23, 'y': 20}, 'revisit': 'cleared', 'loot': True, 'returned': True, 'transferred': {'wine': 17, 'cloth': 4, 'coin': 2, 'charm': 2, 'perfume': 1}, 'active': 'district', 'status': 'returned', 'wineAfter': 197, 'beforeReturnWine': 180}
+  ✓ safe return transfers surviving inventory and loot then returns to District — {'activated': 'safe-return-activated', 'safe': {'x': 23, 'y': 20}, 'revisit': 'cleared', 'loot': True, 'returned': True, 'transferred': {'wine': 17, 'cloth': 4, 'coin': 2, 'charm': 2, 'perfume': 1}, 'active': 'district', 'status': 'returned', 'wineAfter': 197, 'beforeReturnWine': 180}
+
+── 22. Expedition defeat and rejection without effect
+  ✓ rejected boundary movement consumes nothing and mutates no World state — {'embarked': True, 'storesAfterEmbark': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'storesAfterDefeat': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'rejected': 'world-boundary', 'rejectedSame': True, 'defeated': True, 'successfulReturn': False, 'status': 'defeated', 'active': 'district'}
+  ✓ defeat loses expedition cargo, skips successful return, and restores District safe location — {'embarked': True, 'storesAfterEmbark': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'storesAfterDefeat': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'rejected': 'world-boundary', 'rejectedSame': True, 'defeated': True, 'successfulReturn': False, 'status': 'defeated', 'active': 'district'}
+
+── 23. World responsive viewports and save size
+  📷 world_360x640.png
+  📷 world_768x1024.png
+  📷 world_1366x768.png
+  ✓ 360x640 keeps World controls reachable without horizontal overflow — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ 768x1024 keeps World controls unclipped — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ 1366x768 keeps World map and controls active and unclipped — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ persisted World and expedition save remains below the 1 MiB import limit — 4811 bytes
+
+── 24. Complete World journey runtime health
+  ✓ no console or runtime errors across embark, movement, reload, landmark, return, defeat, and viewports — 0 error(s): 
+
+────────────────────────────────────────────────────
+  Results: 109 passed, 0 failed
+────────────────────────────────────────────────────
+
+  Screenshots saved to: D:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\test\screenshots
+
+[stderr]
+...
+----------------------------------------------------------------------
+Ran 3 tests in 33.938s
+
+OK
+...................................................127.0.0.1 - - [21/Jul/2026 17:33:39] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:39] code 404, message File not found
+127.0.0.1 - - [21/Jul/2026 17:33:39] "GET /../secret.txt HTTP/1.1" 404 -
+........
+----------------------------------------------------------------------
+Ran 59 tests in 36.620s
+
+OK
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:41] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:45] "GET /img/woman_7_the_hostess.png HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:48] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:33:51] "GET /script/events/den.js HTTP/1.1" 200 -

@@ -1,0 +1,31 @@
+{
+  "name": "the-red-den",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "22.20.0"
+  },
+  "scripts": {
+    "bootstrap:python": "powershell -ExecutionPolicy Bypass -File tools/bootstrap_venv.ps1",
+    "test:node": "node test/run.js",
+    "test:fast-check": "node --test test/toolchain.test.js",
+    "test:properties": "npm run test:fast-check && .venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+    "test:toolchain": "npm run test:properties",
+    "test:browser": ".venv\\Scripts\\python.exe test/verify_browser.py",
+    "test:python": ".venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+    "test:gate": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js test/world_gate_runner.test.js test/g3_gate_runner.test.js test/g3_quality_gate_runner.test.js",
+    "test:task9:node": "node --test test/combat_service.test.js test/encounter_service.test.js test/setpiece_service.test.js test/state_gateway.test.js test/task9_properties.test.js test/task9_world_integration.test.js",
+    "test:task9:browser": ".venv\\Scripts\\python.exe test/verify_task9_browser.py",
+    "test:task9": "npm run test:task9:node && npm run test:task9:browser",
+    "test:canonical": "npm run test:node && npm run test:properties && npm run test:gate && npm run test:python && npm run test:browser",
+    "test:baseline": ".venv\\Scripts\\python.exe tools/foundation_baseline.py",
+    "test:g0": "npm run test:baseline && .venv\\Scripts\\python.exe tools\\standalone_gate.py --post-archive --evidence gate-evidence\\post-archive-standalone.json && .venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive && node tools/quality_gate_runner.js record-g0",
+    "test:g1": "node tools/district_gate_runner.js",
+    "test:g2": "node tools/quality_gate_runner.js execute-g2",
+    "test:g3": "node tools/quality_gate_runner.js execute-g3"
+  },
+  "devDependencies": {
+    "fast-check": "4.9.0"
+  }
+}

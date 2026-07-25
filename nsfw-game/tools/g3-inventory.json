@@ -1,0 +1,118 @@
+{
+  "schema": "the-red-den/g3-inventory-v1",
+  "version": 1,
+  "gate": "G3",
+  "policySchema": "the-red-den/g3-policy-v1",
+  "authoritativeSources": [
+    "tools/quality_gate_runner.js",
+    "tools/encounter_gate_runner.js",
+    "tools/g3_contract.js",
+    "tools/g3_fixture_audit.js",
+    "tools/g3-policy.json",
+    "tools/g3-inventory.json",
+    "test/verify_task9_browser.py",
+    "test/combat_service.test.js",
+    "test/encounter_service.test.js",
+    "test/setpiece_service.test.js",
+    "test/state_gateway.test.js",
+    "test/task9_properties.test.js",
+    "test/task9_world_integration.test.js"
+  ],
+  "requiredChecks": [
+    "canonical-node",
+    "javascript-properties",
+    "python-properties",
+    "gate-tooling",
+    "python-tooling",
+    "baseline-browser",
+    "package-inputs",
+    "active-reference-audit",
+    "task9-node",
+    "task9-browser",
+    "fixture-audit"
+  ],
+  "checkLogs": {
+    "canonical-node": {"id": "canonicalNodeLog", "file": "g3-canonical-node.log"},
+    "javascript-properties": {"id": "javascriptPropertiesLog", "file": "g3-javascript-properties.log"},
+    "python-properties": {"id": "pythonPropertiesLog", "file": "g3-python-properties.log"},
+    "gate-tooling": {"id": "gateToolingLog", "file": "g3-gate-tooling.log"},
+    "python-tooling": {"id": "pythonToolingLog", "file": "g3-python-tooling.log"},
+    "baseline-browser": {"id": "baselineBrowserLog", "file": "g3-baseline-browser.log"},
+    "package-inputs": {"id": "packageInputsLog", "file": "g3-package-inputs.log"},
+    "active-reference-audit": {"id": "activeReferenceAuditLog", "file": "g3-active-reference-audit.log"},
+    "task9-node": {"id": "task9NodeLog", "file": "g3-task9-node.log"},
+    "task9-browser": {"id": "task9BrowserLog", "file": "g3-task9-browser.log"},
+    "fixture-audit": {"id": "fixtureAuditLog", "file": "g3-fixture-audit.log"}
+  },
+  "properties": [
+    {"id": "property-2-economic-bounds", "number": 2, "seed": 92612067, "cases": 250, "check": "task9-node"},
+    {"id": "property-6-rejected-actions", "number": 6, "seed": 92612067, "cases": 250, "check": "task9-node"},
+    {"id": "property-11-combat-nonces", "number": 11, "seed": 9061212, "cases": 250, "check": "task9-node"},
+    {"id": "property-12-terminal-phases", "number": 12, "seed": 9061212, "cases": 250, "check": "task9-node"}
+  ],
+  "browser": {
+    "journeys": [
+      "encounter-visible-resolutions",
+      "social-resolution",
+      "flight-resolution",
+      "fight-victory-automatic-cadence-loot-once",
+      "automatic-defeat-no-safe-return",
+      "full-loot-public-preview-discard-claim",
+      "three-visible-encounter-tiers",
+      "six-public-landmark-types",
+      "one-shot-setpiece-paid-reload-complete-revisit",
+      "repeatable-full-loom-narrative-reload-complete-cooldown-revisit",
+      "quiet-hospital-to-red-gate-public-provenance",
+      "responsive-setpiece-360x640",
+      "responsive-setpiece-768x1024",
+      "responsive-setpiece-1366x768"
+    ],
+    "seeds": {
+      "encounter": "task9-browser-encounter-v1",
+      "defeat": "task9-browser-defeat-v1",
+      "loot": "task9-browser-full-loot-v1",
+      "setpiece": "task9-browser-setpiece-v1",
+      "landmarks": "task9-browser-landmarks-v1",
+      "provenance": "task9-browser-provenance-v1",
+      "responsive": "task9-browser-responsive-v1"
+    },
+    "viewports": {
+      "360x640": {"id": "setpieceMobileViewport", "width": 360, "minHeight": 640, "file": "setpiece-360x640.png"},
+      "768x1024": {"id": "setpieceTabletViewport", "width": 768, "minHeight": 1024, "file": "setpiece-768x1024.png"},
+      "1366x768": {"id": "setpieceDesktopViewport", "width": 1366, "minHeight": 768, "file": "setpiece-1366x768.png"}
+    },
+    "fixtures": [
+      {"label": "encounter presentation", "helper": "setup_world"},
+      {"label": "public social resolution", "helper": "setup_world"},
+      {"label": "public deterministic flight search", "helper": "setup_world"},
+      {"label": "public deterministic flight", "helper": "setup_world"},
+      {"label": "fight victory automatic attack heal cooldown loot-once", "helper": "setup_world"},
+      {"label": "automatic combat defeat", "helper": "setup_world"},
+      {"label": "full-capacity atomic discard and claim", "helper": "setup_world"},
+      {"label": "visible encounter tier 1", "helper": "setup_world"},
+      {"label": "visible encounter tier 2", "helper": "setup_world"},
+      {"label": "visible encounter tier 3", "helper": "setup_world"},
+      {"label": "public landmark lantern-house", "helper": "setup_world"},
+      {"label": "public landmark abandoned-loom", "helper": "setup_world"},
+      {"label": "public landmark old-checkpoint", "helper": "setup_world"},
+      {"label": "public landmark old-checkpoint pending loot reload", "helper": "setup_world"},
+      {"label": "public landmark night-market", "helper": "setup_world"},
+      {"label": "public landmark quiet-hospital", "helper": "setup_world"},
+      {"label": "public landmark red-gate", "helper": "setup_world"},
+      {"label": "one-shot setpiece reload and paid choice", "helper": "setup_world"},
+      {"label": "repeatable full Loom narrative escape", "helper": "setup_world"},
+      {"label": "repeatable full Loom narrative escape cooldown expiry", "helper": "expire_loom_cooldown_fixture"},
+      {"label": "Quiet Hospital to Red Gate public provenance", "helper": "setup_world"},
+      {"label": "isolated responsive viewport 360x640", "helper": "setup_world"},
+      {"label": "isolated responsive viewport 768x1024", "helper": "setup_world"},
+      {"label": "isolated responsive viewport 1366x768", "helper": "setup_world"}
+    ]
+  },
+  "artifacts": {
+    "attempt": {"file": "attempt.json", "mediaType": "application/json"},
+    "browserReport": {"file": "browser-report.json", "mediaType": "application/json"},
+    "fixtureAudit": {"file": "fixture-audit.json", "mediaType": "application/json"},
+    "run": {"file": "run.json", "mediaType": "application/json"},
+    "manifest": {"file": "manifest.json", "mediaType": "application/json"}
+  }
+}

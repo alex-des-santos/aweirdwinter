@@ -1,0 +1,734 @@
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe test/verify_browser.py
+[exitCode=0]
+
+── 1. Page load
+  ✓ status 200 (navigated)
+  ✓ title is 'The Red Den' — got 'The Red Den'
+  ✓ no JS errors on load — 0 error(s): 
+  ✓ distributed G1 bootstrap API is valid, hash-bound, and frozen — {'apiFrozen': True, 'sourceFrozen': True, 'valid': True, 'evidenceFrozen': True, 'sourceBound': True, 'decision': 'PASS', 'worldLocked': False}
+  ✓ packaged G1 PASS unlocks World without fetch or test injection — {'apiFrozen': True, 'sourceFrozen': True, 'valid': True, 'evidenceFrozen': True, 'sourceBound': True, 'decision': 'PASS', 'worldLocked': False}
+  📷 01_initial_load.png
+
+── 2. DOM structure
+  ✓ header bar (#header) exists
+  ✓ location slider (#locationSlider) exists
+  ✓ den panel (#denPanel) exists
+  ✓ notification log (#notifications) exists
+  ✓ stores sidebar (#storesContainer) exists
+  ✓ light candles button (#lightButton) exists
+  ✓ add oil button (#stokeButton) exists
+  ✓ The Red Den tab (#location_den) exists
+
+── 3. Initial button state (candles = Dead)
+  ✓ "light candles" visible at start
+  ✓ "add oil" hidden at start
+
+── 4. Menu buttons
+  ✓ menu has ≥3 items — got ['lights off.', 'hyper.', 'ascii.', 'restart.', 'save.']
+  ✓ "lights off." present
+  ✓ "restart." present
+  ✓ "save." present
+
+── 5. Startup notifications
+  ✓ at least 2 startup notifications — got ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  ✓ "candles are …" notification — ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  ✓ "room is …" notification — ['you are not sure when the door was last warm.', 'the candles are dead.', 'the room is cold.']
+  📷 02_notifications_visible.png
+
+── 6. State values via $SM
+  ✓ candles start at 0 (Dead) — got 0
+  ✓ atmosphere starts at 0 (Cold) — got 0
+  ✓ companion.level = -1 — got -1
+  ✓ features.location.den = true
+  ✓ stores is an object
+
+── 7. Core mechanic — light candles
+  ✓ candles > 0 after lightCandles() — value = 3
+  ✓ wine decreased by 3 — wine = 7
+  ✓ "add oil" now visible
+  ✓ "light candles" now hidden
+  📷 03_candles_lit.png
+
+── 8. add oil (stoke candles)
+  ✓ stokeCandles() increments or caps candles — 3 → 4
+  ✓ wine consumed by stoke — wine = 6
+
+── 9. Event system
+  ✓ EventPool has ≥1 event — 25 events
+  ✓ every discovered event enters the runtime pool — pool=25, registered=25
+  ✓ Events.Global non-empty
+  ✓ Events.Den non-empty
+  ✓ Events.Parlour non-empty
+  ✓ registered events pass startup validation
+  ✓ Den, Parlour, and District lifecycle contracts are loaded with World — ['den', 'district', 'parlour', 'world']
+  ✓ eventStack is an array
+  ✓ event panel appears
+  ✓ event title renders correctly — got 'Test Event'
+  📷 04_event_panel.png
+  ✓ event panel closes after button click
+
+── 10. Persistence — save & export
+  ✓ localStorage.redDenState written
+  ✓ saved state has game key
+  ✓ saved state has stores key
+  ✓ saved state has current schema version — 3
+  ✓ export64() returns non-empty string — length = 608
+  ✓ export64() is clean base64
+  📷 05_final_state.png
+
+── 11. Notification spam guard (regression)
+  ✓ notification log doesn't grow unbounded on 20× spam click — before=6 → after=7 → final=7
+  ✓ hard-cap holds at ≤ 40 notifications — final=7
+  ✓ dedup keeps identical messages collapsed — before=6 → after=7 (expected ≤ before+1)
+
+── 12. Parlour gate, idempotent init, and scoped DOM
+  ✓ Parlour remains locked before its building exists
+  ✓ repeated Den.init keeps one panel and one tab — {'before': {'feature': None, 'panels': 0}, 'result': False, 'feature': None, 'denPanels': 1, 'denTabs': 1}
+  ✓ building Parlour unlocks it exactly once
+  ✓ repeated unlock/init keeps one Parlour panel, tab, and handler — {'first': True, 'second': True, 'feature': True, 'panels': 1, 'tabs': 1, 'stores': 1, 'emptyStates': 1, 'tabClickHandlers': 1, 'duplicateIds': []}
+  ✓ Den and Parlour share one storesContainer — 1
+  ✓ all live DOM ids are unique — []
+  ✓ one Parlour empty-state node exists
+  ✓ Parlour empty state is visible before its first guest
+  ✓ Parlour empty state disappears when a guest arrives
+
+── 13. Orientation retention and required viewports
+  ✓ orientation change retains location, scene, and input availability — before={'active': 'parlour', 'scene': 'start', 'inputAvailable': True}, after={'active': 'parlour', 'scene': 'start', 'inputAvailable': True}
+  📷 viewport_360x640.png
+  📷 viewport_768x1024.png
+  📷 viewport_1366x768.png
+  ✓ 360x640 keeps required controls reachable without horizontal overflow — {'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'overlaps': ['stay'], 'backgroundSize': 'contain', 'active': 'parlour', 'scene': 'start'}
+  ✓ 768x1024 has no horizontally clipped interactive controls — {'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'overlaps': [], 'backgroundSize': 'contain', 'active': 'parlour', 'scene': 'start'}
+  ✓ 1366x768 scene image does not overlap interactive controls — []
+  ✓ scene images preserve their proportions with contain sizing — {'360x640': 'contain', '768x1024': 'contain', '1366x768': 'contain'}
+  ✓ all viewport changes retain active Parlour event state
+
+── 14. Complete G0 journey runtime health
+  ✓ no console or runtime errors across the complete G0 journey — 0 error(s): 
+
+── 15. District unlock, one-shot lifecycle, and navigation
+  ✓ Parlour building gate unlocks District one-shot
+  ✓ repeated unlock/init keeps one District panel, tab, handler, and timer — {'gateButtonExists': True, 'gate': 1, 'feature': True, 'firstUnlock': True, 'secondUnlock': True, 'repeatedInit': False, 'panels': 1, 'tabs': 1, 'tabClickHandlers': 1, 'productionTimers': 1, 'state': {'unlocked': True, 'population': 4, 'capacity': 4, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 0, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784754575485, 'runner': 1784754575485, 'confidante': 1784754575485, 'seamstress': 1784754575485}, 'lastCollectedAt': 1784754575485, 'defenses': 0, 'unlocks': {'production': True, 'trade': True}}, 'jobs': 4, 'items': 5, 'districtEvents': 5, 'validation': []}
+  ✓ District starts with visible population contract 4/4
+  ✓ District jobs, items, and five scoped events validate — []
+  ✓ Coordinator navigates to District by stable location id
+  ✓ District panel exposes population, assignments, rates, and buildings — {'ok': True, 'active': 'district', 'summary': 'population 4/4 · unassigned 4 · defense 0', 'jobRows': 4, 'buildingRows': 4}
+  ✓ adjacent keyboard navigation reaches Parlour and returns to District — {'left': 'parlour', 'right': 'district'}
+  ✓ header tabs route through the Coordinator without losing District
+
+── 16. District bounds, thresholds, production, defense, and losses
+  ✓ assignment bounds reject over-allocation without changing population — {'assignHost': True, 'rejectedReason': 'population-insufficient', 'rejectedPopulation': 4, 'rejectedAssigned': 4, 'producedWine': 8, 'wineDelta': 8, 'firstTenement': True, 'atDefenseThreshold': {'unlocked': True, 'population': 8, 'capacity': 8, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 1, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784754576012, 'runner': 1784754596009, 'confidante': 1784754596009, 'seamstress': 1784754596009}, 'lastCollectedAt': 1784754596009, 'defenses': 0, 'unlocks': {'production': True, 'trade': True, 'defense': True}}, 'watchPost': True, 'beforeLossPopulation': 8, 'loss': {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}, 'secondTenement': True, 'roadOffice': True, 'finalState': {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}, 'lastCollectedAt': 1784754596009, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}, 'eligibleDistrictEvents': ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger'], 'activeScopedEvents': ['global', 'global', 'district', 'district', 'district', 'district', 'district'], 'summary': 'population 12/12 · unassigned 5 · defense 2', 'capabilities': '✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]'}
+  ✓ four hosts produce eight wine over two documented intervals — {'assignHost': True, 'rejectedReason': 'population-insufficient', 'rejectedPopulation': 4, 'rejectedAssigned': 4, 'producedWine': 8, 'wineDelta': 8, 'firstTenement': True, 'atDefenseThreshold': {'unlocked': True, 'population': 8, 'capacity': 8, 'assignments': {'host': 0, 'runner': 0, 'confidante': 0, 'seamstress': 0}, 'buildings': {'tenement': 1, 'workroom': 0, 'watch-post': 0, 'road-office': 0}, 'productionTimestamps': {'host': 1784754576012, 'runner': 1784754596009, 'confidante': 1784754596009, 'seamstress': 1784754596009}, 'lastCollectedAt': 1784754596009, 'defenses': 0, 'unlocks': {'production': True, 'trade': True, 'defense': True}}, 'watchPost': True, 'beforeLossPopulation': 8, 'loss': {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}, 'secondTenement': True, 'roadOffice': True, 'finalState': {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}, 'lastCollectedAt': 1784754596009, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}, 'eligibleDistrictEvents': ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger'], 'activeScopedEvents': ['global', 'global', 'district', 'district', 'district', 'district', 'district'], 'summary': 'population 12/12 · unassigned 5 · defense 2', 'capabilities': '✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]'}
+  ✓ first tenement raises capacity and population eight unlocks defense
+  ✓ watch-post defense mitigates loss and removes assignments deterministically — {'requested': 3, 'mitigated': 2, 'lost': 1, 'removedAssignments': {'seamstress': 1}}
+  ✓ population twelve unlocks expedition and road preparation — {'unlocked': True, 'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'productionTimestamps': {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}, 'lastCollectedAt': 1784754596009, 'defenses': 2, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}}
+  ✓ all five District narrative beats are eligible at the preparation threshold — ['district-corners-kept', 'district-first-shift', 'district-lamp-market', 'district-night-count', 'district-road-ledger']
+  ✓ runtime scope filter excludes Den and Parlour events while in District — ['global', 'global', 'district', 'district', 'district', 'district', 'district']
+  ✓ District UI renders final assigned/unassigned/capability values — population 12/12 · unassigned 5 · defense 2 | ✓ production [0]  ✓ trade [4]  ✓ defense [8]  ✓ expedition [12]
+
+── 17. District persistence and reload idempotence
+  ✓ reload restores District gate, feature, population, assignments, buildings, and unlocks
+  ✓ reload preserves production timestamps — {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}
+  ✓ reload keeps one panel, tab, scheduler key, and no duplicate DOM ids — {'active': 'den', 'feature': True, 'gate': 1, 'panels': 1, 'tabs': 1, 'districtTimers': 1, 'duplicateIds': [], 'denPanels': 1, 'parlourPanels': 1, 'state': {'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}, 'productionTimestamps': {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}}, 'validation': []}
+  ✓ Den and Parlour remain initialized once after District reload — {'active': 'den', 'feature': True, 'gate': 1, 'panels': 1, 'tabs': 1, 'districtTimers': 1, 'duplicateIds': [], 'denPanels': 1, 'parlourPanels': 1, 'state': {'population': 12, 'capacity': 12, 'assignments': {'host': 2, 'runner': 2, 'confidante': 2, 'seamstress': 1}, 'buildings': {'tenement': 2, 'workroom': 0, 'watch-post': 1, 'road-office': 1}, 'unlocks': {'production': True, 'trade': True, 'defense': True, 'expedition': True}, 'productionTimestamps': {'host': 1784754576024, 'runner': 1784754576024, 'confidante': 1784754576025, 'seamstress': 1784754576026}}, 'validation': []}
+  ✓ District remains navigable after reload
+
+── 18. District responsive viewports
+  📷 district_360x640.png
+  📷 district_768x1024.png
+  📷 district_1366x768.png
+  ✓ 360x640 keeps all District controls reachable without horizontal overflow — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+  ✓ 768x1024 keeps District controls unclipped — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+  ✓ 1366x768 keeps District controls unclipped and active — {'active': 'district', 'horizontalOverflow': False, 'clipped': [], 'unreachable': [], 'summary': 'population 12/12 · unassigned 5 · defense 2'}
+
+── 19. Complete District journey runtime health
+  ✓ no console or runtime errors across unlock, production, loss, reload, and viewports — 0 error(s): 
+
+── 20. World loadout controls and atomic embarkation
+  ✓ World unlock initializes one panel and tab with six registered landmarks — {'g1': {'ok': True, 'locked': False}, 'firstInit': False, 'secondInit': False, 'travel': True, 'before': '{"wine":200,"coin":50,"charm":50,"cloth":50,"perfume":1}', 'after': '{"wine":200,"coin":50,"charm":50,"cloth":50,"perfume":1}', 'invalid': {'valid': False, 'inventory': {'wine': 999, 'cloth': 0, 'coin': 0, 'charm': 0}, 'equipment': [], 'capacity': 40, 'weight': 999, 'excessWeight': 959, 'missingResources': {'wine': 799}, 'invalidQuantities': [], 'unknownItems': [], 'reasons': ['missing-resources', 'capacity-exceeded']}, 'panels': 1, 'tabs': 1, 'landmarks': 6}
+  ✓ invalid loadout reports missing resources and excess weight without mutating stores — {'valid': False, 'inventory': {'wine': 999, 'cloth': 0, 'coin': 0, 'charm': 0}, 'equipment': [], 'capacity': 40, 'weight': 999, 'excessWeight': 959, 'missingResources': {'wine': 799}, 'invalidQuantities': [], 'unknownItems': [], 'reasons': ['missing-resources', 'capacity-exceeded']}
+  ✓ loadout controls expose exact weight and ready state — 24.5/40 weight · ready
+  ✓ embark transfers selected supplies and equipment and generates the 41x41 map — {'status': 'active', 'inventory': {'wine': 20, 'cloth': 2, 'coin': 2, 'charm': 2}, 'equipment': ['perfume'], 'capacity': 40, 'currentWeight': 24.5, 'health': 10, 'maxHealth': 10, 'safeReturnPoint': {'x': 20, 'y': 20}, 'startedAt': 1784754578794, 'returnReason': None, 'defeat': None}
+
+── 21. World movement, visibility, reload, landmark, and safe return
+  ✓ accepted movement consumes exactly one wine and preserves bounded visibility — {'ok': True, 'beforeWine': 20, 'afterWine': 19, 'beforeRevealed': 13, 'afterRevealed': 18, 'position': {'x': 21, 'y': 20}}
+  ✓ reload rehydrates position, revealed cells, inventory, seed, and terrain exactly once — {'position': {'x': 21, 'y': 20}, 'revealed': ['18,20', '19,19', '19,20', '19,21', '20,18', '20,19', '20,20', '20,21', '20,22', '21,18', '21,19', '21,20', '21,21', '21,22', '22,19', '22,20', '22,21', '23,20'], 'inventory': {'wine': 19, 'cloth': 2, 'coin': 2, 'charm': 2}, 'seed': 'red-den-ef54209c-090f-40fc-b3a9-233f1a551396', 'rows': ['#.........................##!...!!.#...!.', '...#.#...#.##..#.#............#..!.!.....', '#..#...#.#........#.#..#........##....!.#', '..#!#....#!.!...!..#..#.#..!.........#...', '!!........!............!....!......#.....', '..#......!...#.......!.#...!...#..!.#....', '.#.#.!...!........#.!...!.....#......#..!', '....!....#.....#.......!..#.#..!..#.#....', '..........#.#...##.........#.............', '.........#.....#.!...#...!.#.....!..#..!#', '........#....#......#.....#...!.#........', '..#.......!....!#......!...!#...#......##', '..........#..!..........#..#..!....#.....', '!#...##..#....##..#!............#!......#', '!!..!#.....#.....#...#!...!...!..#...#...', '..#..####.#.#..............#........!.#..', '..#..#.#.#.#....#...!...#!.#..........#..', '...#...!.#...#...............#....#!#!##!', '..........!..##.#.......!#..............#', '###.#..!.#....!.!#..!....................', '.....#......###.#..........!..!....#.#.#.', '..................................!......', '......!##.......!.....!....#.....!..#.#..', '...!.#.......#...!....#..#!!.##.....##..#', '...#.#.....#!.##!!##......#...#.#!.......', '......#..!#..!..#....!#.........#.......!', '....!!.......#......!#..##....!.!.!!.....', '.......!........#!#...##.......#.##....#.', '..#.!....!...###....#.#!.....!#........!.', '!..#.......#!..!!..##..##........!....#.#', '.#..#!.........!!.....##..#....#..!.!#...', '...!!..........#....!...#.#...!.#.....!..', '#..#....#!...!!....##.#..#....#.........!', '...!..........##!.#...!.#!#!....###..!.#.', '...!..#.........#.....#............#.#...', '.....#...#................#.......!......', '#.#..........#!....!!.............##..!..', '.###.!..!.......#..!!!.#......#..#.....#.', '###..!............#........#.#...........', '.#.#........!.....................!......', '......#.#......#....!.!............#.#...'], 'panels': 1, 'tabs': 1, 'active': 'active'}
+  ✓ safe refuge persists return point and cleared revisits never replay — {'activated': 'safe-return-activated', 'safe': {'x': 23, 'y': 20}, 'revisit': 'cleared', 'loot': True, 'returned': True, 'transferred': {'wine': 17, 'cloth': 4, 'coin': 2, 'charm': 2, 'perfume': 1}, 'active': 'district', 'status': 'returned', 'wineAfter': 197, 'beforeReturnWine': 180}
+  ✓ safe return transfers surviving inventory and loot then returns to District — {'activated': 'safe-return-activated', 'safe': {'x': 23, 'y': 20}, 'revisit': 'cleared', 'loot': True, 'returned': True, 'transferred': {'wine': 17, 'cloth': 4, 'coin': 2, 'charm': 2, 'perfume': 1}, 'active': 'district', 'status': 'returned', 'wineAfter': 197, 'beforeReturnWine': 180}
+
+── 22. Expedition defeat and rejection without effect
+  ✓ rejected boundary movement consumes nothing and mutates no World state — {'embarked': True, 'storesAfterEmbark': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'storesAfterDefeat': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'rejected': 'world-boundary', 'rejectedSame': True, 'defeated': True, 'successfulReturn': False, 'status': 'defeated', 'active': 'district'}
+  ✓ defeat loses expedition cargo, skips successful return, and restores District safe location — {'embarked': True, 'storesAfterEmbark': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'storesAfterDefeat': '{"wine":189,"coin":50,"charm":50,"cloth":51,"perfume":1}', 'rejected': 'world-boundary', 'rejectedSame': True, 'defeated': True, 'successfulReturn': False, 'status': 'defeated', 'active': 'district'}
+
+── 23. World responsive viewports and save size
+  📷 world_360x640.png
+  📷 world_768x1024.png
+  📷 world_1366x768.png
+  ✓ 360x640 keeps World controls reachable without horizontal overflow — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ 768x1024 keeps World controls unclipped — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ 1366x768 keeps World map and controls active and unclipped — {'active': 'world', 'overflow': False, 'clipped': [], 'unreachable': []}
+  ✓ persisted World and expedition save remains below the 1 MiB import limit — 5159 bytes
+
+── 24. Complete World journey runtime health
+  ✓ no console or runtime errors across embark, movement, reload, landmark, return, defeat, and viewports — 0 error(s): 
+
+────────────────────────────────────────────────────
+  Results: 109 passed, 0 failed
+────────────────────────────────────────────────────
+
+  Screenshots saved to: d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\test\screenshots
+
+[stderr]
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:28] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:33] "GET /img/woman_7_the_hostess.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:36] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:39] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+
+
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe test/verify_g2_browser.py --report d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\gate-evidence\.g2-runs\97161b33b9705f35f35d67a22b5a32c0\browser-report.json --screenshots d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\gate-evidence\.g2-runs\97161b33b9705f35f35d67a22b5a32c0\screenshots
+[exitCode=0]
+[PASS] fixture migration: current-v1 migrates through the runtime to schema 3 — {"expedition": {}, "migrationHistory": ["1-to-2", "2-to-3"], "parlour": true, "schemaVersion": 3, "stored": {"character": {"perks": {"silver tongue": true}}, "combat": {}, "config": {"asciiMode": true}, "cooldown": {}, "district": {}, "encounter": {}, "expedition": {}, "features": {"location": {"den": true, "parlour": true}}, "game": {"atmosphere": {"text": "cold", "value": 0}, "buildings": {"parlour": 1}, "candles": {"text": "warm", "value": 3}, "parlour": {"atmosphere": {"text": "cold", "value": 0}, "candles": {"text": "dead", "value": 0}, "companion": {"level": 2}}, "splashSeen": true}, "income": {}, "meta": {"gameVersion": "1.0", "migrationHistory": ["1-to-2", "2-to-3"], "savedAt": 0, "schemaVersion": 3}, "setpieces": {}, "stores": {"charm": 12, "cloth": 5, "coin": 9, "wine": 44}, "timers": {"events": {"nextEventAt": 1784754762420}}, "world": {}}, "wine": 44, "world": {}}
+[PASS] fixture migration: current-v1 preserves progression and adds World defaults — {"expedition": {}, "migrationHistory": ["1-to-2", "2-to-3"], "parlour": true, "schemaVersion": 3, "stored": {"character": {"perks": {"silver tongue": true}}, "combat": {}, "config": {"asciiMode": true}, "cooldown": {}, "district": {}, "encounter": {}, "expedition": {}, "features": {"location": {"den": true, "parlour": true}}, "game": {"atmosphere": {"text": "cold", "value": 0}, "buildings": {"parlour": 1}, "candles": {"text": "warm", "value": 3}, "parlour": {"atmosphere": {"text": "cold", "value": 0}, "candles": {"text": "dead", "value": 0}, "companion": {"level": 2}}, "splashSeen": true}, "income": {}, "meta": {"gameVersion": "1.0", "migrationHistory": ["1-to-2", "2-to-3"], "savedAt": 0, "schemaVersion": 3}, "setpieces": {}, "stores": {"charm": 12, "cloth": 5, "coin": 9, "wine": 44}, "timers": {"events": {"nextEventAt": 1784754762420}}, "world": {}}, "wine": 44, "world": {}}
+[PASS] fixture migration: current-v1 migration is committed to localStorage — {"gameVersion": "1.0", "migrationHistory": ["1-to-2", "2-to-3"], "savedAt": 0, "schemaVersion": 3}
+[PASS] runtime health: current-v1 migration has zero console errors — []
+[PASS] runtime health: current-v1 migration has zero page errors — []
+[PASS] runtime health: current-v1 migration has zero failed requests — []
+[PASS] runtime health: current-v1 migration has zero HTTP errors — []
+[PASS] runtime health: current-v1 migration has zero external requests — []
+[PASS] fixture migration: legacy-v0 migrates contiguously to schema 3 — {"charm": 12, "currentExists": true, "legacyRemoved": true, "migrationHistory": ["0-to-1", "1-to-2", "2-to-3"], "parlour": true, "schemaVersion": 3, "wine": 44}
+[PASS] fixture migration: legacy-v0 preserves progression and commits before source removal — {"charm": 12, "currentExists": true, "legacyRemoved": true, "migrationHistory": ["0-to-1", "1-to-2", "2-to-3"], "parlour": true, "schemaVersion": 3, "wine": 44}
+[PASS] runtime health: legacy-v0 migration has zero console errors — []
+[PASS] runtime health: legacy-v0 migration has zero page errors — []
+[PASS] runtime health: legacy-v0 migration has zero failed requests — []
+[PASS] runtime health: legacy-v0 migration has zero HTTP errors — []
+[PASS] runtime health: legacy-v0 migration has zero external requests — []
+[PASS] fixture recovery: malformed World source is preserved byte-for-byte — {"afterSame": true, "backupExact": true, "beforeSame": true, "recovery": ["import", "reset", "compatible-backup"], "saveRejected": true, "writeBlocked": true}
+[PASS] fixture recovery: malformed World blocks writes with documented recovery choices — {"afterSame": true, "backupExact": true, "beforeSame": true, "recovery": ["import", "reset", "compatible-backup"], "saveRejected": true, "writeBlocked": true}
+[PASS] fixture recovery: compatible backup exports the exact preserved source — {"afterSame": true, "backupExact": true, "beforeSame": true, "recovery": ["import", "reset", "compatible-backup"], "saveRejected": true, "writeBlocked": true}
+[PASS] runtime health: malformed-world recovery has zero console errors — []
+[PASS] runtime health: malformed-world recovery has zero page errors — []
+[PASS] runtime health: malformed-world recovery has zero failed requests — []
+[PASS] runtime health: malformed-world recovery has zero HTTP errors — []
+[PASS] runtime health: malformed-world recovery has zero external requests — []
+[PASS] deterministic setup: packaged G1 evidence opens the coordinator World lock — {"active": "world", "bootstrapValid": true, "districtInitialized": true, "encountersLoaded": true, "fallback": false, "generated": true, "generatedOk": true, "generatorRuleVersion": 1, "generatorVersion": 1, "initialized": false, "requestedSeed": "g2-browser-audit-v1", "runtimePath": {"baseUri": "http://127.0.0.1:53614/index.html", "documentUrl": "http://127.0.0.1:53614/index.html", "pathname": "/index.html", "scriptPaths": ["/script/startup_audit.js", "/script/g1_bootstrap.js", "/vendor/jquery.min.js", "/vendor/jquery.color-2.1.2.min.js", "/script/scheduler.js", "/script/state_gateway.js", "/script/Button.js", "/script/engine.js", "/script/state_manager.js", "/script/header.js", "/script/notifications.js", "/script/content_registry.js", "/script/game_coordinator.js", "/script/district_economy.js", "/script/expedition_service.js", "/script/world_service.js", "/script/combat_service.js", "/script/events/encounters.js", "/script/events/setpieces.js", "/script/events.js", "/script/den.js", "/script/parlour.js", "/script/district.js", "/script/world.js", "/script/events/global.js", "/script/events/den.js", "/script/events/parlour.js", "/script/events/district.js"]}, "saveOk": true, "seed": "g2-browser-audit-v1", "travelOk": true, "worldErrors": [], "worldUnlocked": true}
+[PASS] deterministic setup: real generator accepts the exact registered seed without fallback — {"active": "world", "bootstrapValid": true, "districtInitialized": true, "encountersLoaded": true, "fallback": false, "generated": true, "generatedOk": true, "generatorRuleVersion": 1, "generatorVersion": 1, "initialized": false, "requestedSeed": "g2-browser-audit-v1", "runtimePath": {"baseUri": "http://127.0.0.1:53614/index.html", "documentUrl": "http://127.0.0.1:53614/index.html", "pathname": "/index.html", "scriptPaths": ["/script/startup_audit.js", "/script/g1_bootstrap.js", "/vendor/jquery.min.js", "/vendor/jquery.color-2.1.2.min.js", "/script/scheduler.js", "/script/state_gateway.js", "/script/Button.js", "/script/engine.js", "/script/state_manager.js", "/script/header.js", "/script/notifications.js", "/script/content_registry.js", "/script/game_coordinator.js", "/script/district_economy.js", "/script/expedition_service.js", "/script/world_service.js", "/script/combat_service.js", "/script/events/encounters.js", "/script/events/setpieces.js", "/script/events.js", "/script/den.js", "/script/parlour.js", "/script/district.js", "/script/world.js", "/script/events/global.js", "/script/events/den.js", "/script/events/parlour.js", "/script/events/district.js"]}, "saveOk": true, "seed": "g2-browser-audit-v1", "travelOk": true, "worldErrors": [], "worldUnlocked": true}
+[PASS] runtime provenance: browser executed the served standalone index runtime — {"baseUri": "http://127.0.0.1:53614/index.html", "documentUrl": "http://127.0.0.1:53614/index.html", "pathname": "/index.html", "scriptPaths": ["/script/startup_audit.js", "/script/g1_bootstrap.js", "/vendor/jquery.min.js", "/vendor/jquery.color-2.1.2.min.js", "/script/scheduler.js", "/script/state_gateway.js", "/script/Button.js", "/script/engine.js", "/script/state_manager.js", "/script/header.js", "/script/notifications.js", "/script/content_registry.js", "/script/game_coordinator.js", "/script/district_economy.js", "/script/expedition_service.js", "/script/world_service.js", "/script/combat_service.js", "/script/events/encounters.js", "/script/events/setpieces.js", "/script/events.js", "/script/den.js", "/script/parlour.js", "/script/district.js", "/script/world.js", "/script/events/global.js", "/script/events/den.js", "/script/events/parlour.js", "/script/events/district.js"]}
+[PASS] scope: Task 9 Encounter services load without changing the G2 World scope — {"active": "world", "bootstrapValid": true, "districtInitialized": true, "encountersLoaded": true, "fallback": false, "generated": true, "generatedOk": true, "generatorRuleVersion": 1, "generatorVersion": 1, "initialized": false, "requestedSeed": "g2-browser-audit-v1", "runtimePath": {"baseUri": "http://127.0.0.1:53614/index.html", "documentUrl": "http://127.0.0.1:53614/index.html", "pathname": "/index.html", "scriptPaths": ["/script/startup_audit.js", "/script/g1_bootstrap.js", "/vendor/jquery.min.js", "/vendor/jquery.color-2.1.2.min.js", "/script/scheduler.js", "/script/state_gateway.js", "/script/Button.js", "/script/engine.js", "/script/state_manager.js", "/script/header.js", "/script/notifications.js", "/script/content_registry.js", "/script/game_coordinator.js", "/script/district_economy.js", "/script/expedition_service.js", "/script/world_service.js", "/script/combat_service.js", "/script/events/encounters.js", "/script/events/setpieces.js", "/script/events.js", "/script/den.js", "/script/parlour.js", "/script/district.js", "/script/world.js", "/script/events/global.js", "/script/events/den.js", "/script/events/parlour.js", "/script/events/district.js"]}, "saveOk": true, "seed": "g2-browser-audit-v1", "travelOk": true, "worldErrors": [], "worldUnlocked": true}
+[PASS] deterministic setup: World initializes and is reached through the coordinator — {"active": "world", "bootstrapValid": true, "districtInitialized": true, "encountersLoaded": true, "fallback": false, "generated": true, "generatedOk": true, "generatorRuleVersion": 1, "generatorVersion": 1, "initialized": false, "requestedSeed": "g2-browser-audit-v1", "runtimePath": {"baseUri": "http://127.0.0.1:53614/index.html", "documentUrl": "http://127.0.0.1:53614/index.html", "pathname": "/index.html", "scriptPaths": ["/script/startup_audit.js", "/script/g1_bootstrap.js", "/vendor/jquery.min.js", "/vendor/jquery.color-2.1.2.min.js", "/script/scheduler.js", "/script/state_gateway.js", "/script/Button.js", "/script/engine.js", "/script/state_manager.js", "/script/header.js", "/script/notifications.js", "/script/content_registry.js", "/script/game_coordinator.js", "/script/district_economy.js", "/script/expedition_service.js", "/script/world_service.js", "/script/combat_service.js", "/script/events/encounters.js", "/script/events/setpieces.js", "/script/events.js", "/script/den.js", "/script/parlour.js", "/script/district.js", "/script/world.js", "/script/events/global.js", "/script/events/den.js", "/script/events/parlour.js", "/script/events/district.js"]}, "saveOk": true, "seed": "g2-browser-audit-v1", "travelOk": true, "worldErrors": [], "worldUnlocked": true}
+[PASS] atomic embark: public embark conserves every selected store item atomically — {"action": "DOM #worldEmbark click", "expedition": {"capacity": 40, "currentWeight": 34.5, "defeat": null, "equipment": ["perfume"], "health": 10, "inventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 30}, "maxHealth": 10, "returnReason": null, "safeReturnPoint": {"x": 20, "y": 20}, "startedAt": 1784754585892, "status": "active"}, "position": {"x": 20, "y": 20}, "seed": "g2-browser-audit-v1", "stateErrors": [], "storesAfter": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "storesBefore": {"charm": 50, "cloth": 50, "coin": 50, "perfume": 3, "wine": 100}, "unrelatedExact": true}
+[PASS] atomic embark: public embark receives the exact DOM loadout and deterministic World — {"action": "DOM #worldEmbark click", "expedition": {"capacity": 40, "currentWeight": 34.5, "defeat": null, "equipment": ["perfume"], "health": 10, "inventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 30}, "maxHealth": 10, "returnReason": null, "safeReturnPoint": {"x": 20, "y": 20}, "startedAt": 1784754585892, "status": "active"}, "position": {"x": 20, "y": 20}, "seed": "g2-browser-audit-v1", "stateErrors": [], "storesAfter": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "storesBefore": {"charm": 50, "cloth": 50, "coin": 50, "perfume": 3, "wine": 100}, "unrelatedExact": true}
+[PASS] movement: public movement advances exactly one orthogonal passable cell — {"action": "DOM #world_move_east click", "afterInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 29}, "afterPosition": {"x": 21, "y": 20}, "beforeInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 30}, "beforePosition": {"x": 20, "y": 20}, "direction": "east", "expectedAllRevealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "expectedVisible": ["21,18", "20,19", "21,19", "22,19", "19,20", "20,20", "21,20", "22,20", "23,20", "20,21", "21,21", "22,21", "21,22"], "revealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "stateErrors": []}
+[PASS] movement: public movement consumes exactly one wine and nothing else — {"action": "DOM #world_move_east click", "afterInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 29}, "afterPosition": {"x": 21, "y": 20}, "beforeInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 30}, "beforePosition": {"x": 20, "y": 20}, "direction": "east", "expectedAllRevealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "expectedVisible": ["21,18", "20,19", "21,19", "22,19", "19,20", "20,20", "21,20", "22,20", "23,20", "20,21", "21,21", "22,21", "21,22"], "revealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "stateErrors": []}
+[PASS] visibility: movement reveals exactly the prior cells plus the Manhattan radius-2 neighborhood — {"action": "DOM #world_move_east click", "afterInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 29}, "afterPosition": {"x": 21, "y": 20}, "beforeInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 30}, "beforePosition": {"x": 20, "y": 20}, "direction": "east", "expectedAllRevealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "expectedVisible": ["21,18", "20,19", "21,19", "22,19", "19,20", "20,20", "21,20", "22,20", "23,20", "20,21", "21,21", "22,21", "21,22"], "revealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,19", "22,20", "22,21", "23,20"], "stateErrors": []}
+[PASS] landmark: #worldLandmark is vertically and horizontally reachable before action — {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "inline-block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 538, "height": 44, "left": 516, "right": 646, "top": 494, "width": 130}, "scrollIntoViewIfNeeded": true, "selector": "#worldLandmark", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}
+[PASS] landmark: public movement reaches and #worldLandmark clears the safe refuge — {"action": "DOM #worldLandmark click", "cleared": ["lantern-house"], "landmarkStatus": "cleared", "position": {"x": 23, "y": 20}, "route": {"directions": ["east", "east", "east"], "landmarkId": "lantern-house", "passable": true, "route": [{"x": 20, "y": 20}, {"x": 21, "y": 20}, {"x": 22, "y": 20}, {"x": 23, "y": 20}], "target": {"x": 23, "y": 20}}, "safeReturnPoint": {"x": 23, "y": 20}, "stateErrors": [], "visited": ["lantern-house"]}
+[PASS] landmark: cleared refuge is visited and becomes the safe return point — {"action": "DOM #worldLandmark click", "cleared": ["lantern-house"], "landmarkStatus": "cleared", "position": {"x": 23, "y": 20}, "route": {"directions": ["east", "east", "east"], "landmarkId": "lantern-house", "passable": true, "route": [{"x": 20, "y": 20}, {"x": 21, "y": 20}, {"x": 22, "y": 20}, {"x": 23, "y": 20}], "target": {"x": 23, "y": 20}}, "safeReturnPoint": {"x": 23, "y": 20}, "stateErrors": [], "visited": ["lantern-house"]}
+[PASS] real reload: reload exactly restores expedition and persistent World state — {"active": "world", "expedition": {"capacity": 40, "currentWeight": 31.5, "defeat": null, "equipment": ["perfume"], "health": 10, "inventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 27}, "maxHealth": 10, "returnReason": null, "safeReturnPoint": {"x": 23, "y": 20}, "startedAt": 1784754585892, "status": "active"}, "panels": 1, "saveRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}", "stateErrors": [], "stateRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}", "stores": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "tabs": 1, "world": {"clearedLandmarks": ["lantern-house"], "encounterCounter": 0, "generatedByFallback": false, "generatorVersion": 1, "height": 41, "home": {"x": 20, "y": 20}, "landmarks": {"abandoned-loom": {"completedAt": null, "coordinate": {"x": 26, "y": 21}, "id": "abandoned-loom", "oneShot": false, "requires": ["lantern-house"], "setpieceId": "abandoned-loom", "status": "available", "type": "resource"}, "lantern-house": {"completedAt": null, "coordinate": {"x": 23, "y": 20}, "id": "lantern-house", "oneShot": true, "requires": [], "setpieceId": "lantern-house", "status": "cleared", "type": "safe-refuge"}, "night-market": {"completedAt": null, "coordinate": {"x": 32, "y": 21}, "id": "night-market", "oneShot": true, "requires": ["old-checkpoint"], "setpieceId": "night-market", "status": "available", "type": "social"}, "old-checkpoint": {"completedAt": null, "coordinate": {"x": 29, "y": 20}, "id": "old-checkpoint", "oneShot": true, "requires": ["abandoned-loom"], "setpieceId": "old-checkpoint", "status": "available", "type": "hostile"}, "quiet-hospital": {"completedAt": null, "coordinate": {"x": 35, "y": 19}, "id": "quiet-hospital", "oneShot": true, "requires": ["night-market"], "setpieceId": "quiet-hospital", "status": "available", "type": "lore"}, "red-gate": {"completedAt": null, "coordinate": {"x": 38, "y": 20}, "id": "red-gate", "oneShot": true, "requires": ["quiet-hospital"], "setpieceId": "red-gate", "status": "available", "type": "final-gate"}}, "position": {"x": 23, "y": 20}, "revealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,18", "22,19", "22,20", "22,21", "22,22", "23,18", "23,19", "23,20", "23,21", "23,22", "24,19", "24,20", "24,21", "25,20"], "rows": ["...!..#........!.!...!.....#!#........!.#", "....#.....#...#..#.#...##..#.........##..", "#!!.#....!.#.!.....#.....#.!.....#...#!..", "...#.....!!.!....!......!...#..#.........", "..#....!....#!....#!#!#....#.!....#......", ".....!.....#.!....!.#..#...#.......###!..", ".#.!...#..#.........#................##..", "...!#.........#..!#.......#.#..........##", "...##....##..!#!#.........#....!...!#....", ".......#..#!..!...............#.#.......!", "...........#.!.#....#.!..!..#.#.!..#.....", "......!...#.#..#..#.#.#.!...#.!......#...", ".!...!......!...!#..!..#...!..!!....!#...", "..!.......!.#.!!......!!#......#.##......", "........!....#..#.....!.........#........", "#..!..!.......#.#.!.!..#......!!...!..#..", "..#....#....#!.!..#....##....!#.......!.#", "!##.....#..#.#!.........###.#............", ".!..#.#........##..!..#..!........#....#.", "..#..!!.......!.#.#!..#.....#!.#.........", "...........#......#.................#....", "#.!#.#....!......##.....#.....#.....#.#..", "..#..#.............!!!#.....#..#!!..#....", ".#..#...#......!..............#..#..#....", "...#..#........#.##..##....!...........#.", "....!..##....!............#...!!.#.......", ".##......#..#.......#.#.............#....", "...#..#....#........!...!...#!....!.!##!.", ".......##...#........#.#!!!.......#......", "..!.......##...#...#.#.#..#!####........!", "....#!......#..#..!.....#.!....#.#...#..#", "......#..#....#.#..#...#.#...#.!..!!.!###", "...#.#..#............#...#..#......##.!..", ".#.##...#............#....!...#........##", "....#......##.#..#....!......#.#...#.....", "..!..!....#...!.####!.#...............#..", "!.!.......##...#..#......!..!.!........#.", ".#!...!.#..##......#.#.....!..#.........!", "..#.!..!##..#..#.#....!......#.!....#...#", "##.#..#.!.......#......................!.", "..#..##.....#..!...!.#....#.....#...!..#."], "seed": "g2-browser-audit-v1", "setpieces": {"active": null, "completed": {"lantern-house": true}, "completedAt": {"lantern-house": 1784754586126}, "completions": {"lantern-house": {"count": 1, "lastCompletedAt": 1784754586126}}, "cooldowns": {}, "flags": {"lantern-house-found": true}, "safeReturnPoint": "lantern-house", "unlocks": {"abandoned-loom": true}}, "visitedLandmarks": ["lantern-house"], "width": 41}}
+[PASS] real reload: reload initializes exactly one World panel and tab — {"active": "world", "expedition": {"capacity": 40, "currentWeight": 31.5, "defeat": null, "equipment": ["perfume"], "health": 10, "inventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 27}, "maxHealth": 10, "returnReason": null, "safeReturnPoint": {"x": 23, "y": 20}, "startedAt": 1784754585892, "status": "active"}, "panels": 1, "saveRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}", "stateErrors": [], "stateRaw": "{\"meta\":{\"schemaVersion\":3,\"gameVersion\":\"1.0\",\"savedAt\":0,\"migrationHistory\":[]},\"features\":{\"location\":{\"den\":true,\"district\":true}},\"stores\":{\"wine\":70,\"cloth\":48,\"coin\":48,\"charm\":48,\"perfume\":2},\"character\":{},\"income\":{},\"timers\":{\"events\":{\"nextEventAt\":1784754824753}},\"game\":{\"companion\":{\"level\":-1},\"candles\":{\"value\":0,\"text\":\"dead\"},\"atmosphere\":{\"value\":0,\"text\":\"cold\"},\"splashSeen\":true,\"buildings\":{\"district gate\":1}},\"district\":{\"unlocked\":true,\"population\":12,\"capacity\":12,\"assignments\":{\"host\":0,\"runner\":0,\"confidante\":0,\"seamstress\":0},\"buildings\":{\"tenement\":0,\"workroom\":0,\"watch-post\":0,\"road-office\":1},\"productionTimestamps\":{\"host\":1784754586205,\"runner\":1784754586205,\"confidante\":1784754586205,\"seamstress\":1784754586205},\"lastCollectedAt\":1784754586205,\"defenses\":0,\"unlocks\":{\"expedition\":true,\"production\":true,\"trade\":true,\"defense\":true}},\"expedition\":{\"status\":\"active\",\"inventory\":{\"wine\":27,\"cloth\":2,\"coin\":2,\"charm\":2},\"equipment\":[\"perfume\"],\"capacity\":40,\"currentWeight\":31.5,\"health\":10,\"maxHealth\":10,\"safeReturnPoint\":{\"x\":23,\"y\":20},\"startedAt\":1784754585892,\"returnReason\":null,\"defeat\":null},\"world\":{\"seed\":\"g2-browser-audit-v1\",\"generatorVersion\":1,\"width\":41,\"height\":41,\"home\":{\"x\":20,\"y\":20},\"position\":{\"x\":23,\"y\":20},\"rows\":[\"...!..#........!.!...!.....#!#........!.#\",\"....#.....#...#..#.#...##..#.........##..\",\"#!!.#....!.#.!.....#.....#.!.....#...#!..\",\"...#.....!!.!....!......!...#..#.........\",\"..#....!....#!....#!#!#....#.!....#......\",\".....!.....#.!....!.#..#...#.......###!..\",\".#.!...#..#.........#................##..\",\"...!#.........#..!#.......#.#..........##\",\"...##....##..!#!#.........#....!...!#....\",\".......#..#!..!...............#.#.......!\",\"...........#.!.#....#.!..!..#.#.!..#.....\",\"......!...#.#..#..#.#.#.!...#.!......#...\",\".!...!......!...!#..!..#...!..!!....!#...\",\"..!.......!.#.!!......!!#......#.##......\",\"........!....#..#.....!.........#........\",\"#..!..!.......#.#.!.!..#......!!...!..#..\",\"..#....#....#!.!..#....##....!#.......!.#\",\"!##.....#..#.#!.........###.#............\",\".!..#.#........##..!..#..!........#....#.\",\"..#..!!.......!.#.#!..#.....#!.#.........\",\"...........#......#.................#....\",\"#.!#.#....!......##.....#.....#.....#.#..\",\"..#..#.............!!!#.....#..#!!..#....\",\".#..#...#......!..............#..#..#....\",\"...#..#........#.##..##....!...........#.\",\"....!..##....!............#...!!.#.......\",\".##......#..#.......#.#.............#....\",\"...#..#....#........!...!...#!....!.!##!.\",\".......##...#........#.#!!!.......#......\",\"..!.......##...#...#.#.#..#!####........!\",\"....#!......#..#..!.....#.!....#.#...#..#\",\"......#..#....#.#..#...#.#...#.!..!!.!###\",\"...#.#..#............#...#..#......##.!..\",\".#.##...#............#....!...#........##\",\"....#......##.#..#....!......#.#...#.....\",\"..!..!....#...!.####!.#...............#..\",\"!.!.......##...#..#......!..!.!........#.\",\".#!...!.#..##......#.#.....!..#.........!\",\"..#.!..!##..#..#.#....!......#.!....#...#\",\"##.#..#.!.......#......................!.\",\"..#..##.....#..!...!.#....#.....#...!..#.\"],\"revealed\":[\"18,20\",\"19,19\",\"19,20\",\"19,21\",\"20,18\",\"20,19\",\"20,20\",\"20,21\",\"20,22\",\"21,18\",\"21,19\",\"21,20\",\"21,21\",\"21,22\",\"22,18\",\"22,19\",\"22,20\",\"22,21\",\"22,22\",\"23,18\",\"23,19\",\"23,20\",\"23,21\",\"23,22\",\"24,19\",\"24,20\",\"24,21\",\"25,20\"],\"visitedLandmarks\":[\"lantern-house\"],\"clearedLandmarks\":[\"lantern-house\"],\"landmarks\":{\"lantern-house\":{\"id\":\"lantern-house\",\"coordinate\":{\"x\":23,\"y\":20},\"type\":\"safe-refuge\",\"setpieceId\":\"lantern-house\",\"requires\":[],\"status\":\"cleared\",\"completedAt\":null,\"oneShot\":true},\"abandoned-loom\":{\"id\":\"abandoned-loom\",\"coordinate\":{\"x\":26,\"y\":21},\"type\":\"resource\",\"setpieceId\":\"abandoned-loom\",\"requires\":[\"lantern-house\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":false},\"old-checkpoint\":{\"id\":\"old-checkpoint\",\"coordinate\":{\"x\":29,\"y\":20},\"type\":\"hostile\",\"setpieceId\":\"old-checkpoint\",\"requires\":[\"abandoned-loom\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"night-market\":{\"id\":\"night-market\",\"coordinate\":{\"x\":32,\"y\":21},\"type\":\"social\",\"setpieceId\":\"night-market\",\"requires\":[\"old-checkpoint\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"quiet-hospital\":{\"id\":\"quiet-hospital\",\"coordinate\":{\"x\":35,\"y\":19},\"type\":\"lore\",\"setpieceId\":\"quiet-hospital\",\"requires\":[\"night-market\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true},\"red-gate\":{\"id\":\"red-gate\",\"coordinate\":{\"x\":38,\"y\":20},\"type\":\"final-gate\",\"setpieceId\":\"red-gate\",\"requires\":[\"quiet-hospital\"],\"status\":\"available\",\"completedAt\":null,\"oneShot\":true}},\"encounterCounter\":0,\"generatedByFallback\":false,\"setpieces\":{\"completed\":{\"lantern-house\":true},\"completedAt\":{\"lantern-house\":1784754586126},\"completions\":{\"lantern-house\":{\"count\":1,\"lastCompletedAt\":1784754586126}},\"flags\":{\"lantern-house-found\":true},\"unlocks\":{\"abandoned-loom\":true},\"cooldowns\":{},\"safeReturnPoint\":\"lantern-house\",\"active\":null}},\"encounter\":{},\"combat\":{},\"setpieces\":{},\"config\":{},\"cooldown\":{}}", "stores": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "tabs": 1, "world": {"clearedLandmarks": ["lantern-house"], "encounterCounter": 0, "generatedByFallback": false, "generatorVersion": 1, "height": 41, "home": {"x": 20, "y": 20}, "landmarks": {"abandoned-loom": {"completedAt": null, "coordinate": {"x": 26, "y": 21}, "id": "abandoned-loom", "oneShot": false, "requires": ["lantern-house"], "setpieceId": "abandoned-loom", "status": "available", "type": "resource"}, "lantern-house": {"completedAt": null, "coordinate": {"x": 23, "y": 20}, "id": "lantern-house", "oneShot": true, "requires": [], "setpieceId": "lantern-house", "status": "cleared", "type": "safe-refuge"}, "night-market": {"completedAt": null, "coordinate": {"x": 32, "y": 21}, "id": "night-market", "oneShot": true, "requires": ["old-checkpoint"], "setpieceId": "night-market", "status": "available", "type": "social"}, "old-checkpoint": {"completedAt": null, "coordinate": {"x": 29, "y": 20}, "id": "old-checkpoint", "oneShot": true, "requires": ["abandoned-loom"], "setpieceId": "old-checkpoint", "status": "available", "type": "hostile"}, "quiet-hospital": {"completedAt": null, "coordinate": {"x": 35, "y": 19}, "id": "quiet-hospital", "oneShot": true, "requires": ["night-market"], "setpieceId": "quiet-hospital", "status": "available", "type": "lore"}, "red-gate": {"completedAt": null, "coordinate": {"x": 38, "y": 20}, "id": "red-gate", "oneShot": true, "requires": ["quiet-hospital"], "setpieceId": "red-gate", "status": "available", "type": "final-gate"}}, "position": {"x": 23, "y": 20}, "revealed": ["18,20", "19,19", "19,20", "19,21", "20,18", "20,19", "20,20", "20,21", "20,22", "21,18", "21,19", "21,20", "21,21", "21,22", "22,18", "22,19", "22,20", "22,21", "22,22", "23,18", "23,19", "23,20", "23,21", "23,22", "24,19", "24,20", "24,21", "25,20"], "rows": ["...!..#........!.!...!.....#!#........!.#", "....#.....#...#..#.#...##..#.........##..", "#!!.#....!.#.!.....#.....#.!.....#...#!..", "...#.....!!.!....!......!...#..#.........", "..#....!....#!....#!#!#....#.!....#......", ".....!.....#.!....!.#..#...#.......###!..", ".#.!...#..#.........#................##..", "...!#.........#..!#.......#.#..........##", "...##....##..!#!#.........#....!...!#....", ".......#..#!..!...............#.#.......!", "...........#.!.#....#.!..!..#.#.!..#.....", "......!...#.#..#..#.#.#.!...#.!......#...", ".!...!......!...!#..!..#...!..!!....!#...", "..!.......!.#.!!......!!#......#.##......", "........!....#..#.....!.........#........", "#..!..!.......#.#.!.!..#......!!...!..#..", "..#....#....#!.!..#....##....!#.......!.#", "!##.....#..#.#!.........###.#............", ".!..#.#........##..!..#..!........#....#.", "..#..!!.......!.#.#!..#.....#!.#.........", "...........#......#.................#....", "#.!#.#....!......##.....#.....#.....#.#..", "..#..#.............!!!#.....#..#!!..#....", ".#..#...#......!..............#..#..#....", "...#..#........#.##..##....!...........#.", "....!..##....!............#...!!.#.......", ".##......#..#.......#.#.............#....", "...#..#....#........!...!...#!....!.!##!.", ".......##...#........#.#!!!.......#......", "..!.......##...#...#.#.#..#!####........!", "....#!......#..#..!.....#.!....#.#...#..#", "......#..#....#.#..#...#.#...#.!..!!.!###", "...#.#..#............#...#..#......##.!..", ".#.##...#............#....!...#........##", "....#......##.#..#....!......#.#...#.....", "..!..!....#...!.####!.#...............#..", "!.!.......##...#..#......!..!.!........#.", ".#!...!.#..##......#.#.....!..#.........!", "..#.!..!##..#..#.#....!......#.!....#...#", "##.#..#.!.......#......................!.", "..#..##.....#..!...!.#....#.....#...!..#."], "seed": "g2-browser-audit-v1", "setpieces": {"active": null, "completed": {"lantern-house": true}, "completedAt": {"lantern-house": 1784754586126}, "completions": {"lantern-house": {"count": 1, "lastCompletedAt": 1784754586126}}, "cooldowns": {}, "flags": {"lantern-house-found": true}, "safeReturnPoint": "lantern-house", "unlocks": {"abandoned-loom": true}}, "visitedLandmarks": ["lantern-house"], "width": 41}}
+[PASS] landmark: cleared landmark DOM revisit reports no replay — {"action": "DOM #worldLandmark click after real reload", "clearedLandmarksAfter": ["lantern-house"], "clearedLandmarksBefore": ["lantern-house"], "clearedLandmarksUnchanged": true, "expeditionUnchanged": true, "notificationExpected": "only the cleared rooms remain. they do not ask twice.", "notificationsObserved": ["only the cleared rooms remain. they do not ask twice."], "replay": false, "stateErrors": [], "visitedLandmarksAfter": ["lantern-house"], "visitedLandmarksBefore": ["lantern-house"], "visitedLandmarksUnchanged": true}
+[PASS] recoverable route: seeded World has a passable orthogonal progression route — {"exists": true, "expectedLast": {"x": 38, "y": 20}, "first": {"x": 20, "y": 20}, "landmarkIndexes": [3, 7, 11, 15, 20, 24], "last": {"x": 38, "y": 20}, "length": 25, "orthogonal": true, "passable": true}
+[PASS] recoverable route: all prerequisite landmarks occur in progression order — {"exists": true, "expectedLast": {"x": 38, "y": 20}, "first": {"x": 20, "y": 20}, "landmarkIndexes": [3, 7, 11, 15, 20, 24], "last": {"x": 38, "y": 20}, "length": 25, "orthogonal": true, "passable": true}
+[PASS] safe return: #worldReturn is vertically and horizontally reachable before action — {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 503, "right": 623, "top": 50, "width": 120}, "scrollIntoViewIfNeeded": true, "selector": "#worldReturn", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}
+[PASS] safe return: public safe return transfers surviving carried items exactly once — {"action": "DOM #worldReturn click", "active": "district", "position": {"x": 23, "y": 20}, "safeBefore": {"x": 23, "y": 20}, "stateErrors": [], "status": "returned", "storesAfter": {"charm": 50, "cloth": 50, "coin": 50, "perfume": 3, "wine": 97}, "storesBefore": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "survivingEquipment": ["perfume"], "survivingInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 27}}
+[PASS] safe return: public safe return ends in District at the persisted safe location — {"action": "DOM #worldReturn click", "active": "district", "position": {"x": 23, "y": 20}, "safeBefore": {"x": 23, "y": 20}, "stateErrors": [], "status": "returned", "storesAfter": {"charm": 50, "cloth": 50, "coin": 50, "perfume": 3, "wine": 97}, "storesBefore": {"charm": 48, "cloth": 48, "coin": 48, "perfume": 2, "wine": 70}, "survivingEquipment": ["perfume"], "survivingInventory": {"charm": 2, "cloth": 2, "coin": 2, "wine": 27}}
+[PASS] save metrics: save remains below the 1 MiB import limit — {"estimatedOriginQuotaUtilization": 4.6584755182266234e-07, "importLimitBytes": 1048576, "originStorageEstimate": {"quotaBytes": 10737418240, "usageBytes": 0}, "parse": {"averageMs": 0.009000000134110451, "maxMs": 0.10000000894069672, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.8000000268220901}, "saveBytes": 5002, "serialize": {"averageMs": 0.00699999988079071, "maxMs": 0.20000000298023224, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.399999976158142}, "stateErrors": []}
+[PASS] save metrics: general origin-storage quota estimate has headroom for the localStorage save — {"estimatedOriginQuotaUtilization": 4.6584755182266234e-07, "importLimitBytes": 1048576, "originStorageEstimate": {"quotaBytes": 10737418240, "usageBytes": 0}, "parse": {"averageMs": 0.009000000134110451, "maxMs": 0.10000000894069672, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.8000000268220901}, "saveBytes": 5002, "serialize": {"averageMs": 0.00699999988079071, "maxMs": 0.20000000298023224, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.399999976158142}, "stateErrors": []}
+[PASS] save metrics: serialize and parse timings contain 200 finite samples each — {"estimatedOriginQuotaUtilization": 4.6584755182266234e-07, "importLimitBytes": 1048576, "originStorageEstimate": {"quotaBytes": 10737418240, "usageBytes": 0}, "parse": {"averageMs": 0.009000000134110451, "maxMs": 0.10000000894069672, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.8000000268220901}, "saveBytes": 5002, "serialize": {"averageMs": 0.00699999988079071, "maxMs": 0.20000000298023224, "p95Ms": 0.09999999403953552, "samples": 200, "totalMs": 1.399999976158142}, "stateErrors": []}
+[PASS] runtime health: main G2 journey has zero console errors — []
+[PASS] runtime health: main G2 journey has zero page errors — []
+[PASS] runtime health: main G2 journey has zero failed requests — []
+[PASS] runtime health: main G2 journey has zero HTTP errors — []
+[PASS] runtime health: main G2 journey has zero external requests — []
+[PASS] isolated viewport setup: 360x640 deterministic World context is valid — {"active": "world", "encountersLoaded": true, "fallback": false, "generatedOk": true, "saveOk": true, "seed": "g2-browser-audit-v1", "stateErrors": [], "travelOk": true}
+[PASS] isolated viewport action: 360x640 loadout and embark use a reachable DOM control — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 1021, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 144, "height": 44, "left": 8, "right": 108, "top": 100, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "status": "active", "storeWineAfter": 88, "storeWineBefore": 100, "wineCarried": 12}
+[PASS] isolated viewport action: 360x640 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1 — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 859, "scrollLeft": 0, "scrollTop": 307, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 489.9375, "height": 44, "left": 212, "right": 260, "top": 445.9375, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "direction": "east", "manhattanDelta": 1, "positionAfter": {"x": 21, "y": 20}, "positionBefore": {"x": 20, "y": 20}, "statusAfter": "active", "statusBefore": "active", "wineAfter": 11, "wineBefore": 12, "wineDelta": 1}
+[PASS] isolated viewport reachability: 360x640 measures panel dimensions and both-axis intersections for all public controls — {"passableMovement": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 859, "scrollLeft": 0, "scrollTop": 307, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 489.9375, "height": 44, "left": 212, "right": 260, "top": 445.9375, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldEmbark": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 1021, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 144, "height": 44, "left": 8, "right": 108, "top": 100, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldLandmark": {"ariaDisabled": null, "disabled": false, "disabledClass": true, "display": "inline-block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 859, "scrollLeft": 0, "scrollTop": 307, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 545.9375, "height": 44, "left": 21, "right": 151, "top": 501.9375, "width": 130}, "scrollIntoViewIfNeeded": true, "selector": "#worldLandmark", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldReturn": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 552, "clientWidth": 360, "scrollHeight": 859, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 360}, "panelIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 640, "height": 552, "left": 0, "right": 360, "top": 88, "width": 360}, "pointerEvents": "auto", "rect": {"bottom": 144, "height": 44, "left": 8, "right": 128, "top": 100, "width": 120}, "scrollIntoViewIfNeeded": true, "selector": "#worldReturn", "viewport": {"height": 640, "width": 360}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}}
+[PASS] screenshot integrity: 360x640 screenshot is a non-trivial rendered PNG — {"bitDepth": 8, "bytes": 46367, "colorEntropyBits": 3.6998865530411402, "colorType": 2, "dominantColorRatio": 0.3515668402777778, "height": 640, "pixelCount": 230400, "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-360x640.png", "sha256": "2785f571918c7c4441f63cf1c55f9173f46cf0854996f216cb5be9f1e4226d44", "uniqueColors": 8425, "width": 360}
+[PASS] runtime health: isolated viewport 360x640 has zero console errors — []
+[PASS] runtime health: isolated viewport 360x640 has zero page errors — []
+[PASS] runtime health: isolated viewport 360x640 has zero failed requests — []
+[PASS] runtime health: isolated viewport 360x640 has zero HTTP errors — []
+[PASS] runtime health: isolated viewport 360x640 has zero external requests — []
+[PASS] isolated viewport setup: 768x1024 deterministic World context is valid — {"active": "world", "encountersLoaded": true, "fallback": false, "generatedOk": true, "saveOk": true, "seed": "g2-browser-audit-v1", "stateErrors": [], "travelOk": true}
+[PASS] isolated viewport action: 768x1024 loadout and embark use a reachable DOM control — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 204, "right": 304, "top": 50, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "status": "active", "storeWineAfter": 88, "storeWineBefore": 100, "wineCarried": 12}
+[PASS] isolated viewport action: 768x1024 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1 — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 482, "height": 44, "left": 416, "right": 464, "top": 438, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "direction": "east", "manhattanDelta": 1, "positionAfter": {"x": 21, "y": 20}, "positionBefore": {"x": 20, "y": 20}, "statusAfter": "active", "statusBefore": "active", "wineAfter": 11, "wineBefore": 12, "wineDelta": 1}
+[PASS] isolated viewport reachability: 768x1024 measures panel dimensions and both-axis intersections for all public controls — {"passableMovement": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 482, "height": 44, "left": 416, "right": 464, "top": 438, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldEmbark": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 204, "right": 304, "top": 50, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldLandmark": {"ariaDisabled": null, "disabled": false, "disabledClass": true, "display": "inline-block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 538, "height": 44, "left": 217, "right": 347, "top": 494, "width": 130}, "scrollIntoViewIfNeeded": true, "selector": "#worldLandmark", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldReturn": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 994, "clientWidth": 700, "scrollHeight": 994, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 1024, "height": 994, "left": 34, "right": 734, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 204, "right": 324, "top": 50, "width": 120}, "scrollIntoViewIfNeeded": true, "selector": "#worldReturn", "viewport": {"height": 1024, "width": 768}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}}
+[PASS] screenshot integrity: 768x1024 screenshot is a non-trivial rendered PNG — {"bitDepth": 8, "bytes": 76433, "colorEntropyBits": 1.662683186188516, "colorType": 2, "dominantColorRatio": 0.8413658142089844, "height": 1024, "pixelCount": 786432, "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-768x1024.png", "sha256": "3e8b9127ea65cc506aeec3d6c8b6468f0caa81ff3db3ab76c12f726bbece10ec", "uniqueColors": 11908, "width": 768}
+[PASS] runtime health: isolated viewport 768x1024 has zero console errors — []
+[PASS] runtime health: isolated viewport 768x1024 has zero page errors — []
+[PASS] runtime health: isolated viewport 768x1024 has zero failed requests — []
+[PASS] runtime health: isolated viewport 768x1024 has zero HTTP errors — []
+[PASS] runtime health: isolated viewport 768x1024 has zero external requests — []
+[PASS] isolated viewport setup: 1366x768 deterministic World context is valid — {"active": "world", "encountersLoaded": true, "fallback": false, "generatedOk": true, "saveOk": true, "seed": "g2-browser-audit-v1", "stateErrors": [], "travelOk": true}
+[PASS] isolated viewport action: 1366x768 loadout and embark use a reachable DOM control — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 750, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 503, "right": 603, "top": 50, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "status": "active", "storeWineAfter": 88, "storeWineBefore": 100, "wineCarried": 12}
+[PASS] isolated viewport action: 1366x768 passable DOM movement preserves active status, moves Manhattan +1, and consumes wine -1 — {"control": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 482, "height": 44, "left": 715, "right": 763, "top": 438, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "direction": "east", "manhattanDelta": 1, "positionAfter": {"x": 21, "y": 20}, "positionBefore": {"x": 20, "y": 20}, "statusAfter": "active", "statusBefore": "active", "wineAfter": 11, "wineBefore": 12, "wineDelta": 1}
+[PASS] isolated viewport reachability: 1366x768 measures panel dimensions and both-axis intersections for all public controls — {"passableMovement": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 482, "height": 44, "left": 715, "right": 763, "top": 438, "width": 48}, "scrollIntoViewIfNeeded": true, "selector": "#world_move_east", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 48, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldEmbark": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 750, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 503, "right": 603, "top": 50, "width": 100}, "scrollIntoViewIfNeeded": true, "selector": "#worldEmbark", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 100, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldLandmark": {"ariaDisabled": null, "disabled": false, "disabledClass": true, "display": "inline-block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 538, "height": 44, "left": 516, "right": 646, "top": 494, "width": 130}, "scrollIntoViewIfNeeded": true, "selector": "#worldLandmark", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 130, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}, "worldReturn": {"ariaDisabled": null, "disabled": false, "disabledClass": false, "display": "block", "exists": true, "panel": {"clientHeight": 738, "clientWidth": 700, "scrollHeight": 738, "scrollLeft": 0, "scrollTop": 0, "scrollWidth": 700}, "panelIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "panelRect": {"bottom": 768, "height": 738, "left": 333, "right": 1033, "top": 30, "width": 700}, "pointerEvents": "auto", "rect": {"bottom": 94, "height": 44, "left": 503, "right": 623, "top": 50, "width": 120}, "scrollIntoViewIfNeeded": true, "selector": "#worldReturn", "viewport": {"height": 768, "width": 1366}, "viewportIntersection": {"horizontal": true, "horizontalPixels": 120, "vertical": true, "verticalPixels": 44}, "visibility": "visible"}}
+[PASS] screenshot integrity: 1366x768 screenshot is a non-trivial rendered PNG — {"bitDepth": 8, "bytes": 139509, "colorEntropyBits": 2.064777174560206, "colorType": 2, "dominantColorRatio": 0.81439307284041, "height": 768, "pixelCount": 1049088, "screenshot": "gate-evidence/.g2-runs/97161b33b9705f35f35d67a22b5a32c0/screenshots/world-1366x768.png", "sha256": "5c460edd810f6f3c7f1d6d1fcbbac3eff5705411fb4bd017a4ed3f44308a61b9", "uniqueColors": 20577, "width": 1366}
+[PASS] runtime health: isolated viewport 1366x768 has zero console errors — []
+[PASS] runtime health: isolated viewport 1366x768 has zero page errors — []
+[PASS] runtime health: isolated viewport 1366x768 has zero failed requests — []
+[PASS] runtime health: isolated viewport 1366x768 has zero HTTP errors — []
+[PASS] runtime health: isolated viewport 1366x768 has zero external requests — []
+[PASS] wine-insufficient setup: isolated deterministic World setup is valid — {"active": "world", "districtInitialized": true, "encountersLoaded": true, "fallback": false, "generatedOk": true, "saveOk": true, "seed": "g2-browser-audit-v1", "stateErrors": [], "travelOk": true, "worldInitialized": false}
+[PASS] wine-insufficient: second passable DOM movement reports the exact notification — {"actions": ["DOM #worldEmbark click with 1 wine", "DOM #world_move_east click", "DOM #world_move_east click"], "notificationExpected": "the last measure of wine is gone.", "notificationObserved": "the last measure of wine is gone.", "positionAfter": {"x": 21, "y": 20}, "positionBefore": {"x": 21, "y": 20}, "route": {"directions": ["east", "east", "east"], "landmarkId": "lantern-house", "passable": true, "route": [{"x": 20, "y": 20}, {"x": 21, "y": 20}, {"x": 22, "y": 20}, {"x": 23, "y": 20}], "target": {"x": 23, "y": 20}}, "saveByteExact": true, "saveBytes": 4562, "saveSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "saveSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "stateByteExact": true, "stateBytes": 4562, "stateErrorsAfter": [], "stateErrorsBefore": [], "stateSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "stateSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "wineAfter": 0, "wineBefore": 0}
+[PASS] wine-insufficient: rejected movement preserves State and save byte-for-byte — {"actions": ["DOM #worldEmbark click with 1 wine", "DOM #world_move_east click", "DOM #world_move_east click"], "notificationExpected": "the last measure of wine is gone.", "notificationObserved": "the last measure of wine is gone.", "positionAfter": {"x": 21, "y": 20}, "positionBefore": {"x": 21, "y": 20}, "route": {"directions": ["east", "east", "east"], "landmarkId": "lantern-house", "passable": true, "route": [{"x": 20, "y": 20}, {"x": 21, "y": 20}, {"x": 22, "y": 20}, {"x": 23, "y": 20}], "target": {"x": 23, "y": 20}}, "saveByteExact": true, "saveBytes": 4562, "saveSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "saveSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "stateByteExact": true, "stateBytes": 4562, "stateErrorsAfter": [], "stateErrorsBefore": [], "stateSha256After": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "stateSha256Before": "0c95cba4643dd8eee9f620d7cfc1e002dbea451636d61c8c9d88967a8ab21890", "wineAfter": 0, "wineBefore": 0}
+[PASS] runtime health: isolated wine-insufficient journey has zero console errors — []
+[PASS] runtime health: isolated wine-insufficient journey has zero page errors — []
+[PASS] runtime health: isolated wine-insufficient journey has zero failed requests — []
+[PASS] runtime health: isolated wine-insufficient journey has zero HTTP errors — []
+[PASS] runtime health: isolated wine-insufficient journey has zero external requests — []
+{
+  "status": "PASS",
+  "counts": {
+    "assertions": 90,
+    "passed": 90,
+    "failed": 0,
+    "blockers": 0,
+    "screenshots": 3,
+    "seeds": 1,
+    "journeysExecuted": 15,
+    "capabilities": 8,
+    "capabilitiesPassed": 8,
+    "capabilitiesFailed": 0,
+    "consoleErrors": 0,
+    "runtimeErrors": 0,
+    "externalRequests": 0
+  },
+  "report": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\browser-report.json",
+  "screenshots": "D:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\gate-evidence\\.g2-runs\\97161b33b9705f35f35d67a22b5a32c0\\screenshots",
+  "gateRecorded": false
+}
+
+[stderr]
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:42] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:43] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:44] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:46] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:47] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:49] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:51] "GET /script/events/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/startup_audit.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/state_gateway.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /vendor/jquery.color-2.1.2.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/scheduler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /vendor/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/g1_bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/Button.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/den.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/world.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/parlour.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/district.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/content_registry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/game_coordinator.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/header.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/state_manager.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/combat_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/world_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/encounters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/district_economy.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/setpieces.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/expedition_service.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/global.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/world.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/district.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/den.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /img/woman_1_the_lamplighter.png HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/parlour.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2026 18:09:54] "GET /script/events/district.js HTTP/1.1" 200 -
+

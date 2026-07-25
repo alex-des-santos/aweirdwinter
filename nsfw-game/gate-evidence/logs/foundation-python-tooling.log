@@ -1,0 +1,13 @@
+Property 20 PBT seed=20014678 cases=128
+Property 21 PBT seed=21014101112 cases=128
+Property 19 PBT seed=19001413 cases=128
+
+[stderr]
+...................................................127.0.0.1 - - [21/Jul/2026 17:31:40] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2026 17:31:40] code 404, message File not found
+127.0.0.1 - - [21/Jul/2026 17:31:40] "GET /../secret.txt HTTP/1.1" 404 -
+........
+----------------------------------------------------------------------
+Ran 59 tests in 41.117s
+
+OK

@@ -1,0 +1,4 @@
+$ d:\Dev\Reverse_Engeniring\adarkroom\nsfw-game\.venv\Scripts\python.exe tools/active_reference_audit.py
+[exitCode=0]
+PASS: no active parent-project or legacy references
+

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "gate": "Foundation/G0 baseline",
+  "maintenanceAssignment": {
+    "id": "T-008",
+    "milestone": "Foundation",
+    "gate": "G0"
+  },
+  "requirements": [
+    "2.2",
+    "2.5",
+    "2.6",
+    "12.1",
+    "12.2"
+  ],
+  "configuredInvocation": {
+    "command": "npm run test:baseline",
+    "workingDirectory": ".",
+    "standaloneWorkingDirectory": "nsfw-game"
+  },
+  "executedAt": "2026-07-21T20:32:20.266402+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.9",
+    "pythonExecutable": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe",
+    "node": "v22.20.0",
+    "npm": "10.9.3",
+    "declaredDependencies": {
+      "node": "22.20.0",
+      "gameNode": "22.20.0",
+      "npm": "npm@10.9.3",
+      "fastCheck": "4.9.0",
+      "lockedFastCheck": "4.9.0",
+      "python": "3.13",
+      "pythonRequirements": [
+        "playwright==1.61.0",
+        "greenlet==3.2.4",
+        "pyee==13.0.1",
+        "typing_extensions==4.15.0"
+      ],
+      "javascriptLocks": [
+        "package-lock.json"
+      ],
+      "workspaceScripts": {
+        "bootstrap": "npm ci && npm run bootstrap:python --workspace=the-red-den",
+        "test:baseline": "npm run test:baseline --workspace=the-red-den",
+        "test:node": "npm run test:node --workspace=the-red-den",
+        "test:fast-check": "npm run test:fast-check --workspace=the-red-den",
+        "test:properties": "npm run test:properties --workspace=the-red-den",
+        "test:browser": "npm run test:browser --workspace=the-red-den",
+        "test:python": "npm run test:python --workspace=the-red-den",
+        "test:gate": "npm run test:gate --workspace=the-red-den",
+        "test:canonical": "npm run test:canonical --workspace=the-red-den",
+        "test:g0": "npm run test:g0 --workspace=the-red-den",
+        "test:g1": "npm run test:g1 --workspace=the-red-den"
+      },
+      "gameScripts": {
+        "bootstrap:python": "powershell -ExecutionPolicy Bypass -File tools/bootstrap_venv.ps1",
+        "test:node": "node test/run.js",
+        "test:fast-check": "node --test test/toolchain.test.js",
+        "test:properties": "npm run test:fast-check && .venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+        "test:toolchain": "npm run test:properties",
+        "test:browser": ".venv\\Scripts\\python.exe test/verify_browser.py",
+        "test:python": ".venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+        "test:gate": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+        "test:canonical": "npm run test:node && npm run test:properties && npm run test:gate && npm run test:python && npm run test:browser",
+        "test:baseline": ".venv\\Scripts\\python.exe tools/foundation_baseline.py",
+        "test:g0": "npm run test:baseline && .venv\\Scripts\\python.exe tools\\standalone_gate.py --post-archive --evidence gate-evidence\\post-archive-standalone.json && .venv\\Scripts\\python.exe tools\\manifest_archiver.py validate-post-archive && node tools/quality_gate_runner.js record-g0",
+        "test:g1": "node tools/district_gate_runner.js"
+      }
+    }
+  },
+  "minimumAssertions": {
+    "node": 291,
+    "browser": 46
+  },
+  "checks": [
+    {
+      "name": "node",
+      "status": "PASS",
+      "command": "node test/run.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 476,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-node.log"
+    },
+    {
+      "name": "browser",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe test/verify_browser.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 109,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-browser.log"
+    },
+    {
+      "name": "python-tooling",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_*.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-python-tooling.log"
+    },
+    {
+      "name": "javascript-properties",
+      "status": "PASS",
+      "command": "node --test test/toolchain.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-javascript-properties.log"
+    },
+    {
+      "name": "python-properties",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m unittest discover -s tools -p test_property_*.py",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-python-properties.log"
+    },
+    {
+      "name": "gate-evaluator",
+      "status": "PASS",
+      "command": "node --test test/gate_evaluator.test.js test/quality_gate_runner.test.js test/g1_runtime_bootstrap.test.js",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-gate-evaluator.log"
+    },
+    {
+      "name": "npm-dependency-consistency",
+      "status": "PASS",
+      "command": "npm.cmd ls --all --package-lock-only",
+      "workingDirectory": ".",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-npm-dependency-consistency.log"
+    },
+    {
+      "name": "python-dependency-consistency",
+      "status": "PASS",
+      "command": "d:\\Dev\\Reverse_Engeniring\\adarkroom\\nsfw-game\\.venv\\Scripts\\python.exe -m pip check",
+      "workingDirectory": "nsfw-game",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "gate-evidence/logs/foundation-python-dependency-consistency.log"
+    }
+  ],
+  "resultCounts": {
+    "nodePassed": 476,
+    "nodeFailed": 0,
+    "browserPassed": 109,
+    "browserFailed": 0,
+    "pythonToolingPassed": 1,
+    "pythonToolingFailed": 0,
+    "javascriptPropertiesPassed": 1,
+    "javascriptPropertiesFailed": 0,
+    "pythonPropertiesPassed": 1,
+    "pythonPropertiesFailed": 0,
+    "gateEvaluatorPassed": 1,
+    "gateEvaluatorFailed": 0,
+    "npmDependencyConsistencyPassed": 1,
+    "npmDependencyConsistencyFailed": 0,
+    "pythonDependencyConsistencyPassed": 1,
+    "pythonDependencyConsistencyFailed": 0
+  },
+  "defects": [],
+  "decision": "PASS"
+}

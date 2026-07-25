@@ -6,4 +6,9 @@
 lang/.DS_Store
 .DS_Store
 node_modules
+/nsfw-game/.venv/
+/nsfw-game/tools/__pycache__/
+/nsfw-game/dist/
+*.pyc
+/_legacy/
 img/Thumbs.db
