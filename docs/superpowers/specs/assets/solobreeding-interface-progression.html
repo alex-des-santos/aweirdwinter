@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloBreeding — Progressão da interface</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #090a0d;
+      --panel: #111216;
+      --panel-soft: #17181d;
+      --line: #403f46;
+      --text: #d7d3ca;
+      --muted: #aaa5a0;
+      --violet: #8d7cbd;
+      --violet-bright: #d8d0e3;
+      --danger: #9a4d5a;
+      --focus: #cbb9ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% -20%, rgba(93, 71, 144, .2), transparent 45%), var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 52px 0 72px; }
+    header { max-width: 760px; margin-bottom: 30px; }
+    .eyebrow { color: var(--violet); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+    h1 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 48px); line-height: 1.05; color: #f0ece4; }
+    .subtitle { margin: 0; color: var(--muted); line-height: 1.7; }
+    .notice { margin-top: 18px; padding: 11px 14px; border-left: 2px solid var(--violet); background: rgba(141, 124, 189, .08); color: #c6c0ca; font-size: 13px; }
+
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(250px, 1fr)); gap: 18px; margin: 30px 0 42px; }
+    .game-screen {
+      min-height: 410px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .28);
+    }
+    .game-stage { color: var(--violet); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; margin-bottom: 16px; }
+    .game-title { color: #eee9df; font-size: 15px; margin-bottom: 22px; }
+    .game-log { color: var(--muted); line-height: 1.8; font-size: 12px; min-height: 170px; }
+    .game-log strong { color: #ded8cf; font-weight: 500; }
+    .game-button {
+      display: inline-block;
+      border: 1px solid #6d647c;
+      color: var(--violet-bright);
+      background: #19171f;
+      padding: 9px 13px;
+      margin: 7px 7px 0 0;
+      border-radius: 3px;
+      font: inherit;
+      font-size: 11px;
+      cursor: default;
+    }
+    .game-button.dim { color: #77737c; border-color: #343039; }
+    .meter { height: 5px; background: #2a292f; margin: 6px 0 13px; border-radius: 8px; overflow: hidden; }
+    .meter > span { display: block; height: 100%; background: var(--violet); }
+    .meter.red > span { background: var(--danger); }
+    .enemy-label { margin-top: 18px; color: #8f8a84; font-size: 10px; }
+    .side-data { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2f2e34; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 10px; color: #8f8a84; }
+    .unlock { margin-top: 20px; color: #817a8c; font-size: 10px; line-height: 1.55; }
+
+    .decision { border-top: 1px solid #282830; padding-top: 30px; }
+    .decision h2 { margin: 0 0 8px; font-size: 22px; color: #eee9df; }
+    .decision > p { margin: 0 0 18px; color: var(--muted); }
+    .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .option {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      text-align: left;
+      padding: 16px;
+      color: var(--text);
+      background: var(--panel-soft);
+      border: 1px solid #34343b;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .option:hover { border-color: #686076; }
+    .option:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .option[aria-pressed="true"] { border-color: var(--violet); background: rgba(141, 124, 189, .12); }
+    .letter { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #5f586b; border-radius: 50%; color: var(--violet-bright); font-weight: 700; }
+    .option h3 { margin: 0 0 5px; font-size: 14px; }
+    .option p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .status { min-height: 22px; margin-top: 14px; color: #bcb1d8; font-size: 13px; }
+
+    @media (max-width: 980px) {
+      .game-grid, .options { grid-template-columns: 1fr; }
+      .game-screen { min-height: 340px; }
+      .game-log { min-height: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">SoloBreeding · artefato de design</div>
+      <h1>Interface progressiva</h1>
+      <p class="subtitle">A mesma superfície textual cresce somente quando a ficção desbloqueia uma necessidade. O jogador nunca recebe antecipadamente o dashboard completo de um RPG.</p>
+      <div class="notice">Este arquivo é um mockup de referência. Não constitui implementação do jogo.</div>
+    </header>
+
+    <section class="game-grid" aria-label="Três estágios da interface">
+      <article class="game-screen">
+        <div class="game-stage">01 · despertar</div>
+        <div class="game-title">o núcleo moribundo</div>
+        <div class="game-log">
+          a escuridão não está vazia.<br><br>
+          alguma coisa pulsa sob a pedra.<br>
+          fraca. irregular.<br><br>
+          <strong>ela morrerá sem você.</strong>
+        </div>
+        <span class="game-button">alimentar o núcleo</span>
+        <div class="unlock">Somente texto, um botão e feedback narrativo. Nenhuma barra ou menu.</div>
+      </article>
+
+      <article class="game-screen">
+        <div class="game-stage">02 · abrigo</div>
+        <div class="game-title">a câmara desperta</div>
+        <div class="game-log">
+          o cristal bebe o fragmento.<br>
+          linhas violetas atravessam o chão.<br><br>
+          há marcas perto da passagem.<br>
+          <strong>algo tentou entrar.</strong><br><br>
+          núcleo: vacilante
+        </div>
+        <span class="game-button">buscar fragmentos</span>
+        <span class="game-button">reforçar a entrada</span>
+        <div class="side-data">
+          <span>pedras de mana&nbsp;&nbsp; 4</span><span>abrigo&nbsp;&nbsp; frágil</span>
+        </div>
+        <div class="unlock">O primeiro recurso aparece apenas depois de ser encontrado; construção nasce de uma ameaça concreta.</div>
+      </article>
+
+      <article class="game-screen">
+        <div class="game-stage">03 · primeira brecha</div>
+        <div class="game-title">o corredor sem fim</div>
+        <div class="game-log">
+          a criatura inclina a cabeça.<br>
+          sua mandíbula se abre em duas.<br><br>
+          <strong>ela prepara um salto.</strong>
+          <div class="enemy-label">fera do limiar</div>
+          <div class="meter red" aria-label="Vida da fera: 62%"><span style="width: 62%"></span></div>
+        </div>
+        <span class="game-button">atacar</span>
+        <span class="game-button">fugir</span>
+        <span class="game-button dim">habilidade bloqueada</span>
+        <div class="side-data">
+          <span>vida&nbsp;&nbsp; 17/22</span><span>núcleo&nbsp;&nbsp; vacilante</span>
+          <span>mana&nbsp;&nbsp; desconhecida</span><span>loot&nbsp;&nbsp; 3 pedras</span>
+        </div>
+        <div class="unlock">Vida e combate surgem no primeiro perigo; mana pessoal e habilidades continuam ocultas.</div>
+      </article>
+    </section>
+
+    <section class="decision" aria-labelledby="decision-title">
+      <h2 id="decision-title">Decisão registrada</h2>
+      <p>A opção A foi aprovada no brainstorming. Os controles abaixo permanecem para comparar as alternativas documentadas.</p>
+      <div class="options">
+        <button class="option" type="button" data-label="Progressão aprovada" aria-pressed="true">
+          <span class="letter">A</span><span><h3>Aprovar esta progressão</h3><p>Manter o crescimento visual discreto e gradual.</p></span>
+        </button>
+        <button class="option" type="button" data-label="Alternativa mais minimalista" aria-pressed="false">
+          <span class="letter">B</span><span><h3>Ainda mais minimalista</h3><p>Adiar barras, inventário e informações laterais por mais tempo.</p></span>
+        </button>
+        <button class="option" type="button" data-label="Alternativa com stats antecipados" aria-pressed="false">
+          <span class="letter">C</span><span><h3>Mostrar stats mais cedo</h3><p>Revelar vida, mana e poder já na etapa do abrigo.</p></span>
+        </button>
+      </div>
+      <div class="status" role="status" aria-live="polite">Progressão aprovada selecionada.</div>
+    </section>
+  </main>
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const status = document.querySelector('.status');
+    options.forEach((option) => {
+      option.addEventListener('click', () => {
+        options.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        option.setAttribute('aria-pressed', 'true');
+        status.textContent = option.dataset.label + ' selecionada.';
+      });
+    });
+  </script>
+</body>
+</html>
